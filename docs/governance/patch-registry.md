@@ -31,4 +31,4 @@
 
 | 编号 | 涉及文件 | 改动原因 | 是否阻塞上游合并 | 替代方案 | 撤销条件 | 责任人 | 最后复核日期 | patch 文件 |
 |---|---|---|---|---|---|---|---|---|
-| （空——基线 v1.0.0 无任何上游源码改动） | | | | | | | | |
+| P-001 | sunlin-module-system/.../dict/DictDataController.java; sunlin-module-system/.../dict/DictTypeController.java | 上游 v2026.10 两处 simple-list 接口注释声明"无需添加权限认证，前端全局都需要"但缺失 @PermitAll，前端启动拉字典被 401 拦截触发无限刷新（整页转圈）。补加 @PermitAll | 否（上游同文件几乎必改时才可能冲突，行数极少） | 可改用 permit-all_urls 配置列表（yaml 添加两 URL），无需动 Java——若上游后续自行修复注解则撤销本补丁 | 上游为两方法补上 @PermitAll 或等效白名单 | liaozip | 2026-11-16 | 内联（+2 行注解 +2 行 import） |
