@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Convert SunLin-DIT PG standard schema into domestic-DB dialect schemas.
-Source of truth: sunlin-db/bootstrap/01_schema.sql (89 tables, no demo data).
+Source of truth: sunlin-db/postgresql/01_schema.sql (89 tables, no demo data).
 Emits DDL only: tables/columns/PK/FK/UNIQUE/indexes/sequences. Comments emitted as reference.
 """
 import re
 from pathlib import Path
 
 ROOT = Path("/home/liaozip/development/SunLin-Admin")
-SRC = ROOT / "sunlin-db/bootstrap/01_schema.sql"
+SRC = ROOT / "sunlin-db/postgresql/01_schema.sql"
 text = SRC.read_text(encoding="utf-8")
 lines = text.splitlines()
 
@@ -87,7 +87,7 @@ for key, d in DIALECTS.items():
     out = [
         "-- ========================================================================",
         f"-- SunLin-DIT 标准库 · {d['name']} 方言 Schema",
-        "-- 基线：我方 PG 标准库 sunlin-db/bootstrap/01_schema.sql（89 表）",
+        "-- 基线：我方 PG 标准库 sunlin-db/postgresql/01_schema.sql（89 表）",
         "-- 不含任何上游演示数据；结构 100% 对齐标准库",
         f"-- 生成：2026-11-17 | 责任人：liaozip | 目标：{d['name']}",
         "-- 注意：信创库方言为静态转换产物，首次部署须在目标库实测校验（见 README.md）",

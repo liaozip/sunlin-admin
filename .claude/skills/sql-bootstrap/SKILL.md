@@ -17,7 +17,7 @@ owner: liaozip
    ├─ 是 → init.sh（仅空库）→ validate.sql 全为 0。
    └─ 否 → 是清除演示数据吗？
       ├─ 是 → clean-demo.sh（自动备份+确认）→ validate.sql。
-      └─ 否 → 是改规范数据内容吗？→ 改 bootstrap/*.sql → 空库重放验证 → 提交。
+      └─ 否 → 是改规范数据内容吗？→ 改 postgresql/*.sql → 空库重放验证 → 提交。
 ```
 
 ## 硬约束（不可推断，必须遵守）

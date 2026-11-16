@@ -21,7 +21,7 @@ fi
 
 for f in 01_schema 02_dictionary 03_menu 04_organization 05_configuration 06_notice; do
   echo "== 加载 $f.sql =="
-  $PSQL -q -f "$ROOT/sunlin-db/bootstrap/$f.sql"
+  $PSQL -q -f "$ROOT/sunlin-db/postgresql/$f.sql"
 done
 echo "INIT_OK: $DB 已按规范初始化（保留模块菜单/字典 + 规范演示数据）"
 echo "  超管：SunLin / SunLin@888；其余演示账号密码 SunLin@888"

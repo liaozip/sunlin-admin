@@ -2,7 +2,7 @@
 
 ## 基线脚本定位
 
-上游 `sql/` 已废弃并从仓库移除——它是完整演示库，含大量已删模块数据与混乱演示账号，不能作为初始化入口。本仓唯一初始化入口是 `sunlin-db/bootstrap/`（由 `scripts/init.sh` 加载），增量迁移走 `sunlin-db/migration/`。跟版时若上游带回 `sql/`，保持删除。数据资产设计详见 `sql-bootstrap.md`。
+上游 `sql/` 已废弃并从仓库移除——它是完整演示库，含大量已删模块数据与混乱演示账号，不能作为初始化入口。本仓唯一初始化入口是 `sunlin-db/postgresql/`（由 `sunlin-db/scripts/init.sh` 加载），增量迁移走 `sunlin-db/migration/`。跟版时若上游带回 `sql/`，保持删除。数据资产设计详见 `sql-bootstrap.md`。
 
 ## 已验证的初始化事实
 
@@ -28,4 +28,4 @@ SQL 基线中混有三类内容，处理方式不同：
 
 1. 上游推广菜单（"作者动态"/"开发文档"外链）与演示租户/账号：**删除或就地中和**，因为导入后会在后台菜单与用户列表展示。
 2. 外键被引用的演示行（如 `system_users` 被 `system_dept.leader_user_id`、`system_user_role`、`system_notify_message` 引用）：**就地中和用户名/昵称/邮箱**，不删行，避免破坏外键。
-3. 表结构 DDL：**保留在 `sunlin-db/bootstrap/01_schema.sql`**，属于我方数据资产；上游基线文件名不再保留。
+3. 表结构 DDL：**保留在 `sunlin-db/postgresql/01_schema.sql`**，属于我方数据资产；上游基线文件名不再保留。

@@ -1,6 +1,6 @@
 -- ========================================================================
 -- SunLin-DIT 标准库 · OceanBase（MySQL 模式） 方言 Schema
--- 基线：我方 PG 标准库 sunlin-db/bootstrap/01_schema.sql（89 表）
+-- 基线：我方 PG 标准库 sunlin-db/postgresql/01_schema.sql（89 表）
 -- 不含任何上游演示数据；结构 100% 对齐标准库
 -- 生成：2026-11-17 | 责任人：liaozip | 目标：OceanBase（MySQL 模式）
 -- 注意：信创库方言为静态转换产物，首次部署须在目标库实测校验（见 README.md）

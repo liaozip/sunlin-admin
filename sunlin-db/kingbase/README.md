@@ -2,7 +2,7 @@
 
 ## 定位
 
-本目录是以**我方 PostgreSQL 标准库**（`sunlin-db/bootstrap/01_schema.sql`，89 张表）为基准转换的信创库方言脚本，**不含任何上游演示数据**。上游原 `sql/kingbase/ruoyi-vue-pro*.sql` 已废弃删除。
+本目录是以**我方 PostgreSQL 标准库**（`sunlin-db/postgresql/01_schema.sql`，89 张表）为基准转换的信创库方言脚本，**不含任何上游演示数据**。上游原 `sql/kingbase/ruoyi-vue-pro*.sql` 已废弃删除。
 
 ## 内容
 
@@ -18,7 +18,7 @@
 <client> -h <host> -P 54321 -U <user> -d kingbase -f sunlin-db/kingbase/schema.sql
 ```
 
-数据初始化：按 `sunlin-db/bootstrap/02~06` 的规范数据集翻译为本方言后注入（当前仅 PG 原生版可直接用 `init.sh`）。
+数据初始化：按 `sunlin-db/postgresql/02~06` 的规范数据集翻译为本方言后注入（当前仅 PG 原生版可直接用 `init.sh`）。
 
 ## 校验要点
 
