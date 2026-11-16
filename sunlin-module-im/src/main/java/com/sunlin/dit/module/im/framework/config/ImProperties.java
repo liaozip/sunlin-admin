@@ -12,12 +12,12 @@ import org.springframework.validation.annotation.Validated;
  * IM 模块全局配置
  * <p>
  * 各子模块用嵌套 inner class 区分（friend / group / face / message / rtc 等），
- * yaml 路径保持 yudao.im.{module}.{key} 与原有部署保持兼容
+ * yaml 路径保持 sunlin.im.{module}.{key} 与原有部署保持兼容
  *
  * @author 芋道源码
  */
 @Component
-@ConfigurationProperties(prefix = "yudao.im")
+@ConfigurationProperties(prefix = "sunlin.im")
 @Validated
 @Data
 public class ImProperties {

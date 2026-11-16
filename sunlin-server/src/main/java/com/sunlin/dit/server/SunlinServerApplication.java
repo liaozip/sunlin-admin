@@ -12,8 +12,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * @author 芋道源码
  */
-@SuppressWarnings("SpringComponentScan") // 忽略 IDEA 无法识别 ${yudao.info.base-package}
-@SpringBootApplication(scanBasePackages = {"${yudao.info.base-package}.server", "${yudao.info.base-package}.module"})
+@SuppressWarnings("SpringComponentScan") // 忽略 IDEA 无法识别 ${sunlin.info.base-package}
+@SpringBootApplication(scanBasePackages = {"${sunlin.info.base-package}.server", "${sunlin.info.base-package}.module"})
 public class SunlinServerApplication {
 
     public static void main(String[] args) {

@@ -17,7 +17,7 @@ import static com.sunlin.dit.framework.web.config.SunlinWebAutoConfiguration.cre
 @AutoConfiguration
 @Slf4j
 @EnableConfigurationProperties(ApiEncryptProperties.class)
-@ConditionalOnProperty(prefix = "yudao.api-encrypt", name = "enable", havingValue = "true")
+@ConditionalOnProperty(prefix = "sunlin.api-encrypt", name = "enable", havingValue = "true")
 public class SunlinApiEncryptAutoConfiguration {
 
     @Bean

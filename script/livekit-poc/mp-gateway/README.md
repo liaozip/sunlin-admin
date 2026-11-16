@@ -40,14 +40,14 @@
 ```bash
 cd script/livekit-poc/mp-gateway
 docker compose -f ../docker-compose.yml down   # 停掉 LiveKit-only PoC
-cp .env.example .env                           # 填写与后端 yudao.im.rtc.api-key / api-secret 一致的凭据，MP_GATEWAY_ENABLED=true
+cp .env.example .env                           # 填写与后端 sunlin.im.rtc.api-key / api-secret 一致的凭据，MP_GATEWAY_ENABLED=true
 docker compose up -d
 docker compose logs -f mp-gateway              # 看到「小程序网关已启动（试验功能）」
 curl -s http://127.0.0.1:8090/healthz          # {"status":"ok"}
 ```
 
 - 全部服务使用 `network_mode: host`。macOS 需 Docker Desktop 4.34+，并在 Settings → Resources → Network 勾选「Enable host networking」，否则容器能启动但端口不通。
-- 后端 `yudao.im.rtc.livekit-url` 仍为 `ws://127.0.0.1:7880`；webhook 默认回调 `http://127.0.0.1:48080/admin-api/im/livekit/webhook`。
+- 后端 `sunlin.im.rtc.livekit-url` 仍为 `ws://127.0.0.1:7880`；webhook 默认回调 `http://127.0.0.1:48080/admin-api/im/livekit/webhook`。
 - 本机端口：LiveKit 7880 / 7881 / 7882udp，Ingress RTMP 1935、WHIP 18080、relay 19090、UDP 7885，Egress 健康检查 18082，SRS 1936，Redis 16379，网关 8090 / 8091。LiveKit HTTP、SRS、Redis、网关默认只监听回环；**Ingress RTMP 与 LiveKit 媒体端口会监听所有网卡**（推流靠一次性 stream key 鉴权），在不可信局域网中请配合防火墙。
 
 ### 3.1 用 FFmpeg 模拟小程序

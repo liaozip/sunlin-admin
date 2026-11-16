@@ -20,7 +20,7 @@ import static com.sunlin.dit.framework.web.config.SunlinWebAutoConfiguration.cre
 
 @AutoConfiguration
 @EnableConfigurationProperties(XssProperties.class)
-@ConditionalOnProperty(prefix = "yudao.xss", name = "enable", havingValue = "true", matchIfMissing = true) // 设置为 false 时，禁用
+@ConditionalOnProperty(prefix = "sunlin.xss", name = "enable", havingValue = "true", matchIfMissing = true) // 设置为 false 时，禁用
 public class SunlinXssAutoConfiguration implements WebMvcConfigurer {
 
     /**
@@ -41,7 +41,7 @@ public class SunlinXssAutoConfiguration implements WebMvcConfigurer {
      */
     @Bean
     @ConditionalOnMissingBean(name = "xssJacksonCustomizer")
-    @ConditionalOnProperty(value = "yudao.xss.enable", havingValue = "true")
+    @ConditionalOnProperty(value = "sunlin.xss.enable", havingValue = "true")
     public JsonMapperBuilderCustomizer xssJacksonCustomizer(XssProperties properties,
                                                             PathMatcher pathMatcher,
                                                             XssCleaner xssCleaner) {

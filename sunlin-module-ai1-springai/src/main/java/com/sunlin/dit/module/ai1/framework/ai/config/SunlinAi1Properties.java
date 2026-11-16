@@ -8,7 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *
  * @author 芋道源码
  */
-@ConfigurationProperties(prefix = "yudao.ai1")
+@ConfigurationProperties(prefix = "sunlin.ai1")
 @Data
 public class SunlinAi1Properties {
 

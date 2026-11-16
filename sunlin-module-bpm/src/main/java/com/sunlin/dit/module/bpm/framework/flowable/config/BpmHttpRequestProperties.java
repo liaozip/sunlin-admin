@@ -22,7 +22,7 @@ import java.util.Set;
  *
  * @author 芋道源码
  */
-@ConfigurationProperties(prefix = "yudao.bpm.http-request")
+@ConfigurationProperties(prefix = "sunlin.bpm.http-request")
 @Data
 public class BpmHttpRequestProperties {
 

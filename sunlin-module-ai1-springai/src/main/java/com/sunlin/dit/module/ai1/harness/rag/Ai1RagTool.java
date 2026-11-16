@@ -289,7 +289,7 @@ public class Ai1RagTool {
     }
 
     /**
-     * 获得知识库的检索数量：知识库未配置时，使用 yudao.ai1.milvus.default-top-k 配置
+     * 获得知识库的检索数量：知识库未配置时，使用 sunlin.ai1.milvus.default-top-k 配置
      */
     private int getDefaultTopK(Ai1KnowledgeBaseDO knowledgeBase) {
         return knowledgeBase.getTopK() != null && knowledgeBase.getTopK() > 0 ? knowledgeBase.getTopK()

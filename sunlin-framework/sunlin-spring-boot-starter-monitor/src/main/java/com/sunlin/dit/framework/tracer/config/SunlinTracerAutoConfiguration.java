@@ -25,7 +25,7 @@ import org.springframework.context.annotation.Bean;
         "jakarta.servlet.Filter"
 })
 @EnableConfigurationProperties(TracerProperties.class)
-@ConditionalOnProperty(prefix = "yudao.tracer", value = "enable", matchIfMissing = true)
+@ConditionalOnProperty(prefix = "sunlin.tracer", value = "enable", matchIfMissing = true)
 public class SunlinTracerAutoConfiguration {
 
     @Value("${spring.application.name:application}")

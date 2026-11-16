@@ -36,7 +36,7 @@ import static com.sunlin.dit.framework.common.util.collection.CollectionUtils.co
  *
  * 把 Agent 绑定的 SKILL（数据库中的文件树）物化为本地技能目录，再构建 SkillsTool 与执行类工具：
  * <pre>
- * ${yudao.ai1.skill.root}/
+ * ${sunlin.ai1.skill.root}/
  * └── agent_{agentId}/              # Agent 级沙箱（Agent 编号全局唯一，无需按租户分层）
  *     ├── .fingerprint              # 指纹标记，仅用于本地缓存校验
  *     └── {skillName}/              # 每个 SKILL 一个子目录

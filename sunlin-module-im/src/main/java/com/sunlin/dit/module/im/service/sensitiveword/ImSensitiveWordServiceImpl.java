@@ -54,7 +54,7 @@ public class ImSensitiveWordServiceImpl implements ImSensitiveWordService {
      */
     private static final Long SINGLE_TENANT_CACHE_KEY = 0L;
 
-    @Value("${yudao.tenant.enable:true}")
+    @Value("${sunlin.tenant.enable:true}")
     private boolean tenantEnable = true;
 
     @Resource
