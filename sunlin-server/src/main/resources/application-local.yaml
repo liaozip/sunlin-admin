@@ -54,8 +54,8 @@ spring:
         test-while-idle: true
         test-on-borrow: false
         test-on-return: false
-        pool-prepared-statements: true # 是否开启 PreparedStatement 缓存
-        max-pool-prepared-statement-per-connection-size: 20 # 每个连接缓存的 PreparedStatement 数量
+        pool-prepared-statements: false # PG JDBC 驱动与 Druid PSCache 冲突（statement 已被关闭），必须关闭；PG 侧由驱动自身 prepareThreshold 管理缓存
+        max-pool-prepared-statement-per-connection-size: 0
       primary: master
       datasource:
         master:
@@ -65,6 +65,7 @@ spring:
           password: SunLin@888
         slave: # 模拟从库，可根据自己需要修改
           lazy: true # 开启懒加载，保证启动速度
+          type: com.zaxxer.hikari.HikariDataSource
           url: jdbc:postgresql://127.0.0.1:5432/sunlin_admin
           username: sunlin_admin
           password: SunLin@888
