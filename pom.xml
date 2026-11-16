@@ -3,33 +3,33 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>cn.iocoder.boot</groupId>
-    <artifactId>yudao</artifactId>
+    <groupId>com.sunlin.dit</groupId>
+    <artifactId>sunlin</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
     <modules>
-        <module>yudao-dependencies</module>
-        <module>yudao-framework</module>
+        <module>sunlin-dependencies</module>
+        <module>sunlin-framework</module>
         <!-- Server 主项目 -->
-        <module>yudao-server</module>
+        <module>sunlin-server</module>
         <!-- 各种 module 拓展 -->
-        <module>yudao-module-system</module>
-        <module>yudao-module-infra</module>
-        <module>yudao-module-bpm</module>
-        <module>yudao-module-report</module>
-        <module>yudao-module-mp</module>
-        <module>yudao-module-pay</module>
-        <module>yudao-module-im</module>
-        <module>yudao-module-ai</module>
-        <module>yudao-module-ai1-springai</module>
+        <module>sunlin-module-system</module>
+        <module>sunlin-module-infra</module>
+        <module>sunlin-module-bpm</module>
+        <module>sunlin-module-report</module>
+        <module>sunlin-module-mp</module>
+        <module>sunlin-module-pay</module>
+        <module>sunlin-module-im</module>
+        <module>sunlin-module-ai</module>
+        <module>sunlin-module-ai1-springai</module>
     </modules>
 
     <name>${project.artifactId}</name>
-    <description>芋道项目基础脚手架</description>
+    <description>燊霖数智后端项目（SunLin-Admin，基座源自 ruoyi-vue-pro）</description>
     <url>https://github.com/YunaiV/ruoyi-vue-pro</url>
 
     <properties>
-        <revision>2026.10-jdk25-SNAPSHOT</revision>
+        <revision>1.0.0-SNAPSHOT</revision>
         <!-- Maven 相关 -->
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -47,8 +47,8 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>cn.iocoder.boot</groupId>
-                <artifactId>yudao-dependencies</artifactId>
+                <groupId>com.sunlin.dit</groupId>
+                <artifactId>sunlin-dependencies</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>

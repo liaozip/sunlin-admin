@@ -1,0 +1,7 @@
+com.sunlin.dit.framework.apilog.config.YudaoApiLogAutoConfiguration
+com.sunlin.dit.framework.jackson.config.YudaoJacksonAutoConfiguration
+com.sunlin.dit.framework.swagger.config.YudaoSwaggerAutoConfiguration
+com.sunlin.dit.framework.web.config.YudaoWebAutoConfiguration
+com.sunlin.dit.framework.xss.config.YudaoXssAutoConfiguration
+com.sunlin.dit.framework.banner.config.YudaoBannerAutoConfiguration
+com.sunlin.dit.framework.encrypt.config.YudaoApiEncryptAutoConfiguration

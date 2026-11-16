@@ -1,4 +1,4 @@
-package cn.iocoder.yudao.module.bpm;
+package com.sunlin.dit.module.bpm;
 
 import liquibase.database.DatabaseConnection;
 import liquibase.database.DatabaseFactory;

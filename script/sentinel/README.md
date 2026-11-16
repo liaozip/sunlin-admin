@@ -21,7 +21,7 @@
 | `src/main/java/.../infra/sentineldemo/DemoSentinelConfiguration.java` | 注册 `SentinelResourceAspect` 切面，启动时加载上面两个规则文件 | `yudao-module-infra/src/main/java` 的同名包 |
 | `src/main/java/.../infra/sentineldemo/controller/admin/DemoSentinelController.java` | 示例接口 `/admin-api/infra/sentinel-demo/flow`、`/admin-api/infra/sentinel-demo/degrade`，及被阻断时的 `blockHandler` | `yudao-module-infra/src/main/java` 的同名包 |
 
-示例的包名在 `yudao.info.base-package`（`cn.iocoder.yudao`）下，才能被 Spring 扫描到；Controller 放在 `controller.admin` 子包下，才会添加 `/admin-api` 前缀。规则 JSON 是严格的 JSON，不能包含注释，字段说明见项目文档。
+示例的包名在 `yudao.info.base-package`（`com.sunlin.dit`）下，才能被 Spring 扫描到；Controller 放在 `controller.admin` 子包下，才会添加 `/admin-api` 前缀。规则 JSON 是严格的 JSON，不能包含注释，字段说明见项目文档。
 
 ## 2. 分支适用范围
 
