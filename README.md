@@ -1,182 +1,177 @@
-<h1 align="center">SunLin-Admin · 燊霖数智后端</h1>
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="SunLin-Admin · 燊霖数智企业级后端底座" width="100%">
+</div>
 
 <p align="center">
- <img src="https://img.shields.io/badge/JDK-25-blue.svg" alt="JDK 25">
- <img src="https://img.shields.io/badge/Spring%20Boot-4.1.2-brightgreen.svg" alt="Spring Boot 4.1.2">
- <img src="https://img.shields.io/badge/PostgreSQL-16%2B-blue.svg" alt="PostgreSQL">
- <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT">
+  <img height="20" alt="JDK 25" src="https://img.shields.io/badge/JDK-25-1F6FEB?style=flat-square&amp;labelColor=0B1220&amp;logo=openjdk&amp;logoColor=white">
+  <img height="20" alt="Spring Boot 4.1.2" src="https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?style=flat-square&amp;labelColor=0B1220&amp;logo=springboot&amp;logoColor=white">
+  <img height="20" alt="PostgreSQL 16+" src="https://img.shields.io/badge/PostgreSQL-16%2B-4169E1?style=flat-square&amp;labelColor=0B1220&amp;logo=postgresql&amp;logoColor=white">
+  <img height="20" alt="Redis 6+" src="https://img.shields.io/badge/Redis-6%2B-DC382D?style=flat-square&amp;labelColor=0B1220&amp;logo=redis&amp;logoColor=white">
+  <img height="20" alt="Flowable 8.0.0" src="https://img.shields.io/badge/Flowable-8.0.0-0B7DB5?style=flat-square&amp;labelColor=0B1220">
+  <img height="20" alt="License MIT" src="https://img.shields.io/badge/License-MIT-EAB308?style=flat-square&amp;labelColor=0B1220">
 </p>
 
-**燊霖数智 · SunLin-DIT** 单体多模块企业级开发底座，基于 [ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（`master-jdk25` 线，基线 `v2026.10(jdk25)`，MIT 协议）二次开发与长期治理。保留系统功能、基础设施、工作流、支付、报表、公众号、AI、IM 八大业务模块，移除商城/会员/ERP/WMS/CRM/MES/HRM/FMS/PMS/OA/IoT 等模块，数据资产、品牌标识符与上游演示数据已完成规范化重建。
+<p align="center">
+  <b>单体多模块 · 一次编译 · 一个进程 · 支撑 3~5 年自主演进</b><br>
+  <sub>基线 <code>baseline/1.0.0</code> ← ruoyi-vue-pro <code>v2026.10(jdk25)</code> @ <code>67be917c</code> · 唯一入口 <code>sunlin-server</code> · <code>:48080</code></sub>
+</p>
 
-> 本仓是后端治理权威：账号体系、API 契约、提交/跟版规范以本仓 `docs/governance/` 与 `AGENTS.md` 为准。
-> 配套前端：[sunlin-admin-ui](https://github.com/liaozip/sunlin-admin-ui)。
+---
 
-## 🐶 新手必读
+## ▍ 01 · 项目定位
 
-- 本地联调地址：后端 `http://127.0.0.1:48080`，前端 `http://127.0.0.1:5273`（跨机把 127.0.0.1 换成服务器 IP）。
-- 默认账号：`SunLin / SunLin@888`（唯一超管，租户「燊霖数智」；其余演示账号密码同为 `SunLin@888`，生产部署前必须修改）。
-- 启动文档：本文「快速开始」+ `docs/governance/init-checklist.md`。
-- 原理与流程：`docs/guide/`；治理事实：`docs/governance/`；AI 代理约束：`AGENTS.md` 与 `.claude/skills/`。
+**SunLin-DIT（燊霖数智）** 是一套面向长期自主演进的企业级单体多模块底座：运行基座为 JDK 25 + Spring Boot 4，保留系统、基础设施、工作流、报表、支付、公众号、AI、IM 九大业务模块，裁剪掉不需要的十一个模块，并把品牌标识、数据资产、文档体系与 AI 代理约束一并规范化。
 
-## 🐰 版本说明
+- **单体优先** —— 一次编译、一个进程、一个 `sunlin-server.jar`，运维与排障面收敛；不为"看起来先进"引入微服务拆分。
+- **治理优先** —— 上游可跟版（季度窗口）、品牌可重放（双向幂等脚本）、改动可追溯（补丁登记 + Conventional Commits）。
+- **合规优先** —— MIT 协议与上游署名原样保留；上游演示数据、推广外链、演示账号在数据资产层彻底清理。
 
-| 版本 | 分支 / 基线 | 说明 |
-|---|---|---|
-| 上游完整版 | `master-jdk25` / `v2026.10(jdk25)` | JDK 25 + Spring Boot 4.x，本仓跟版源 |
-| 本仓基线 | `main` / `baseline/1.0.0` | 对齐上游 `v2026.10(jdk25)` commit `67be917c`，锚点 tag 永不移动 |
-| 本仓版本 | `sunlin-vX.Y.Z` | X=换线/不兼容重构，Y=一次上游跟版，Z=自有修复（详见 `docs/governance/version-map.md`） |
+> **本仓是治理权威**：账号体系、API 契约、提交与跟版规范以 `AGENTS.md` + `docs/governance/` 为准。配套前端 [sunlin-admin-ui](https://github.com/liaozip/sunlin-admin-ui)。
 
-## 🐯 平台简介
+## ▍ 02 · 核心能力
 
-- 单体多模块架构，支撑 3~5 年自主演进，不引入微服务拆分；唯一启动入口 `sunlin-server`（`sunlin-server.jar`）。
-- 主库 PostgreSQL 16+；缓存 Redis 6+；对象存储 RustFS（S3 兼容，禁 MinIO）。
-- 权限：Spring Security + Token + Redis，多终端认证、SSO 单点登录、动态菜单与按钮级权限、SaaS 多租户与数据范围。
-- 工作流 Flowable 8.0.0，动态表单、在线设计、会签/或签、多种任务分配，支持信创库 Liquibase 方言适配源码（达梦）。
-- 基础设施：代码生成器（Java/Vue/SQL/单测）、配置管理、定时任务、文件服务、WebSocket、API 日志、监控中心。
-- AI：传统 AI 模块 + Spring AI 2.0.1 双实现；IM：私聊/群聊/频道/通话（LiveKit）。
-- 数据资产自持：`sunlin-db/` 提供 PG 标准库、五方言信创 schema、规范演示数据与一键清除/校验脚本。
-- 上游可跟随：`scripts/brand-apply.sh` / `brand-revert.sh` 双向桥接 + 补丁登记表 + 六个项目级 skill，季度跟版窗口。
-
-## 🐲 信创兼容与数据库支持
-
-| 类别 | 支持情况 | 说明 |
-|---|---|---|
-| 主推关系库 | PostgreSQL 16+ | 标准库 `sunlin-db/postgresql/`（89 表 + 规范数据），唯一初始化入口 |
-| 国产关系库 | 达梦 DM8、人大金仓 KingBaseES、瀚高 HighGo、openGauss、OceanBase | `sunlin-db/{dm8,kingbase,highgo,opengauss,oceanbase}/schema.sql`，以 PG 标准库为基准生成，零演示数据 |
-| 达梦 Flowable | 6.8.0 / 8.0.0 Liquibase SPI 补丁与测试工程 | `sunlin-db/dm8/flowable-patch-*`，参考资产，按需引入 |
-| 对象存储 | RustFS（S3 兼容）、本地、数据库 | 业务只依赖 FileClient 抽象与标准 S3 语义，禁 MinIO 专用代码 |
-| 缓存 | Redis 6+ | - |
-
-方言脚本为静态转换产物，首次在目标库部署须实测 DDL 与 Spring 启动；增量迁移统一写 `sunlin-db/migration/`，上游 `sql/` 已废弃移除。
-
-## 🐳 项目关系
-
-### 后端项目（本仓）
-
-- GitHub 主仓：`git@github.com:liaozip/sunlin-admin.git`；Gitee 镜像：`git@gitee.com:liaozip/sunlin-admin.git`。
-- 推送一律走 `scripts/git-push-all.sh`（两仓同步，任一失败即整体失败）；`upstream-gitee` / `upstream-github` 只读，永不推送。
-
-### 前端项目
-
-- 仓库：[sunlin-admin-ui](https://github.com/liaozip/sunlin-admin-ui)（私有仓，同时镜像到 Gitee），Vue 3.5.34 + Vite 8.1.4 + Element Plus 2.13.7。
-- 前后端 API 契约与配置键（如 `sunlin.im.*`）硬联动，跟版必须同期合入同名上游 tag。
-
-## 😎 开源协议
-
-- 本仓库沿用 [MIT License](LICENSE)，协议文件保持上游原样。
-- 基于 [ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（MIT）构建，保留源码中 `@author 芋道源码` 等上游署名；致谢与出处见本文末。
-
-## 🐼 内置功能
-
-### 系统功能（system）
-
-| 功能 | 说明 |
+| 模块 | 关键能力 |
 |---|---|
-| 用户 / 角色 / 菜单 | 账号体系与 RBAC、数据范围权限、动态菜单与按钮权限 |
-| 部门 / 岗位 / 字典 | 树形组织、职务管理、数据字典 |
-| 租户管理 | SaaS 多租户、租户套餐与隔离 |
-| OAuth 2.0 / 三方登录 | SSO 单点登录、微信/钉钉等社会化登录 |
-| 审计日志 / 消息中心 | 登录与操作日志、站内信与通知 |
+| `system` | 用户 / 角色 / 菜单 / 部门 / 岗位 / 字典；SaaS 多租户与租户套餐；OAuth 2.0 与三方登录；登录与操作日志、站内信 |
+| `infra` | 代码生成（单表 · 树表 · 主子表 → Java / Vue / SQL / 单测）；参数配置；定时任务；文件服务（本地 · 数据库 · S3）；API 文档与日志；多数据源；WebSocket；监控中心 |
+| `bpm` | Flowable 8 流程模型与定义、审批中心、动态表单、用户分组、会签 / 或签；附达梦 Liquibase 方言补丁源码 |
+| `report` | 报表设计器（JimuReport）、大屏设计器（GoView）、仪表盘设计器 |
+| `pay` | 支付应用与商户、支付 / 退款 / 转账订单、回调通知、钱包 |
+| `mp` | 公众号账号、粉丝与标签、素材与菜单、自动回复、模板消息、数据统计 |
+| `im` | 私聊 / 群聊 / 频道 / 通话（LiveKit）、敏感词、表情与统计 |
+| `ai` · `ai1-springai` | AI 对话 / 绘画 / 写作 / 音乐 / 思维导图 / 知识库 / 工作流；Spring AI 2.0.1 独立实现（智能体 / 技能 / MCP / 记忆） |
 
-### 基础设施（infra）
+## ▍ 03 · 技术架构
 
-| 功能 | 说明 |
-|---|---|
-| 代码生成 | 单表/树表/主子表，生成 Java、Vue、SQL 与单元测试 |
-| 配置管理 / 定时任务 | 动态配置、在线调度与执行日志 |
-| 文件服务 | 本地 / 数据库 / S3（RustFS）存储 |
-| API 接口 / API 日志 | Swagger 文档、访问与异常日志 |
-| 数据源配置 / WebSocket / 监控中心 | 多数据源、实时通信、系统监控 |
+```text
+┌─ SUNLIN-SERVER       Spring Boot 4.1.2 · JDK 25 · HTTP :48080
+│
+├─ FRAMEWORK           common + 14 starters
+│                      security · mybatis-plus · redis · flowable · rustfs
+│
+├─ BUSINESS MODULES    system · infra · bpm · report
+│                      pay · mp · im · ai · ai1-springai
+│
+└─ DATA LAYER          PostgreSQL 16+ (89 tables) · 5 dialects
+                       Redis 6+ · RustFS (S3 compatible)
+```
 
-### 工作流程（bpm）
+依赖方向自上而下：业务模块只依赖 `sunlin-framework` 的 starter，模块之间不互相依赖；所有存储访问统一走框架抽象（`FileClient`、多数据源、Redis 客户端），业务代码不绑定具体厂商。
 
-基于 Flowable 8.0.0：流程模型设计与部署、审批中心、动态表单、用户分组；附达梦 Liquibase 方言补丁源码与独立测试工程。
+## ▍ 04 · 技术栈
 
-### 支付（pay） / 报表（report）
-
-支付应用、商户、支付订单、退款订单、回调通知、钱包与转账订单；报表设计器、大屏设计器、仪表盘设计器。
-
-### 微信公众号（mp） / IM 即时通讯（im）
-
-公众号账号、标签、粉丝、消息、素材、菜单、自动回复与模版消息；IM 数据统计、敏感词、表情、私聊、群聊、通话记录与频道管理。
-
-### AI 大模型（ai / ai1-springai）
-
-AI 对话、绘画、写作、音乐、思维导图、知识库、工作流；Spring AI 2.0.1 独立实现随 AI 模块保留。
-
-## 🐨 技术栈
-
-### 模块
-
-| 模块 | 说明 |
-|---|---|
-| `sunlin-dependencies` | 依赖版本管理（BOM） |
-| `sunlin-framework` | 框架扩展：common + 14 个 starter |
-| `sunlin-server` | 唯一启动入口 |
-| `sunlin-module-system` / `infra` | 系统功能 / 基础设施 |
-| `sunlin-module-bpm` / `report` | 工作流 / 报表 |
-| `sunlin-module-pay` / `mp` | 支付 / 微信公众号 |
-| `sunlin-module-im` / `ai` / `ai1-springai` | 即时通讯 / AI / Spring AI |
-
-### 框架（实测版本）
+**运行基座（实测版本）**
 
 | 组件 | 版本 | 组件 | 版本 |
 |---|---|---|---|
 | JDK | 25 | Spring Boot | 4.1.2 |
-| Spring AI | 2.0.1 | MyBatis Plus | 3.5.17 |
+| Spring AI | 2.0.1 | MyBatis-Plus | 3.5.17 |
 | Flowable | 8.0.0 | Redisson | 4.8.0 |
 | Druid | 1.2.28 | Dynamic Datasource | 4.6.0 |
 | Springdoc | 3.1.1 | Knife4j | 4.5.0 |
 | MapStruct | 1.7.0.Beta2 | Lombok | 1.18.48 |
 | Velocity | 2.4.1 | Maven `revision` | 1.0.0-SNAPSHOT |
 
-## 🐷 快速开始
+**工程模块（根 pom 12 个）**
 
-前置：JDK 25（`~/jdks/jdk25`，系统默认 java 17 不可用）、Maven 3.9+、PostgreSQL 16+、Redis 6+。
+| 模块 | 职责 |
+|---|---|
+| `sunlin-dependencies` | 依赖版本管理（BOM） |
+| `sunlin-framework` | 框架扩展：`common` + 14 个 starter |
+| `sunlin-server` | 唯一启动入口 |
+| `sunlin-module-system` / `infra` | 系统功能 / 基础设施 |
+| `sunlin-module-bpm` / `report` | 工作流 / 报表 |
+| `sunlin-module-pay` / `mp` | 支付 / 微信公众号 |
+| `sunlin-module-im` / `ai` / `ai1-springai` | 即时通讯 / AI / Spring AI |
+
+## ▍ 05 · 快速开始
+
+前置：JDK 25（本机 `~/jdks/jdk25`，系统默认 java 17 不可用）、Maven 3.9+、PostgreSQL 16+、Redis 6+。
 
 ```bash
-# 1) 编译（JDK 25）
+# 0 · 获取代码
+git clone git@github.com:liaozip/sunlin-admin.git && cd sunlin-admin
+
+# 1 · 编译（必须指定 JDK 25）
 JAVA_HOME=~/jdks/jdk25 mvn -DskipTests compile
 
-# 2) 初始化数据库（仅空库；默认库 sunlin_admin）
+# 2 · 初始化空库（唯一入口，默认库 sunlin_admin）
 bash sunlin-db/scripts/init.sh sunlin_admin
 
-# 3) 规范校验（8 项闸门全绿）
+# 3 · 规范校验（8 项闸门全绿）
 psql -h 127.0.0.1 -U sunlin_admin -d sunlin_admin -f sunlin-db/scripts/validate.sql
-# 或走 skill 封装：bash .claude/skills/sql-bootstrap/scripts/validate.sh sunlin_admin
 
-# 4) 出包（必须先删旧 jar，否则增量构建跳过 repackage）
+# 4 · 出包（先删旧 jar，否则增量构建会跳过 repackage）
 rm -f sunlin-server/target/sunlin-server.jar*
 JAVA_HOME=~/jdks/jdk25 mvn -o -DskipTests install -pl sunlin-server -am
 
-# 5) 启动：后端 48080；前端在 sunlin-admin-ui 仓库 pnpm run dev-server（5273）
-# 登录 SunLin / SunLin@888
+# 5 · 启动
+java -jar sunlin-server/target/sunlin-server.jar     # http://127.0.0.1:48080
 ```
 
-学完项目结构后重建干净环境：`bash sunlin-db/scripts/clean-demo.sh`（自动备份 + 确认，保留表结构/菜单/字典/超管）。
+> **默认账号** `SunLin / SunLin@888`，租户「燊霖数智」。仅用于本地开发，生产部署前必须修改。
+>
+> **前端** 在 [sunlin-admin-ui](https://github.com/liaozip/sunlin-admin-ui) 仓库执行 `pnpm run dev-server` → `http://localhost:5173`。
 
-## 🐔 工程规范与 AI 代理
+需要干净环境时执行 `bash sunlin-db/scripts/clean-demo.sh`：自动备份并二次确认，保留表结构、菜单、字典与超管。
 
-- `AGENTS.md`：技术栈、目录约定、唯一标识符映射、禁止事项（事故级）。
-- `docs/guide/`：模块分层、品牌映射、跟版流程、数据库、codegen、清理分类、数据资产八篇开发指南。
-- `docs/governance/`：初始化清单、版本映射、提交规范、补丁登记表。
-- `.claude/skills/`（6 个）：`upstream-module-import`、`upstream-version-merge`、`brand-replace`、`promo-demo-cleanup`、`sql-bootstrap`、`codegen-fixture-sync`。
-- 提交 Conventional Commits + sign-off；改框架源码先进补丁登记表；批量替换先 dry-run。
+## ▍ 06 · 目录结构
 
-## 🐙 数据资产
-
+```text
+sunlin-admin/
+├── sunlin-server/         唯一启动入口（sunlin-server.jar）
+├── sunlin-framework/      common + 14 个 starter
+├── sunlin-dependencies/   依赖版本 BOM
+├── sunlin-module-*/       9 个业务模块
+├── sunlin-db/             PG 标准库 · 五方言 schema · 初始化与校验脚本
+├── scripts/               品牌桥接（brand-apply / brand-revert）与双推脚本
+├── docs/guide/            架构原理与流程（唯一权威，7 篇）
+├── docs/governance/       版本映射 · 提交规范 · 补丁登记 · 初始化清单
+├── docs/assets/           README 品牌头图
+├── .claude/skills/        6 个项目级代理技能
+└── AGENTS.md              AI 代理硬约束（技术栈 / 目录 / 映射 / 禁令）
 ```
-sunlin-db/
-├── postgresql/     PG 标准库 01_schema~06_notice（89 表 + 规范数据，唯一初始化源）
-├── {dm8,kingbase,highgo,opengauss,oceanbase}/   五方言 schema.sql + README（零演示数据）
-├── cleanup/        clean_demo_data.sql（一键清演示数据）
-├── scripts/        init.sh / clean-demo.sh / validate.sql / gen_dialects.py
-└── migration/      我方增量迁移约定
-```
 
-上游演示数据（hrmteam、测试权限、mock 云存储 AK 等）已彻底清理；`@author 芋道源码` 署名、MIT 协议文本与合法出处引用按许可要求保留。
+## ▍ 07 · 工程治理
 
-## 🤝 致谢与声明
+| 约束 | 事实与强制手段 |
+|---|---|
+| 品牌 | 唯一映射表；`brand-apply.sh` / `brand-revert.sh` 双向幂等 |
+| 上游 | remote 只读，季度窗口；`upstream-version-merge` skill |
+| 框架 | 改动前登记 `patch-registry.md` 补丁号 |
+| 提交 | Conventional Commits + `-s` sign-off |
+| 推送 | `git-push-all.sh` 双仓同步，任一失败即整体失败 |
+| 数据 | `sunlin-db/scripts/init.sh` 唯一入口，上游 `sql/` 已移除 |
 
-本项目基于 [ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（[芋道源码](https://doc.iocoder.cn)，MIT License）构建，保留模块的框架设计与代码沿用其成果，在此致谢。上游演示数据、推广信息与外链已按 MIT 合规边界清理；修改与裁剪记录见 `docs/governance/` 与 git 历史（基线锚点 `baseline/1.0.0`）。
+> **事故级禁止**：向 `upstream-*` 推送 · 对已推送提交 `--amend` · 改配置后只 `compile` 就部署（配置打进 jar，必须重打包并核对）· 引入 MinIO 或厂商专用存储代码。
+
+**代理技能**（`.claude/skills/`）：`upstream-version-merge` · `upstream-module-import` · `brand-replace` · `promo-demo-cleanup` · `sql-bootstrap` · `codegen-fixture-sync`。
+
+## ▍ 08 · 生态与版本
+
+**版本配对**
+
+| 层 | 本仓版本 | 上游基线 | 锚点 tag |
+|---|---|---|---|
+| 后端 | `sunlin-v1.0.0` | ruoyi-vue-pro `v2026.10(jdk25)` @ `67be917c` | `baseline/1.0.0` |
+| 前端 | `sunlin-ui-v1.0.0` | yudao-ui-admin-vue3 `v2026.10` @ `283486d` | `baseline/ui-1.0.0` |
+
+版本规则：`X` = 换线 / 不兼容重构，`Y` = 一次上游跟版，`Z` = 自有修复；前后端**同期跟版**，避免接口契约漂移。详见 `docs/governance/version-map.md`。
+
+**数据库与信创支持**
+
+| 类别 | 支持与说明 |
+|---|---|
+| 主库 | PostgreSQL 16+；`sunlin-db/postgresql/` 89 表 + 规范数据 |
+| 信创库 | 达梦 DM8 / 金仓 / 瀚高 / openGauss / OceanBase，`sunlin-db/{dm8,kingbase,...}/schema.sql` |
+| 达梦补丁 | Flowable 6.8 / 8.0 Liquibase SPI，`sunlin-db/dm8/flowable-patch-*` |
+| 存储 | RustFS（S3 兼容）/ 本地 / 数据库，只依赖 `FileClient` 抽象 |
+| 缓存 | Redis 6+；Token、字典、配置与分布式锁 |
+
+> 方言脚本为静态转换产物，首次在目标库部署须实测 DDL 与 Spring 启动；增量迁移统一写 `sunlin-db/migration/`。
+
+## ▍ 09 · 致谢与许可
+
+本项目基于 [ruoyi-vue-pro](https://github.com/YunaiV/ruoyi-vue-pro)（[芋道源码](https://doc.iocoder.cn)，MIT License）构建，保留模块的框架设计与代码沿用其成果，在此致谢。上游演示数据、推广信息与外链已按 MIT 合规边界清理；修改与裁剪记录见 `docs/governance/` 与 git 历史。
+
+本仓库沿用 [MIT License](LICENSE)，协议文件与源码中 `@author 芋道源码` 等上游署名按许可要求原样保留。
