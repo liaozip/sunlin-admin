@@ -63,6 +63,21 @@ git branch -D master
 | `upstream-github/*` | GitHub 远程跟踪引用 | tag SHA 校验与 Gitee 故障兜底 |
 | `upstream/follow-<tag>`（临时分支） | 每次跟版时从 main 新建 | 上游 merge 在此分支进行，验证通过后 `--no-ff` 合入 main |
 
+### 4.1 远程仓库拓扑与双推规范（2026-11-16 增补，用户决策）
+
+| remote | 仓库 | 角色 |
+|---|---|---|
+| `origin` | `git@github.com:liaozip/sunlin-admin.git`（私有） | 主仓：CI（GitHub Actions）、PR 流程、发布物源头 |
+| `origin-gitee` | `git@gitee.com:liaozip/sunlin-admin.git`（私有） | 镜像仓：国内加速与容灾备份，**只同步不开发** |
+| `upstream-gitee` / `upstream-github` | ruoyi-vue-pro 官方仓库 | 上游只读源，**永不 push** |
+
+规则：
+
+1. `main` 与正式 tag 的一切推送必须经 `scripts/git-push-all.sh` 双推；GitHub 成功而 Gitee 失败视为整体失败，修复后重推。
+2. Gitee 镜像仓禁止直接开发：不得在其上产生本地提交、不得在 Gitee 开分支/合 PR。
+3. 基线冻结时一次性推送全量 tags 作为对照锚点（已执行）；此后日常推送仅携带我方 annotated tag（脚本用 `--follow-tags`），上游新 tags 通过双 remote fetch 自然获得，不手工推送。
+4. Gitee 通道凭证：SSH key 与 GitHub 共用（`~/.ssh/id_ed25519.pub`，备注 bill-ocr-dev）；推送报 `Permission denied` 时先跑 `ssh -T git@gitee.com` 自检。
+
 ## 5. 上游活跃度基线（实测 2026-11-16，佐证基线分支选择）
 
 | 分支 | 90 天提交数 | 最新提交 |
