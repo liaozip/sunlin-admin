@@ -42,6 +42,8 @@ sunlin-module-ai        AI 能力（+ ai1-springai：Spring AI）
 docs/governance/        治理文档（初始化清单/版本映射/提交规范/补丁登记表）
 ```
 
+配套前端仓库：[sunlin-admin-ui](https://github.com/liaozip/sunlin-admin-ui)（Vue 3.5.34 + Vite 8.1.4 + Element Plus 2.13.7，基线 `baseline/ui-1.0.0` = 上游 yudao-ui-admin-vue3 `v2026.10`）——API 契约与配置键前后端硬联动（如 `sunlin.im.*`），跟版必须**同期合入同名上游 tag**；前端治理文档见该仓 `docs/governance/`。
+
 ## 快速开始
 
 前置：JDK 25、Maven 3.9+、PostgreSQL 16+（主库目标）、Redis 6+。
@@ -51,6 +53,7 @@ mvn -DskipTests compile          # 全模块编译
 # 数据库初始化：sql/postgresql/ruoyi-vue-pro.sql（PostgreSQL）或 sql/mysql/ruoyi-vue-pro.sql（MySQL 参考）
 # 启动入口：sunlin-server，默认端口 48080
 # 默认超管账号：SunLin / SunLin@888（默认租户 1）
+# 前端启动：仓库 sunlin-admin-ui，pnpm install && pnpm run dev-server（详见其 README）
 ```
 
 ## 治理规范
