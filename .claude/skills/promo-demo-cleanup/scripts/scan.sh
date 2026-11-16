@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
 cd "$ROOT"
 PAT='yudao|iocoder\.cn|zsxq|zhijiantianya|YunaiV|javayuanma|cn/iocoder|cn\.iocoder|xingyu4j|yuanma|芋艿|芋道'
-EXC=( ':!README.md' ':!LICENSE' ':!docs/governance/**' ':!scripts/brand_core.py' )
+# 文档类（AGENTS/docs/.claude）引用这些词做说明，属合法内容，不纳入残留判定
+EXC=( ':!README.md' ':!LICENSE' ':!AGENTS.md' ':!docs/**' ':!.claude/**' ':!scripts/brand_core.py' )
 
 echo "=== 残留扫描（合法保留项已排除） ==="
 OUT=$(git grep -inE "$PAT" -- . "${EXC[@]}" 2>/dev/null | grep -v '@author' || true)

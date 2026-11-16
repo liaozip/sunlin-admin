@@ -42,7 +42,7 @@ SQL 基线中的演示行并非都能删除。以 `system_users` 为例，id=103
 
 ## 清理后的验证
 
-1. 全量 grep 关键词在"合法保留项之外"为 0：`yudao`、`iocoder.cn`、`zsxq`、`zhijiantianya`、`YunaiV`、`javayuanma`、`cn/iocoder`、`cn.iocoder`、`xingyu4j`、`yuanma`、`芋艿`、`芋道`。
+1. 全量 grep 关键词在"合法保留项之外"为 0：`yudao`、`iocoder.cn`、`zsxq`、`zhijiantianya`、`YunaiV`、`javayuanma`、`cn/iocoder`、`cn.iocoder`、`xingyu4j`、`yuanma`、`芋艿`、`芋道`。合法保留项除下文 B 类外，还包括文档类文件（`README.md`、`AGENTS.md`、`docs/**`、`.claude/**`）——它们引用这些词是为说明"要清理什么"，不是展示残留；扫描脚本已排除这些路径。
 2. `mvn -DskipTests compile` 通过。
 3. 若涉及 codegen：`CodegenEngine*Test` 全绿。
 4. 若涉及配置：重新出包并核对 jar 内 yaml。
