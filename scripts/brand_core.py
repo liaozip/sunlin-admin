@@ -51,7 +51,8 @@ def migrate_dirs(direction: str):
                            capture_output=True, text=True).stdout.split()
     for root in roots:
         root = Path(root)
-        java = root.parent                      # .../java
+        # root 形如 .../src/main/java/cn/iocoder/yudao，java 目录=root 上三级
+        java = root.parents[2]
         target = java.joinpath(*tgt_chain)
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.exists():
