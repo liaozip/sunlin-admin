@@ -86,8 +86,8 @@ public class SocialClientServiceImplTest extends BaseDbUnitTest {
             AuthRequest authRequest = mock(AuthRequest.class);
             when(authRequestFactory.get(eq("WECHAT_MP"))).thenReturn(authRequest);
             // mock 方法
-            authStateUtilsMock.when(AuthStateUtils::createState).thenReturn("aoteman");
-            when(authRequest.authorize(eq("aoteman"))).thenReturn("https://example.com");
+            authStateUtilsMock.when(AuthStateUtils::createState).thenReturn("sunlin-test");
+            when(authRequest.authorize(eq("sunlin-test"))).thenReturn("https://example.com");
 
             // 调用
             String url = socialClientService.getAuthorizeUrl(socialType, userType, redirectUri);

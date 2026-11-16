@@ -9,7 +9,8 @@
 | `module-layout.md` | 模块分层、依赖方向、保留/已移除模块与依赖图 | upstream-module-import |
 | `brand-mapping.md` | 品牌替换映射表、双向桥接脚本原理、踩坑与不替换清单 | brand-replace、upstream-version-merge |
 | `workflows.md` | 跟版合并 SOP、引入模块 SOP、提交/双推规则、最小验证清单 | upstream-version-merge、upstream-module-import |
-| `database.md` | 基线脚本布局、方言差异、增量迁移约定、PG/Redis/存储初始化坑 | db-baseline-init |
+| `database.md` | PG/Redis/存储初始化坑、方言差异（历史）、数据资产目录关系 | sql-bootstrap |
+| `sql-bootstrap.md` | 数据资产设计、废弃上游 SQL 的原因、规范数据标准、生命周期与校验 | sql-bootstrap |
 | `codegen.md` | 代码生成引擎的模板→变量→产物链路、断言基线同步原理 | codegen-fixture-sync |
 | `cleanup.md` | 上游残留的 A/B 分类标准、外键安全边界、为何保留 MIT 署名 | promo-demo-cleanup |
 

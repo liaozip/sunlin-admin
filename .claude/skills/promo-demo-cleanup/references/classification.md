@@ -17,7 +17,6 @@
 - `@author 芋道源码`（MIT 署名）
 - `LICENSE`、README 与 `docs/governance/` 的出处引用
 - `scripts/brand_core.py` 的 `com.sunlin.dit → cn.iocoder.yudao` 反向映射
-- SQL 基线文件名 `ruoyi-vue-pro.sql`、`sql/tools/` 转换工具
 
 ## 外键安全清单（禁止删行）
 

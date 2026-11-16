@@ -17,7 +17,7 @@
 - 已移除且不得私自恢复：`mall/member/erp/wms/crm/mes/hrm/fms/pms/oa/iot`、`yudao-ui`；需要时走 skill `upstream-module-import`。
 - `script/` = 上游运维示例（jenkins/seata/sharding/sentinel/docker-compose/shell）；`scripts/` = 我方治理桥接脚本（`brand_core.py`、`brand-apply.sh`、`brand-revert.sh`、`git-push-all.sh`）。两者职责不可混用。
 - 我方自有扩展约定 `com.sunlin.dit.ext.*` / `sunlin-ext-*`；新增模块必须进根 pom `<modules>`。
-- 数据库：上游基线 `sql/<dialect>/ruoyi-vue-pro*.sql` 只作参考；我方增量迁移目录 `sunlin-db/migration`（尚未落地时先建目录再写脚本，不写进上游 sql/）。
+- 数据库：上游 `sql/` 已废弃并移除，**禁止**用它初始化；唯一初始化入口 `sunlin-db/scripts/init.sh`（空库），清演示数据 `clean-demo.sh`，规范校验 `validate.sql`。增量迁移走 `sunlin-db/migration/`。详见 `docs/guide/sql-bootstrap.md`。
 - `docs/guide/` 是开发指南（原理与流程），`docs/governance/` 是治理记录；skill 正文只引用路径，不复制内容。
 
 ## 标识符映射（唯一一套，详见 docs/guide/brand-mapping.md）

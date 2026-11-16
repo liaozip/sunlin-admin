@@ -26,7 +26,6 @@
 | `LICENSE` MIT 协议文本 | 许可合规要求 |
 | README、`docs/governance/` 中对 ruoyi-vue-pro 的出处引用与致谢 | 合法来源说明，非推广 |
 | `scripts/brand_core.py` 中的反向映射（`com.sunlin.dit → cn.iocoder.yudao`） | 跟版 revert 必需的工具逻辑，不是展示残留 |
-| SQL 基线文件名 `ruoyi-vue-pro.sql` 与 `sql/tools/` 转换工具 | 上游基线出处 |
 | codegen 断言基线里的 `@author`（生成测试数据，非源码署名） | 需与 `table.json` 的 author 字段一致 |
 
 ## 外键安全边界（最关键）
