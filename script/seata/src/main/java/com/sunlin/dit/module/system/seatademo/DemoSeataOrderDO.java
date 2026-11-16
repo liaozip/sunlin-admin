@@ -9,7 +9,7 @@ import lombok.*;
 /**
  * 分布式事务示例订单 DO
  *
- * 位于 yudao_seata_order 演示库，对应 seata_order 数据源
+ * 位于 sunlin_seata_order 演示库，对应 seata_order 数据源
  *
  * @author 芋道源码
  */

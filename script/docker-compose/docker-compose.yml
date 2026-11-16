@@ -1,8 +1,8 @@
-# 芋道 Boot 单体版 Docker Compose 入门部署：yudao-server + 前端 Nginx + MySQL + Redis
+# 芋道 Boot 单体版 Docker Compose 入门部署：sunlin-server + 前端 Nginx + MySQL + Redis
 # 使用说明见同目录 README.md；需 Docker Compose V2.20.2 及以上（docker compose 命令）
 # 本文件中的相对路径，均相对于本文件所在目录，与执行命令时的当前目录无关
 
-name: yudao-boot
+name: sunlin-boot
 
 services:
   mysql:
@@ -15,7 +15,7 @@ services:
       TZ: Asia/Shanghai
       MYSQL_DATABASE: ${MYSQL_DATABASE:-ruoyi-vue-pro}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请在 .env 中设置 MYSQL_ROOT_PASSWORD}
-      MYSQL_USER: ${MYSQL_USER:-yudao}
+      MYSQL_USER: ${MYSQL_USER:-sunlin}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 .env 中设置 MYSQL_PASSWORD}
     volumes:
       - mysql-data:/var/lib/mysql
@@ -60,21 +60,21 @@ services:
       timeout: 5s
       retries: 10
 
-  yudao-server:
-    # 使用模块自带的 Dockerfile，需先在源码根目录执行 mvn 打包，生成 yudao-server/target/yudao-server.jar
+  sunlin-server:
+    # 使用模块自带的 Dockerfile，需先在源码根目录执行 mvn 打包，生成 sunlin-server/target/sunlin-server.jar
     build:
-      context: ../../yudao-server
-    image: yudao-server:${IMAGE_TAG:-local}
+      context: ../../sunlin-server
+    image: sunlin-server:${IMAGE_TAG:-local}
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
       JAVA_OPTS: ${JAVA_OPTS:--Xms512m -Xmx512m -Djava.security.egd=file:/dev/./urandom}
       # 数据库：主库、从库都要覆盖，否则会使用 application-${SPRING_PROFILES_ACTIVE}.yaml 中的 127.0.0.1
       SPRING_DATASOURCE_DYNAMIC_DATASOURCE_MASTER_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-ruoyi-vue-pro}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
-      SPRING_DATASOURCE_DYNAMIC_DATASOURCE_MASTER_USERNAME: ${MYSQL_USER:-yudao}
+      SPRING_DATASOURCE_DYNAMIC_DATASOURCE_MASTER_USERNAME: ${MYSQL_USER:-sunlin}
       SPRING_DATASOURCE_DYNAMIC_DATASOURCE_MASTER_PASSWORD: ${MYSQL_PASSWORD}
       SPRING_DATASOURCE_DYNAMIC_DATASOURCE_SLAVE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-ruoyi-vue-pro}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
-      SPRING_DATASOURCE_DYNAMIC_DATASOURCE_SLAVE_USERNAME: ${MYSQL_USER:-yudao}
+      SPRING_DATASOURCE_DYNAMIC_DATASOURCE_SLAVE_USERNAME: ${MYSQL_USER:-sunlin}
       SPRING_DATASOURCE_DYNAMIC_DATASOURCE_SLAVE_PASSWORD: ${MYSQL_PASSWORD}
       # Redis：Spring Boot 4.x 使用 spring.data.redis.*
       SPRING_DATA_REDIS_HOST: redis
@@ -107,7 +107,7 @@ services:
           create_host_path: false
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      - yudao-server
+      - sunlin-server
 
 volumes:
   mysql-data:

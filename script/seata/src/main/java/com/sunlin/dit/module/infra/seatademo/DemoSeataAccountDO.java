@@ -8,7 +8,7 @@ import lombok.*;
 /**
  * 分布式事务示例账户 DO
  *
- * 位于 yudao_seata_account 演示库，对应 seata_account 数据源
+ * 位于 sunlin_seata_account 演示库，对应 seata_account 数据源
  *
  * @author 芋道源码
  */
