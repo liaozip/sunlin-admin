@@ -30,6 +30,14 @@
 - 定时任务仅保留保留模块的日志清理类且默认禁用。
 - 通知/公告为业务相关规范示例，禁止"我是 1 我开始 2 了"/2018 维护通知。
 
+## 信创库方言
+
+- 每个信创库独立目录：`sunlin-db/{kingbase,highgo,opengauss,dm8,oceanbase}/`，含 `schema.sql` + `README.md`。
+- 方言 schema 以我方 PG 标准库为唯一基准，用 `sunlin-db/scripts/gen_dialects.py` 生成，**严禁**从上游演示库拷贝数据。
+- 结构必须与标准库一致：89 表 / 88 主键 / 47 外键 / 4 唯一 / 162 索引 / 45 序列；生成后静态校验通过才提交。
+- 达梦 `flowable-patch-*` 是参考资产（Liquibase SPI 适配源码），不编入主构建；8.0.0 对应当前 Flowable 8.0.0。
+- 首次在目标库部署必须实测 DDL 与 Spring 启动，结果回填各目录 README。
+
 ## 校验闸门
 
 `validate.sql` 八项全为 0/1（符合预期）后才能交付，详见 `docs/guide/sql-bootstrap.md`。

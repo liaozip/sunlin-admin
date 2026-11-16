@@ -10,10 +10,21 @@
 
 ```
 sunlin-db/
-├── bootstrap/      01_schema ~ 06_notice：空库初始化（唯一入口）
+├── bootstrap/      01_schema ~ 06_notice：空库初始化（唯一入口，PG 原生）
 ├── cleanup/        clean_demo_data.sql：清到干净开发环境
-└── scripts/        init.sh / clean-demo.sh / validate.sql
+├── scripts/        init.sh / clean-demo.sh / validate.sql / gen_dialects.py
+├── kingbase/       人大金仓方言 schema.sql + README
+├── highgo/         瀚高方言 schema.sql + README
+├── opengauss/      openGauss 方言 schema.sql + README
+├── dm8/            达梦 DM8 方言 schema.sql + README + flowable-patch-*（Liquibase SPI 适配源码与测试工程）
+└── oceanbase/      OceanBase（MySQL 模式）方言 schema.sql + README
 ```
+
+## 信创库适配（为何保留、如何生成）
+
+上游的**演示数据**已废弃，但**信创适配能力**是资产，必须保留：各信创库的方言脚本现以我方 PG 标准库 `bootstrap/01_schema.sql` 为唯一基准，由 `scripts/gen_dialects.py` 静态转换生成，**不含任何演示数据**（89 表 / 139 约束 / 162 索引 / 45 序列，与标准库一致）。每个信创库独立子目录，`schema.sql` 为准，`README.md` 记录部署要点与校验口径。
+
+达梦的 `flowable-patch-6.8.0/`、`flowable-patch-8.0.0/` 是 Flowable Liquibase 的 DM8 方言 SPI 适配源码（当前 bpm 模块用 Flowable 8.0.0，对应 8.0.0 补丁），`flowable-patch-tests/` 是独立测试工程——它们只作参考资产，不编入主构建；需要时在 bpm 模块按目标库引入。方言脚本为静态转换产物，首次部署必须在目标库实测 DDL 与 Spring 启动后回填 README。
 
 ## 保留边界（为何是这些）
 
