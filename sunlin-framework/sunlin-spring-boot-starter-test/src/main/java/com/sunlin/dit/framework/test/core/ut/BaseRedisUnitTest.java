@@ -1,7 +1,7 @@
 package com.sunlin.dit.framework.test.core.ut;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.sunlin.dit.framework.redis.config.YudaoRedisAutoConfiguration;
+import com.sunlin.dit.framework.redis.config.SunlinRedisAutoConfiguration;
 import com.sunlin.dit.framework.test.config.RedisTestConfiguration;
 import org.redisson.spring.starter.RedissonAutoConfigurationV4;
 import org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration;
@@ -24,7 +24,7 @@ public class BaseRedisUnitTest {
             // Redis 配置类
             RedisTestConfiguration.class, // Redis 测试配置类，用于启动 RedisServer
             DataRedisAutoConfiguration.class, // Spring Redis 自动配置类
-            YudaoRedisAutoConfiguration.class, // 自己的 Redis 配置类
+            SunlinRedisAutoConfiguration.class, // 自己的 Redis 配置类
             RedissonAutoConfigurationV4.class, // Redisson 自动配置类
 
             // 其它配置类

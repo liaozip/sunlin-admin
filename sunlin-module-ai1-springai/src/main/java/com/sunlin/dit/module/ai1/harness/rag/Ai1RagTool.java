@@ -8,7 +8,7 @@ import cn.hutool.core.util.StrUtil;
 import com.sunlin.dit.module.ai1.controller.admin.knowledge.vo.base.Ai1KnowledgeSearchRespVO;
 import com.sunlin.dit.module.ai1.dal.dataobject.knowledge.Ai1KnowledgeBaseDO;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.llm.Ai1LlmModelFactory;
 import com.sunlin.dit.module.ai1.service.model.Ai1ModelService;
 import com.sunlin.dit.module.ai1.service.model.bo.Ai1ModelRespBO;
@@ -73,7 +73,7 @@ public class Ai1RagTool {
     private static final String METADATA_CHUNK_INDEX = "chunkIndex";
 
     @Resource
-    private YudaoAi1Properties ai1Properties;
+    private SunlinAi1Properties ai1Properties;
 
     @Resource
     private Ai1ModelService modelService;
@@ -269,7 +269,7 @@ public class Ai1RagTool {
      * 创建 Milvus 客户端：配置了用户名时，开启鉴权
      */
     private MilvusServiceClient createMilvusClient() {
-        YudaoAi1Properties.Milvus milvus = ai1Properties.getMilvus();
+        SunlinAi1Properties.Milvus milvus = ai1Properties.getMilvus();
         ConnectParam.Builder builder = ConnectParam.newBuilder()
                 .withUri(milvus.getUri())
                 .withDatabaseName(milvus.getDatabase());

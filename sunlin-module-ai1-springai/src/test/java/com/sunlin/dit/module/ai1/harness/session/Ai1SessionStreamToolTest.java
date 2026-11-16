@@ -8,7 +8,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.session.Ai1SessionMessageDO;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageRoleEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageStatusEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.llm.Ai1LlmChatTool;
 import com.sunlin.dit.module.ai1.harness.mcp.Ai1McpToolFactory;
 import com.sunlin.dit.module.ai1.harness.memory.Ai1MemoryTool;
@@ -105,7 +105,7 @@ public class Ai1SessionStreamToolTest extends BaseMockitoUnitTest {
     @Mock
     private RTopic stopTopic;
     @Spy
-    private YudaoAi1Properties ai1Properties = new YudaoAi1Properties();
+    private SunlinAi1Properties ai1Properties = new SunlinAi1Properties();
 
     @Mock
     private Ai1SessionMessageService sessionMessageService;

@@ -9,7 +9,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.session.Ai1SessionDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.session.Ai1SessionMessageDO;
 import com.sunlin.dit.module.ai1.dal.redis.memory.Ai1MemoryLockRedisDAO;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageStatusEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.session.Ai1SessionStreamTool;
 import com.sunlin.dit.module.ai1.service.agent.Ai1AgentService;
 import com.sunlin.dit.module.ai1.service.memory.Ai1MemoryService;
@@ -56,7 +56,7 @@ public class Ai1MemoryArchiveToolTest extends BaseMockitoUnitTest {
     @Mock
     private RLock snapshotLock;
     @Spy
-    private YudaoAi1Properties ai1Properties = new YudaoAi1Properties();
+    private SunlinAi1Properties ai1Properties = new SunlinAi1Properties();
 
     @Mock
     private Ai1AgentService agentService;

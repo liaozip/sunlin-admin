@@ -1,8 +1,8 @@
 package com.sunlin.dit.framework.test.core.ut;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.sunlin.dit.framework.datasource.config.YudaoDataSourceAutoConfiguration;
-import com.sunlin.dit.framework.mybatis.config.YudaoMybatisAutoConfiguration;
+import com.sunlin.dit.framework.datasource.config.SunlinDataSourceAutoConfiguration;
+import com.sunlin.dit.framework.mybatis.config.SunlinMybatisAutoConfiguration;
 import com.sunlin.dit.framework.test.config.SqlInitializationTestConfiguration;
 import com.alibaba.druid.spring.boot4.autoconfigure.DruidDataSourceAutoConfigure;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
@@ -28,13 +28,13 @@ public class BaseDbUnitTest {
 
     @Import({
             // DB 配置类
-            YudaoDataSourceAutoConfiguration.class, // 自己的 DB 配置类
+            SunlinDataSourceAutoConfiguration.class, // 自己的 DB 配置类
             DataSourceAutoConfiguration.class, // Spring DB 自动配置类
             DataSourceTransactionManagerAutoConfiguration.class, // Spring 事务自动配置类
             DruidDataSourceAutoConfigure.class, // Druid 自动配置类
             SqlInitializationTestConfiguration.class, // SQL 初始化
             // MyBatis 配置类
-            YudaoMybatisAutoConfiguration.class, // 自己的 MyBatis 配置类
+            SunlinMybatisAutoConfiguration.class, // 自己的 MyBatis 配置类
             MybatisPlusAutoConfiguration.class, // MyBatis 的自动配置类
             MybatisPlusJoinAutoConfiguration.class, // MyBatis 的Join配置类
 

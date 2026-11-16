@@ -1,6 +1,6 @@
 package com.sunlin.dit.module.pay.framework.web.config;
 
-import com.sunlin.dit.framework.swagger.config.YudaoSwaggerAutoConfiguration;
+import com.sunlin.dit.framework.swagger.config.SunlinSwaggerAutoConfiguration;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +18,7 @@ public class PayWebConfiguration {
      */
     @Bean
     public GroupedOpenApi payGroupedOpenApi() {
-        return YudaoSwaggerAutoConfiguration.buildGroupedOpenApi("pay");
+        return SunlinSwaggerAutoConfiguration.buildGroupedOpenApi("pay");
     }
 
 }

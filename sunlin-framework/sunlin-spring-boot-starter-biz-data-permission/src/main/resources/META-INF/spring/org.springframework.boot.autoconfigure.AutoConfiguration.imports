@@ -1,2 +1,2 @@
-com.sunlin.dit.framework.datapermission.config.YudaoDataPermissionAutoConfiguration
-com.sunlin.dit.framework.datapermission.config.YudaoDeptDataPermissionAutoConfiguration
+com.sunlin.dit.framework.datapermission.config.SunlinDataPermissionAutoConfiguration
+com.sunlin.dit.framework.datapermission.config.SunlinDeptDataPermissionAutoConfiguration

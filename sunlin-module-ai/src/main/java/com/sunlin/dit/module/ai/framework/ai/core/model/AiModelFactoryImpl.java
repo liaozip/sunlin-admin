@@ -10,7 +10,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.sunlin.dit.module.ai.enums.model.AiPlatformEnum;
 import com.sunlin.dit.module.ai.framework.ai.config.AiAutoConfiguration;
-import com.sunlin.dit.module.ai.framework.ai.config.YudaoAiProperties;
+import com.sunlin.dit.module.ai.framework.ai.config.SunlinAiProperties;
 import com.sunlin.dit.module.ai.framework.ai.core.model.baichuan.BaiChuanChatModel;
 import com.sunlin.dit.module.ai.framework.ai.core.model.doubao.DouBaoChatModel;
 import com.sunlin.dit.module.ai.framework.ai.core.model.hunyuan.HunYuanChatModel;
@@ -243,7 +243,7 @@ public class AiModelFactoryImpl implements AiModelFactory {
         String cacheKey = buildClientCacheKey(MidjourneyApi.class, AiPlatformEnum.MIDJOURNEY.getPlatform(),
                 apiKey, url);
         return Singleton.get(cacheKey, (Func0<MidjourneyApi>) () -> {
-            YudaoAiProperties.Midjourney properties = SpringUtil.getBean(YudaoAiProperties.class)
+            SunlinAiProperties.Midjourney properties = SpringUtil.getBean(SunlinAiProperties.class)
                     .getMidjourney();
             return new MidjourneyApi(url, apiKey, properties.getNotifyUrl());
         });
@@ -330,7 +330,7 @@ public class AiModelFactoryImpl implements AiModelFactory {
     }
 
     private ChatModel buildYiYanChatModel(String apiKey) {
-        YudaoAiProperties.YiYan properties = new YudaoAiProperties.YiYan()
+        SunlinAiProperties.YiYan properties = new SunlinAiProperties.YiYan()
                 .setApiKey(apiKey);
         return new AiAutoConfiguration().buildYiYanChatClient(properties);
     }
@@ -349,82 +349,82 @@ public class AiModelFactoryImpl implements AiModelFactory {
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#douBaoChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#douBaoChatClient(SunlinAiProperties)}
      */
     private ChatModel buildDouBaoChatModel(String apiKey) {
-        YudaoAiProperties.DouBao properties = new YudaoAiProperties.DouBao()
+        SunlinAiProperties.DouBao properties = new SunlinAiProperties.DouBao()
                 .setApiKey(apiKey);
         return new AiAutoConfiguration().buildDouBaoChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#hunYuanChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#hunYuanChatClient(SunlinAiProperties)}
      */
     private ChatModel buildHunYuanChatModel(String apiKey, String url) {
-        YudaoAiProperties.HunYuan properties = new YudaoAiProperties.HunYuan()
+        SunlinAiProperties.HunYuan properties = new SunlinAiProperties.HunYuan()
                 .setBaseUrl(url).setApiKey(apiKey);
         return new AiAutoConfiguration().buildHunYuanChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#siliconFlowChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#siliconFlowChatClient(SunlinAiProperties)}
      */
     private ChatModel buildSiliconFlowChatModel(String apiKey) {
-        YudaoAiProperties.SiliconFlow properties = new YudaoAiProperties.SiliconFlow()
+        SunlinAiProperties.SiliconFlow properties = new SunlinAiProperties.SiliconFlow()
                 .setApiKey(apiKey);
         return new AiAutoConfiguration().buildSiliconFlowChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#zhiPuChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#zhiPuChatClient(SunlinAiProperties)}
      */
     private ZhiPuChatModel buildZhiPuChatModel(String apiKey, String url) {
-        YudaoAiProperties.ZhiPu properties = new YudaoAiProperties.ZhiPu()
+        SunlinAiProperties.ZhiPu properties = new SunlinAiProperties.ZhiPu()
                 .setBaseUrl(url).setApiKey(apiKey);
         return new AiAutoConfiguration().buildZhiPuChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#miniMaxChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#miniMaxChatClient(SunlinAiProperties)}
      */
     private MiniMaxChatModel buildMiniMaxChatModel(String apiKey, String url) {
-        YudaoAiProperties.MiniMax properties = new YudaoAiProperties.MiniMax()
+        SunlinAiProperties.MiniMax properties = new SunlinAiProperties.MiniMax()
                 .setBaseUrl(url).setApiKey(apiKey);
         return new AiAutoConfiguration().buildMiniMaxChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#moonshotChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#moonshotChatClient(SunlinAiProperties)}
      */
     private MoonshotChatModel buildMoonshotChatModel(String apiKey, String url) {
-        YudaoAiProperties.Moonshot properties = new YudaoAiProperties.Moonshot()
+        SunlinAiProperties.Moonshot properties = new SunlinAiProperties.Moonshot()
                 .setBaseUrl(url).setApiKey(apiKey);
         return new AiAutoConfiguration().buildMoonshotChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#stepFunChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#stepFunChatClient(SunlinAiProperties)}
      */
     private StepFunChatModel buildStepFunChatModel(String apiKey, String url) {
-        YudaoAiProperties.StepFun properties = new YudaoAiProperties.StepFun()
+        SunlinAiProperties.StepFun properties = new SunlinAiProperties.StepFun()
                 .setBaseUrl(url).setApiKey(apiKey);
         return new AiAutoConfiguration().buildStepFunChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#xingHuoChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#xingHuoChatClient(SunlinAiProperties)}
      */
     private static XingHuoChatModel buildXingHuoChatModel(String apiKey) {
-        YudaoAiProperties.XingHuo properties = new YudaoAiProperties.XingHuo()
+        SunlinAiProperties.XingHuo properties = new SunlinAiProperties.XingHuo()
                 .setApiKey(apiKey).setModel(XingHuoChatModel.MODEL_DEFAULT);
         return new AiAutoConfiguration().buildXingHuoChatClient(properties);
     }
 
     /**
-     * 可参考 {@link AiAutoConfiguration#baiChuanChatClient(YudaoAiProperties)}
+     * 可参考 {@link AiAutoConfiguration#baiChuanChatClient(SunlinAiProperties)}
      */
     private BaiChuanChatModel buildBaiChuanChatModel(String apiKey) {
-        YudaoAiProperties.BaiChuan properties = new YudaoAiProperties.BaiChuan()
+        SunlinAiProperties.BaiChuan properties = new SunlinAiProperties.BaiChuan()
                 .setApiKey(apiKey);
         return new AiAutoConfiguration().buildBaiChuanChatClient(properties);
     }
@@ -532,7 +532,7 @@ public class AiModelFactoryImpl implements AiModelFactory {
     }
 
     private ChatModel buildGrokChatModel(String apiKey,String url) {
-        YudaoAiProperties.Grok properties = new YudaoAiProperties.Grok()
+        SunlinAiProperties.Grok properties = new SunlinAiProperties.Grok()
                 .setBaseUrl(url)
                 .setApiKey(apiKey);
         return new AiAutoConfiguration().buildGrokChatClient(properties);

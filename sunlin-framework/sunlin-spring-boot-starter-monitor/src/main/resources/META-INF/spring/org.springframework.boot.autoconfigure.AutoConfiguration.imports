@@ -1,2 +1,2 @@
-com.sunlin.dit.framework.tracer.config.YudaoTracerAutoConfiguration
-com.sunlin.dit.framework.tracer.config.YudaoMetricsAutoConfiguration
+com.sunlin.dit.framework.tracer.config.SunlinTracerAutoConfiguration
+com.sunlin.dit.framework.tracer.config.SunlinMetricsAutoConfiguration

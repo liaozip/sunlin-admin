@@ -214,7 +214,7 @@ docker compose exec -u omm mogdb bash /tmp/create_schema.sh
 ```yaml
 url: jdbc:opengauss://127.0.0.1:15432/ruoyi-vue-pro
 username: mogdb
-password: Yudao@2024
+password: Sunlin@2024
 ```
 
 > 注意：端口只绑定本机 `127.0.0.1:15432`；`omm` 初始用户不允许远程连接，项目使用 `mogdb` 用户。`jdbc:opengauss:` 按 PostgreSQL 处理序列主键、Quartz 等差异，驱动需要引入到 `yudao-server/pom.xml` 的 `<dependencies>` 中。详见 [《国产信创数据库》](https://doc.iocoder.cn/xinchuang-db/#_11-云和恩墨-mogdb-数据库) 文档。

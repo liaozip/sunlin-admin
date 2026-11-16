@@ -7,7 +7,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.agent.Ai1AgentDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.skill.Ai1SkillDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.skill.Ai1SkillFileDO;
 import com.sunlin.dit.module.ai1.enums.skill.Ai1SkillFileTypeEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.service.skill.Ai1SkillFileService;
 import com.sunlin.dit.module.ai1.service.skill.Ai1SkillService;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,7 +44,7 @@ public class Ai1SkillToolFactoryTest extends BaseMockitoUnitTest {
     private Ai1SkillToolFactory skillToolFactory;
 
     @Spy
-    private YudaoAi1Properties ai1Properties = new YudaoAi1Properties();
+    private SunlinAi1Properties ai1Properties = new SunlinAi1Properties();
     @Mock
     private Ai1SkillService skillService;
     @Mock

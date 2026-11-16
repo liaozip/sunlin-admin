@@ -6,7 +6,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.session.Ai1SessionMessageDO;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageRoleEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageStatusEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.llm.Ai1LlmChatTool;
 import com.sunlin.dit.module.ai1.harness.mcp.Ai1McpToolFactory;
 import com.sunlin.dit.module.ai1.harness.memory.Ai1MemoryTool;
@@ -297,7 +297,7 @@ public class Ai1SessionTaskRecoveryIntegrationTest extends BaseMockitoUnitTest {
     @Test
     public void testConsume_missingGroupRecovered() throws Exception {
         // 准备：启动一个 worker 后删除任务队列，消费组随之丢失
-        YudaoAi1Properties properties = (YudaoAi1Properties) ReflectionTestUtils.getField(secondWorker, "ai1Properties");
+        SunlinAi1Properties properties = (SunlinAi1Properties) ReflectionTestUtils.getField(secondWorker, "ai1Properties");
         properties.getSession().getWorker().setCount(1);
         secondWorker.start();
         try {
@@ -340,7 +340,7 @@ public class Ai1SessionTaskRecoveryIntegrationTest extends BaseMockitoUnitTest {
     private Ai1SessionStreamTool createWorker(RedissonClient client) {
         Ai1SessionStreamTool worker = new Ai1SessionStreamTool();
         ReflectionTestUtils.setField(worker, "redissonClient", client);
-        ReflectionTestUtils.setField(worker, "ai1Properties", new YudaoAi1Properties());
+        ReflectionTestUtils.setField(worker, "ai1Properties", new SunlinAi1Properties());
         ReflectionTestUtils.setField(worker, "sessionMessageService", sessionMessageService);
         ReflectionTestUtils.setField(worker, "sessionService", sessionService);
         ReflectionTestUtils.setField(worker, "agentService", agentService);
@@ -360,7 +360,7 @@ public class Ai1SessionTaskRecoveryIntegrationTest extends BaseMockitoUnitTest {
      * 启动节点但不拉起消费线程，只订阅停止通知、检查停止意图
      */
     private static void startWithoutWorker(Ai1SessionStreamTool worker) {
-        YudaoAi1Properties properties = (YudaoAi1Properties) ReflectionTestUtils.getField(worker, "ai1Properties");
+        SunlinAi1Properties properties = (SunlinAi1Properties) ReflectionTestUtils.getField(worker, "ai1Properties");
         properties.getSession().getWorker().setCount(0);
         worker.start();
     }

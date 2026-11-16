@@ -23,7 +23,7 @@ import com.sunlin.dit.module.ai1.enums.session.Ai1SessionStreamEventEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageRoleEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageStatusEnum;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.memory.Ai1MemoryTool;
 import com.sunlin.dit.module.ai1.harness.skill.Ai1SkillShellTracker;
 import com.sunlin.dit.module.ai1.harness.skill.Ai1SkillToolFactory;
@@ -198,7 +198,7 @@ public class Ai1SessionStreamTool implements SmartLifecycle {
     @Resource
     private RedissonClient redissonClient;
     @Resource
-    private YudaoAi1Properties ai1Properties;
+    private SunlinAi1Properties ai1Properties;
 
     @Resource
     @Lazy // 延迟加载，避免循环依赖
@@ -931,7 +931,7 @@ public class Ai1SessionStreamTool implements SmartLifecycle {
         // 3. 系统指令：未配置时使用默认引导文案
         String systemPrompt = StrUtil.isNotBlank(agent.getSystemPrompt()) ? agent.getSystemPrompt().trim()
                 : StrUtil.replace(ai1Properties.getSession().getDefaultSystemPrompt(),
-                YudaoAi1Properties.Session.AGENT_NAME_PLACEHOLDER, agent.getName());
+                SunlinAi1Properties.Session.AGENT_NAME_PLACEHOLDER, agent.getName());
         // 开启长期记忆时，合入用户在该 Agent 下的记忆
         systemPrompt = injectMemory(agent, sessionId, systemPrompt);
 

@@ -9,7 +9,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.agent.Ai1AgentDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.skill.Ai1SkillDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.skill.Ai1SkillFileDO;
 import com.sunlin.dit.module.ai1.enums.skill.Ai1SkillFileTypeEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.service.skill.Ai1SkillFileService;
 import com.sunlin.dit.module.ai1.service.skill.Ai1SkillService;
 import com.google.common.cache.Cache;
@@ -66,7 +66,7 @@ public class Ai1SkillToolFactory {
     private static final int SNAPSHOT_CACHE_MAX_SIZE = 1000;
 
     @Resource
-    private YudaoAi1Properties ai1Properties;
+    private SunlinAi1Properties ai1Properties;
 
     @Resource
     private Ai1SkillService skillService;

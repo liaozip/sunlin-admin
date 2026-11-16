@@ -1,7 +1,7 @@
 package com.sunlin.dit.module.bpm.framework.web.config;
 
 import com.sunlin.dit.framework.common.enums.WebFilterOrderEnum;
-import com.sunlin.dit.framework.swagger.config.YudaoSwaggerAutoConfiguration;
+import com.sunlin.dit.framework.swagger.config.SunlinSwaggerAutoConfiguration;
 import com.sunlin.dit.module.bpm.framework.web.core.FlowableWebFilter;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -21,7 +21,7 @@ public class BpmWebConfiguration {
      */
     @Bean
     public GroupedOpenApi bpmGroupedOpenApi() {
-        return YudaoSwaggerAutoConfiguration.buildGroupedOpenApi("bpm");
+        return SunlinSwaggerAutoConfiguration.buildGroupedOpenApi("bpm");
     }
 
     /**

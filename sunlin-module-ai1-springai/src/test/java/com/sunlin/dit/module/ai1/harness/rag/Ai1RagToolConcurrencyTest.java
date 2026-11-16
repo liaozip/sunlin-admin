@@ -4,7 +4,7 @@ import cn.hutool.core.lang.loader.LazyFunLoader;
 import com.sunlin.dit.framework.test.core.ut.BaseMockitoUnitTest;
 import com.sunlin.dit.module.ai1.dal.dataobject.knowledge.Ai1KnowledgeBaseDO;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.llm.Ai1LlmModelFactory;
 import com.sunlin.dit.module.ai1.service.model.Ai1ModelService;
 import com.sunlin.dit.module.ai1.service.model.bo.Ai1ModelRespBO;
@@ -52,7 +52,7 @@ public class Ai1RagToolConcurrencyTest extends BaseMockitoUnitTest {
 
     @BeforeEach
     public void before() {
-        ReflectionTestUtils.setField(ragTool, "ai1Properties", new YudaoAi1Properties());
+        ReflectionTestUtils.setField(ragTool, "ai1Properties", new SunlinAi1Properties());
         ReflectionTestUtils.setField(ragTool, "milvusClientLoader", LazyFunLoader.on(() -> milvusClient));
         when(modelService.getModelRespBO(any(), any())).thenReturn(new Ai1ModelRespBO()
                 .setModelType(Ai1ModelTypeEnum.EMBEDDING.getType()));

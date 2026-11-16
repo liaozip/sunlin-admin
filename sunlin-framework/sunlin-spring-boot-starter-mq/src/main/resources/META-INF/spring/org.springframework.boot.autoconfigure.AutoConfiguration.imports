@@ -1,3 +1,3 @@
-com.sunlin.dit.framework.mq.redis.config.YudaoRedisMQProducerAutoConfiguration
-com.sunlin.dit.framework.mq.redis.config.YudaoRedisMQConsumerAutoConfiguration
-com.sunlin.dit.framework.mq.rabbitmq.config.YudaoRabbitMQAutoConfiguration
+com.sunlin.dit.framework.mq.redis.config.SunlinRedisMQProducerAutoConfiguration
+com.sunlin.dit.framework.mq.redis.config.SunlinRedisMQConsumerAutoConfiguration
+com.sunlin.dit.framework.mq.rabbitmq.config.SunlinRabbitMQAutoConfiguration

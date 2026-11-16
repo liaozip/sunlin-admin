@@ -1,2 +1,2 @@
-com.sunlin.dit.framework.redis.config.YudaoRedisAutoConfiguration
-com.sunlin.dit.framework.redis.config.YudaoCacheAutoConfiguration
+com.sunlin.dit.framework.redis.config.SunlinRedisAutoConfiguration
+com.sunlin.dit.framework.redis.config.SunlinCacheAutoConfiguration

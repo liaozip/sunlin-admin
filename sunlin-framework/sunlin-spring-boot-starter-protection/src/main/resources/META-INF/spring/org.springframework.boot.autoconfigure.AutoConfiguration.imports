@@ -1,4 +1,4 @@
-com.sunlin.dit.framework.idempotent.config.YudaoIdempotentConfiguration
-com.sunlin.dit.framework.lock4j.config.YudaoLock4jConfiguration
-com.sunlin.dit.framework.ratelimiter.config.YudaoRateLimiterConfiguration
-com.sunlin.dit.framework.signature.config.YudaoApiSignatureAutoConfiguration
+com.sunlin.dit.framework.idempotent.config.SunlinIdempotentConfiguration
+com.sunlin.dit.framework.lock4j.config.SunlinLock4jConfiguration
+com.sunlin.dit.framework.ratelimiter.config.SunlinRateLimiterConfiguration
+com.sunlin.dit.framework.signature.config.SunlinApiSignatureAutoConfiguration

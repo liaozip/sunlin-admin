@@ -1,6 +1,6 @@
 package com.sunlin.dit.module.ai.framework.web.config;
 
-import com.sunlin.dit.framework.swagger.config.YudaoSwaggerAutoConfiguration;
+import com.sunlin.dit.framework.swagger.config.SunlinSwaggerAutoConfiguration;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +18,7 @@ public class AiWebConfiguration {
      */
     @Bean
     public GroupedOpenApi aiGroupedOpenApi() {
-        return YudaoSwaggerAutoConfiguration.buildGroupedOpenApi("ai");
+        return SunlinSwaggerAutoConfiguration.buildGroupedOpenApi("ai");
     }
 
 }

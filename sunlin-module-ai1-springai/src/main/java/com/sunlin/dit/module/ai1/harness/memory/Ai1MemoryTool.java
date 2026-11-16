@@ -7,7 +7,7 @@ import com.sunlin.dit.module.ai1.dal.dataobject.memory.Ai1MemoryDO;
 import com.sunlin.dit.module.ai1.dal.dataobject.session.Ai1SessionMessageDO;
 import com.sunlin.dit.module.ai1.enums.model.Ai1ModelTypeEnum;
 import com.sunlin.dit.module.ai1.enums.session.Ai1SessionMessageRoleEnum;
-import com.sunlin.dit.module.ai1.framework.ai.config.YudaoAi1Properties;
+import com.sunlin.dit.module.ai1.framework.ai.config.SunlinAi1Properties;
 import com.sunlin.dit.module.ai1.harness.llm.Ai1LlmChatTool;
 import com.sunlin.dit.module.ai1.service.memory.Ai1MemoryService;
 import com.sunlin.dit.module.ai1.service.model.Ai1ModelService;
@@ -131,7 +131,7 @@ public class Ai1MemoryTool {
         }
 
         // 2. 单轮会话，聚合为完整文本
-        int limit = maxLength > 0 ? maxLength : YudaoAi1Properties.Memory.DEFAULT_MAX_LENGTH;
+        int limit = maxLength > 0 ? maxLength : SunlinAi1Properties.Memory.DEFAULT_MAX_LENGTH;
         String systemPrompt = MEMORY_SYSTEM_PROMPT.replace(PLACEHOLDER_MAX_LEN, String.valueOf(limit));
         Ai1LlmChatTool.ChatText chatText = llmChatTool.chat(model, systemPrompt, Collections.emptyList(),
                 buildUserPrompt(oldMemory, newMessages), Collections.emptyList(), Collections.emptyList(),
