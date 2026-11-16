@@ -21,7 +21,7 @@ public class Ai1MemoryRespVO {
     @Schema(description = "用户编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     private Long userId;
 
-    @Schema(description = "用户昵称", example = "芋道源码")
+    @Schema(description = "用户昵称", example = "燊霖数智")
     private String userNickname;
 
     @Schema(description = "记忆正文", requiredMode = Schema.RequiredMode.REQUIRED, example = "## 用户画像\n- 后端工程师")

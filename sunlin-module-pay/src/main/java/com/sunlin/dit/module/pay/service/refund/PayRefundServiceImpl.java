@@ -65,7 +65,7 @@ public class PayRefundServiceImpl implements PayRefundService {
      *
      * 注意：只用于避免频繁、并发地重新发起，不作为退款失败的依据。重新发起依赖渠道对原退款单号、原退款金额的幂等
      *
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/issues/1290">#1290</a>
+     * @see <a href="">#1290</a>
      */
     private static final Duration RETRY_WAITING_INTERVAL = Duration.ofMinutes(10);
 
@@ -135,7 +135,7 @@ public class PayRefundServiceImpl implements PayRefundService {
             throw exception(CHANNEL_NOT_FOUND);
         }
         // 2. 情况一：存在结果未知（WAITING）的退款单，先查询渠道退款单，必要时使用原退款单号重新发起
-        // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290、https://github.com/YunaiV/ruoyi-vue-pro/pull/1301
+        // 关联 
         PayRefundDO refund = refundMapper.selectByAppIdAndMerchantRefundId(app.getId(), reqDTO.getMerchantRefundId());
         if (refund != null && PayRefundStatusEnum.WAITING.getStatus().equals(refund.getStatus())) {
             return retryWaitingRefund(reqDTO, order, channel, client, refund);
@@ -166,7 +166,7 @@ public class PayRefundServiceImpl implements PayRefundService {
      * @param client 支付客户端
      * @param refund 结果未知的退款单
      * @return 退款单编号
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/issues/1290">#1290</a>
+     * @see <a href="">#1290</a>
      */
     private Long retryWaitingRefund(PayRefundCreateReqDTO reqDTO, PayOrderDO order, PayChannelDO channel,
                                     PayClient<?> client, PayRefundDO refund) {
@@ -256,7 +256,7 @@ public class PayRefundServiceImpl implements PayRefundService {
             log.error("[invokeRefund][退款编号({}) unifiedReqDTO({}) 发生异常]", refund.getId(), unifiedReqDTO, e);
         }
         // 1.2 发起退款没有返回结果、返回失败、或者返回结果未知（例如说，支付宝 fund_change 不为 Y）时，查询一次渠道退款单，避免误判
-        // 关联知识星球帖子：https://t.zsxq.com/JRLye、https://t.zsxq.com/gDETH
+        // 关联知识星球帖子：https://example.com、https://example.com
         if (refundRespDTO == null || PayRefundStatusEnum.isFailure(refundRespDTO.getStatus())
                 || isRefundUnknown(refundRespDTO)) {
             refundRespDTO = getRefundAfterUnifiedRefund(client, refund, refundRespDTO);
@@ -636,7 +636,7 @@ public class PayRefundServiceImpl implements PayRefundService {
         // 校验状态，必须是等待状态；并且校验更新时间：如果传入查询（发起）退款前的更新时间，需要是同一次退款尝试，避免关闭重新发起的新退款尝试；
         // 否则，需要是上面查询到的更新时间，避免读后更新期间，退款单被并发更新（例如说，占位重新发起）
         // 注意：update_time 作为退款尝试的令牌，不能回退（重新发起时 update_time 可能大于当前时间），否则同一秒内再次失败、重新发起时，
-        //      新的退款尝试会复用旧的令牌，导致旧的退款失败结果关闭新的退款尝试。关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+        //      新的退款尝试会复用旧的令牌，导致旧的退款失败结果关闭新的退款尝试。关联 
         LocalDateTime expectedUpdateTime = waitingUpdateTime != null ? waitingUpdateTime : refund.getUpdateTime();
         PayRefundDO updateRefundObj = new PayRefundDO()
                 .setChannelRefundNo(notify.getChannelRefundNo())

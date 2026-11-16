@@ -67,7 +67,7 @@ public class PayWalletServiceImpl implements PayWalletService {
         PayWalletDO wallet = walletMapper.selectByUserIdAndType(userId, userType);
         if (wallet == null) {
             // 使用双重检查锁，保证钱包创建并发问题
-            // https://gitee.com/zhijiantianya/ruoyi-vue-pro/pulls/1475/files
+            // 
             wallet = lockRedisDAO.lock(userId, UPDATE_TIMEOUT_MILLIS,
                     () -> getSelf().createWalletIfAbsent(userId, userType));
         }
@@ -125,7 +125,7 @@ public class PayWalletServiceImpl implements PayWalletService {
     @Override
     // 注意：新建事务时，使用读已提交（READ_COMMITTED），避免下面当前读（FOR UPDATE）不存在的退款流水时，MySQL 可重复读下加间隙锁，
     //      导致不同退款单并发退款到钱包时死锁；加入调用方的已有事务时，沿用调用方的隔离级别，仍由当前读、退款单行锁保证只退款一次
-    // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+    // 关联 
     @Transactional(rollbackFor = Exception.class, isolation = Isolation.READ_COMMITTED)
     public PayWalletTransactionDO orderRefund(String outRefundNo, Integer refundPrice, String reason) {
         // 1.1 判断退款单是否存在
@@ -135,7 +135,7 @@ public class PayWalletServiceImpl implements PayWalletService {
         }
         // 1.2 锁定退款单（FOR UPDATE），锁持有到事务提交，保证同一退款单串行退款到钱包
         // 原因是：同一退款单可能使用原退款单号重新发起（例如说，结果未知后重新发起），新旧调用可能重叠，需要保证只退款到钱包一次
-        // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+        // 关联 
         Long refundId = payRefund.getId();
         payRefund = refundService.getRefundForUpdate(refundId);
         if (payRefund == null) {
@@ -206,7 +206,7 @@ public class PayWalletServiceImpl implements PayWalletService {
             PayWalletDO currentWallet = getWallet(walletId);
 
             // 3. 生成钱包流水
-            // 充值退款时，余额已在冻结时扣除，本次只扣冻结金额。https://t.zsxq.com/OJk9m
+            // 充值退款时，余额已在冻结时扣除，本次只扣冻结金额。https://example.com
             WalletTransactionCreateReqBO bo = new WalletTransactionCreateReqBO().setWalletId(payWallet.getId())
                     .setPrice(-price).setBalance(currentWallet.getBalance()).setBizId(String.valueOf(bizId))
                     .setBizType(bizType.getType()).setTitle(bizType.getDescription());

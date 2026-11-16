@@ -66,7 +66,7 @@ public class BpmFormServiceTest extends BaseDbUnitTest {
         // 准备参数
         BpmFormSaveReqVO reqVO = randomPojo(BpmFormSaveReqVO.class, o -> {
             o.setId(dbForm.getId()); // 设置更新的 ID
-            o.setConf("{'yudao': 'yuanma'}");
+            o.setConf("{'sunlin': 'demo'}");
             o.setFields(randomFields());
         });
 
@@ -81,7 +81,7 @@ public class BpmFormServiceTest extends BaseDbUnitTest {
     public void testUpdateForm_notExists() {
         // 准备参数
         BpmFormSaveReqVO reqVO = randomPojo(BpmFormSaveReqVO.class, o -> {
-            o.setConf("{'yudao': 'yuanma'}");
+            o.setConf("{'sunlin': 'demo'}");
             o.setFields(randomFields());
         });
 
@@ -116,14 +116,14 @@ public class BpmFormServiceTest extends BaseDbUnitTest {
     public void testGetFormPage() {
         // mock 数据
         BpmFormDO dbForm = randomPojo(BpmFormDO.class, o -> { // 等会查询到
-            o.setName("芋道源码");
+            o.setName("燊霖数智");
         });
         formMapper.insert(dbForm);
         // 测试 name 不匹配
         formMapper.insert(cloneIgnoreId(dbForm, o -> o.setName("源码")));
         // 准备参数
         BpmFormPageReqVO reqVO = new BpmFormPageReqVO();
-        reqVO.setName("芋道");
+        reqVO.setName("燊霖数智");
 
         // 调用
         PageResult<BpmFormDO> pageResult = formService.getFormPage(reqVO);

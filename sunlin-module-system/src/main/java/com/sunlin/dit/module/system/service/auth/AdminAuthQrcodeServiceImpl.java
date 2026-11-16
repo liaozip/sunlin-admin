@@ -21,7 +21,7 @@ public class AdminAuthQrcodeServiceImpl implements AdminAuthQrcodeService {
     /**
      * 手机端识别登录二维码的前缀，不包含电脑领取凭证
      */
-    private static final String QRCODE_PREFIX = "YuDaoLogin:";
+    private static final String QRCODE_PREFIX = "SunLinLogin:";
 
     @Resource
     private AdminAuthQrcodeRedisDAO qrcodeRedisDAO;

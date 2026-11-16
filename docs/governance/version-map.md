@@ -19,7 +19,7 @@
 规则：
 1. 每次发布必须在本表登记对应的上游 tag 与 commit。
 2. 基线 tag `baseline/X.Y.0` 打在"与上游完全一致"的锚点 commit 上（跟版合入前），永不移动已有 tag。
-3. 发布 jar 命名 `sunlin-server-{version}.jar`（对应 yudao-server 改名后的 sunlin-server）。
+3. 发布 jar 命名 `sunlin-server-{version}.jar`（对应 sunlin-server 改名后的 sunlin-server）。
 
 ## 2. 映射表
 
@@ -33,4 +33,4 @@
 
 | 前端版本 | 前端上游 tag | 前端上游 commit | 冻结日期 | 配对后端版本 | 前端映射表 |
 |---|---|---|---|---|---|
-| baseline/ui-1.0.0 | yudao-ui-admin-vue3 `v2026.10` | `283486d` | 2026-11-16 | baseline/1.0.0 | 见前端仓 docs/governance/version-map.md |
+| baseline/ui-1.0.0 | sunlin-ui-admin-vue3 `v2026.10` | `283486d` | 2026-11-16 | baseline/1.0.0 | 见前端仓 docs/governance/version-map.md |

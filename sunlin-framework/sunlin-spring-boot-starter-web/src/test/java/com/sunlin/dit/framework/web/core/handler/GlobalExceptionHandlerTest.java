@@ -43,7 +43,7 @@ public class GlobalExceptionHandlerTest {
         CommonResult<?> result = globalExceptionHandler.defaultExceptionHandler(request, ex);
         // 断言
         assertEquals(NOT_IMPLEMENTED.getCode(), result.getCode());
-        assertTrue(result.getMsg().contains("yudao-module-erp"));
+        assertTrue(result.getMsg().contains("sunlin-module-erp"));
     }
 
     @Test
@@ -56,7 +56,7 @@ public class GlobalExceptionHandlerTest {
         CommonResult<?> result = globalExceptionHandler.defaultExceptionHandler(request, ex);
         // 断言
         assertEquals(NOT_IMPLEMENTED.getCode(), result.getCode());
-        assertTrue(result.getMsg().contains("yudao-module-bpm"));
+        assertTrue(result.getMsg().contains("sunlin-module-bpm"));
     }
 
     @Test

@@ -239,7 +239,7 @@ public class MpMaterialServiceImplTest extends BaseMockitoUnitTest {
     }
 
     private void mockUploadFile() {
-        when(fileApi.createFile(any(byte[].class), anyString())).thenReturn("https://www.iocoder.cn/media.jpg");
+        when(fileApi.createFile(any(byte[].class), anyString())).thenReturn("https://example.com");
         when(mpAccountService.getRequiredAccount(eq(1L))).thenReturn(new MpAccountDO().setId(1L).setAppId("wx_app"));
     }
 

@@ -117,12 +117,12 @@ public class Ai1ProviderServiceImplTest extends BaseDbUnitTest {
     @Test
     public void testTestProviderConnect_success() {
         // mock 数据
-        Ai1ProviderDO dbProvider = randomProviderDO(o -> o.setHeaders(Map.of("X-App", "yudao")));
+        Ai1ProviderDO dbProvider = randomProviderDO(o -> o.setHeaders(Map.of("X-App", "sunlin")));
         providerMapper.insert(dbProvider);
         // mock 方法
         Ai1ProviderConnectRespVO result = randomPojo(Ai1ProviderConnectRespVO.class);
         when(providerTool.testConnect(eq(dbProvider.getBaseUrl()), eq(dbProvider.getApiKey()),
-                eq(Map.of("X-App", "yudao"))))
+                eq(Map.of("X-App", "sunlin"))))
                 .thenReturn(result);
 
         // 调用

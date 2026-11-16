@@ -42,7 +42,7 @@ import static com.sunlin.dit.module.ai1.enums.Ai1ErrorCodeConstants.*;
 @Slf4j
 public class Ai1KnowledgeDocumentServiceImpl implements Ai1KnowledgeDocumentService {
 
-    // TODO @芋艿：【优化】后续可以考虑支持更多文件类型；
+    // TODO: 【优化】后续可以考虑支持更多文件类型；
     /**
      * 允许上传的文本文件扩展名
      */

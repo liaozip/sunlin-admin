@@ -14,7 +14,7 @@ public class SmsChannelRespVO {
     @Schema(description = "编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "1024")
     private Long id;
 
-    @Schema(description = "短信签名", requiredMode = Schema.RequiredMode.REQUIRED, example = "芋道源码")
+    @Schema(description = "短信签名", requiredMode = Schema.RequiredMode.REQUIRED, example = "燊霖数智")
     @NotNull(message = "短信签名不能为空")
     private String signature;
 
@@ -28,14 +28,14 @@ public class SmsChannelRespVO {
     @Schema(description = "备注", example = "好吃！")
     private String remark;
 
-    @Schema(description = "短信 API 的账号", requiredMode = Schema.RequiredMode.REQUIRED, example = "yudao")
+    @Schema(description = "短信 API 的账号", requiredMode = Schema.RequiredMode.REQUIRED, example = "sunlin")
     @NotNull(message = "短信 API 的账号不能为空")
     private String apiKey;
 
-    @Schema(description = "短信 API 的密钥", example = "yuanma")
+    @Schema(description = "短信 API 的密钥", example = "demo")
     private String apiSecret;
 
-    @Schema(description = "短信发送回调 URL", example = "https://www.iocoder.cn")
+    @Schema(description = "短信发送回调 URL", example = "https://example.com")
     @URL(message = "回调 URL 格式不正确")
     private String callbackUrl;
 

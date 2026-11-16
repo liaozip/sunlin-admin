@@ -25,7 +25,7 @@ public enum SocialTypeEnum implements ArrayValuable<Integer> {
     /**
      * 钉钉
      *
-     * 使用新版登录，对应 JustAuth 的 DINGTALK_V2，相关反馈：https://t.zsxq.com/QY7xI
+     * 使用新版登录，对应 JustAuth 的 DINGTALK_V2，相关反馈：https://example.com
      *
      * @see <a href="https://open.dingtalk.com/document/app/obtain-identity-credentials">接入文档</a>
      */

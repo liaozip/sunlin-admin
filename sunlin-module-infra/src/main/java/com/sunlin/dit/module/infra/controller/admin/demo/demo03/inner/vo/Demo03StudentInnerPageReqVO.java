@@ -13,7 +13,7 @@ import static com.sunlin.dit.framework.common.util.date.DateUtils.FORMAT_YEAR_MO
 @Data
 public class Demo03StudentInnerPageReqVO extends PageParam {
 
-    @Schema(description = "名字", example = "芋艿")
+    @Schema(description = "名字", example = "燊霖")
     private String name;
 
     @Schema(description = "性别")

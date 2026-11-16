@@ -19,7 +19,7 @@ import java.util.List;
 
 import static com.sunlin.dit.module.bpm.framework.flowable.core.util.BpmnModelUtils.parseListenerConfig;
 
-// TODO @芋艿：可能会想换个包地址
+// TODO: 可能会想换个包地址
 /**
  * BPM 用户任务通用监听器
  *
@@ -45,7 +45,7 @@ public class BpmUserTaskListener implements TaskListener {
         BpmSimpleModelNodeVO.ListenerHandler listenerHandler = parseListenerConfig(listenerConfig);
 
         // 2. 发起请求
-        // TODO @芋艿：哪些默认参数，后续再调研下；感觉可以搞个 task 字段，把整个 delegateTask 放进去；
+        // TODO: 哪些默认参数，后续再调研下；感觉可以搞个 task 字段，把整个 delegateTask 放进去；
         List<BpmSimpleModelNodeVO.HttpRequestParam> body = listenerHandler.getBody() == null
                 ? new ArrayList<>() : new ArrayList<>(listenerHandler.getBody());
         body.add(new BpmSimpleModelNodeVO.HttpRequestParam().setKey("processInstanceId")
@@ -59,6 +59,6 @@ public class BpmUserTaskListener implements TaskListener {
         BpmHttpRequestUtils.executeBpmHttpRequest(processInstance,
                 listenerHandler.getPath(), listenerHandler.getHeader(), body, false, null);
 
-        // 3. 是否需要后续操作？TODO 芋艿：待定！
+        // 3. 是否需要后续操作？TODO: 待定！
     }
 }

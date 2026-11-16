@@ -40,7 +40,7 @@ public class AdminAuthQrcodeServiceImplTest extends BaseDbUnitTest {
         assertTrue(result.getSecret().matches("[a-f0-9]{32}"));
         assertNotEquals(result.getQrcodeId(), result.getSecret());
         assertFalse(result.getQrContent().contains(result.getSecret()));
-        assertEquals("YuDaoLogin:" + result.getQrcodeId(), result.getQrContent());
+        assertEquals("SunLinLogin:" + result.getQrcodeId(), result.getQrContent());
         assertEquals(180, result.getExpiresIn());
         verify(authQrcodeRedisDAO).create(result.getQrcodeId(), DigestUtil.sha256Hex(result.getSecret()));
     }

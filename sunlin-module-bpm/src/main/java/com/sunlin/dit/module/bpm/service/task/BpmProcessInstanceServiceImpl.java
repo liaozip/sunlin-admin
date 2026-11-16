@@ -254,7 +254,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
         if (CollUtil.isNotEmpty(reqVO.getProcessVariables())) {
             processVariables.putAll(reqVO.getProcessVariables());
         }
-        // 特殊：如果是未发起的场景，则设置发起用户，解决“发起流程”时，需要使用到该变量的问题。例如说：https://t.zsxq.com/fMw5g
+        // 特殊：如果是未发起的场景，则设置发起用户，解决“发起流程”时，需要使用到该变量的问题。例如说：https://example.com
         if (historicProcessInstance == null) {
             processVariables.put(BpmnVariableConstants.PROCESS_INSTANCE_VARIABLE_START_USER_ID, loginUserId);
         }
@@ -598,7 +598,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
             for (HistoricActivityInstance activity : taskActivities) {
                 HistoricTaskInstance task = taskMap.get(activity.getTaskId());
                 // 特殊情况：子流程节点 ChildProcess 仅存在于 activity 中，并且没有自身的 task，需要跳过执行
-                // TODO @芋艿：后续看看怎么优化！
+                // TODO: 后续看看怎么优化！
                 if (task == null) {
                     continue;
                 }
@@ -639,7 +639,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
                                                           Map<String, Object> processVariables,
                                                           List<HistoricActivityInstance> activities,
                                                           Set<String> needSimulateTaskDefKeysByReturn) {
-        // TODO @芋艿：【可优化】在驳回场景下，未来的预测准确性不高。原因是，驳回后，HistoricActivityInstance
+        // TODO: 【可优化】在驳回场景下，未来的预测准确性不高。原因是，驳回后，HistoricActivityInstance
         // 包括了历史的操作，不是只有 startEvent 到当前节点的记录
         Set<String> runActivityIds = convertSet(activities, HistoricActivityInstance::getActivityId);
         // 情况一：BPMN 设计器
@@ -665,7 +665,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
                                                          BpmProcessDefinitionInfoDO processDefinitionInfo, Map<String, Object> processVariables,
                                                          BpmSimpleModelNodeVO node, Set<String> runActivityIds,
                                                          Set<String> needSimulateTaskDefKeysByReturn) {
-        // TODO @芋艿：【可优化】在驳回场景下，未来的预测准确性不高。原因是，驳回后，HistoricActivityInstance
+        // TODO: 【可优化】在驳回场景下，未来的预测准确性不高。原因是，驳回后，HistoricActivityInstance
         // 包括了历史的操作，不是只有 startEvent 到当前节点的记录
         if (runActivityIds.contains(node.getId())
                 && !needSimulateTaskDefKeysByReturn.contains(node.getId())) { // 特殊：回退操作时候，会记录需要预测的节点到流程变量中。即使在历史操作中，也需要预测
@@ -827,7 +827,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：https://gitee.com/zhijiantianya/yudao-cloud/issues/ID1UYA
+    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：
     public String createProcessInstance(Long userId, @Valid BpmProcessInstanceCreateReqVO createReqVO) {
         // 获得流程定义
         ProcessDefinition definition = processDefinitionService
@@ -842,7 +842,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
     /**
      * 校验动态表单的必填字段
      *
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/pull/1245">相关 issue</a>
+     * @see <a href="">相关 issue</a>
      */
     private void validateDynamicFormRequiredFields(ProcessDefinition definition, Map<String, Object> variables) {
         // 流程定义不存在时，交给 createProcessInstance0 统一校验，避免空指针
@@ -883,7 +883,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
     }
 
     @Override
-    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：https://gitee.com/zhijiantianya/yudao-cloud/issues/ID1UYA
+    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：
     public String createProcessInstance(Long userId, @Valid BpmProcessInstanceCreateReqDTO createReqDTO) {
         return FlowableUtils.executeAuthenticatedUserId(userId, () -> {
             // 获得流程定义
@@ -1000,7 +1000,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
     }
 
     @Override
-    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：https://gitee.com/zhijiantianya/yudao-cloud/issues/ID1UYA
+    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：
     public void cancelProcessInstanceByStartUser(Long userId, @Valid BpmProcessInstanceCancelReqVO cancelReqVO) {
         // 1.1 校验流程实例存在
         ProcessInstance instance = getProcessInstance(cancelReqVO.getId());
@@ -1030,7 +1030,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
     }
 
     @Override
-    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：https://gitee.com/zhijiantianya/yudao-cloud/issues/ID1UYA
+    @DataPermission(enable = false) // 关闭数据权限，避免查询不到用户数据。相关案例：
     public void cancelProcessInstanceByAdmin(Long userId, BpmProcessInstanceCancelReqVO cancelReqVO) {
         // 1.1 校验流程实例存在
         ProcessInstance instance = getProcessInstance(cancelReqVO.getId());
@@ -1098,7 +1098,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
         }
 
         // 1.3 如果子流程拒绝，设置其父流程也为拒绝状态，且结束父流程
-        // 相关问题链接：https://t.zsxq.com/kZhyb
+        // 相关问题链接：https://example.com
         if (Objects.equals(status, BpmProcessInstanceStatusEnum.REJECT.getStatus())
                 && StrUtil.isNotBlank(instance.getSuperExecutionId())) {
             // 1.3.1 获取父流程实例 并标记为不通过
@@ -1169,7 +1169,7 @@ public class BpmProcessInstanceServiceImpl implements BpmProcessInstanceService 
                 }
 
                 // 流程前置通知：需要在流程启动后(事务提交后)，保证 variables 已设置
-                // 相关问题链接：https://t.zsxq.com/DF7Kq
+                // 相关问题链接：https://example.com
                 if (ObjUtil.isNull(processDefinitionInfo.getProcessBeforeTriggerSetting())) {
                     return;
                 }

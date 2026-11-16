@@ -334,7 +334,7 @@ public class Ai1ModelServiceImplTest extends BaseDbUnitTest {
     public void testGetModelRespBO_success() {
         // mock 方法
         Ai1ProviderDO provider = randomPojo(Ai1ProviderDO.class, o -> o.setStatus(CommonStatusEnum.ENABLE.getStatus())
-                .setHeaders(Map.of("X-App", "yudao")));
+                .setHeaders(Map.of("X-App", "sunlin")));
         when(providerService.validateProviderExists(provider.getId())).thenReturn(provider);
         // mock 数据
         Ai1ModelDO model = randomModelDO(o -> o.setProviderId(provider.getId()));
@@ -346,7 +346,7 @@ public class Ai1ModelServiceImplTest extends BaseDbUnitTest {
         assertEquals(provider.getBaseUrl(), respBO.getBaseUrl());
         assertEquals(model.getModel(), respBO.getModel());
         assertEquals(model.getType(), respBO.getModelType());
-        assertEquals(Map.of("X-App", "yudao"), respBO.getHeaders());
+        assertEquals(Map.of("X-App", "sunlin"), respBO.getHeaders());
     }
 
     // ========== 随机对象 ==========

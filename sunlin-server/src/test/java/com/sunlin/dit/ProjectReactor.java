@@ -26,9 +26,9 @@ import static java.io.File.separator;
 public class ProjectReactor {
 
     private static final String GROUP_ID = "com.sunlin.dit";
-    private static final String ARTIFACT_ID = "yudao";
+    private static final String ARTIFACT_ID = "sunlin";
     private static final String PACKAGE_NAME = "com.sunlin.dit";
-    private static final String TITLE = "芋道管理系统";
+    private static final String TITLE = "燊霖数智管理系统";
 
     /**
      * 白名单文件，不进行重写，避免出问题

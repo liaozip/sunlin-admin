@@ -84,7 +84,7 @@ def split_statements(content: str) -> List[str]:
 def table_scripts(content: str) -> List[str]:
     """获得真实的 CREATE TABLE 语句，不包括 INSERT 数据、注释中的建表文本
 
-    相关 issue：https://github.com/YunaiV/ruoyi-vue-pro/issues/1273
+    相关 issue：
     """
     return [statement for statement in split_statements(content) if CREATE_TABLE_PATTERN.match(statement)]
 
@@ -129,7 +129,7 @@ def clean(content: str) -> str:
     content = re.sub(r" COLLATE \w+", "", content)
     # 移除索引字段的前缀长度定义，例如: `name`(32) -> `name`
     # 移除索引定义上的 USING BTREE COMMENT 部分
-    # 相关 issue：https://t.zsxq.com/96IFc 、https://t.zsxq.com/rC3A3
+    # 相关 issue：https://example.com 、https://example.com
     content = re.sub(r'`([^`]+)`\(\d+\)', r'`\1`', content)
     content = re.sub(r'\s+USING\s+BTREE\s+COMMENT\s+\'[^\']+\'', '', content)
     content = re.sub(r"ENGINE.*COMMENT", "COMMENT", content)
@@ -618,7 +618,7 @@ INSERT INTO dual VALUES (1);
 
 class OracleConvertor(Convertor):
     reserved_column_names = {"level", "size"}
-    # Oracle 12.2 以下（或 COMPATIBLE < 12.2）标识符最长 30 字节，超出会报 ORA-00972。相关案例：https://t.zsxq.com/tbf3q
+    # Oracle 12.2 以下（或 COMPATIBLE < 12.2）标识符最长 30 字节，超出会报 ORA-00972。相关案例：https://example.com
     max_identifier_length = 30
 
     def __init__(self, src):
@@ -639,7 +639,7 @@ class OracleConvertor(Convertor):
         type = type.lower()
 
         if type == "varchar":
-            # MySQL varchar(n) 按字符计算长度，Oracle 默认按字节，所以显式使用 CHAR 语义。相关案例：https://t.zsxq.com/tbf3q
+            # MySQL varchar(n) 按字符计算长度，Oracle 默认按字节，所以显式使用 CHAR 语义。相关案例：https://example.com
             return f"varchar2({size if size < 4000 else 4000} char)"
         if type in ("int", "int unsigned"):
             return "number"

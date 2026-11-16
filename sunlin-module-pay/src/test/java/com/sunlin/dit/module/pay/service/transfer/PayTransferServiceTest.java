@@ -646,7 +646,7 @@ public class PayTransferServiceTest extends BaseDbAndRedisUnitTest {
         assertNull(dbTransfer.getChannelPackageInfo());
         assertEquals("佣金提现", dbTransfer.getSubject());
         assertEquals("test@example.com", dbTransfer.getUserAccount());
-        assertEquals("芋艿", dbTransfer.getUserName());
+        assertEquals("燊霖", dbTransfer.getUserName());
         assertEquals(Map.of("sceneId", "1000"), dbTransfer.getChannelExtras());
         assertEquals("http://127.0.0.1/transfer", dbTransfer.getNotifyUrl());
         // 断言：渠道编号更新为本次按渠道编码校验的渠道
@@ -910,7 +910,7 @@ public class PayTransferServiceTest extends BaseDbAndRedisUnitTest {
         return new PayTransferCreateReqDTO().setAppKey("demo").setChannelCode(PayChannelEnum.ALIPAY_PC.getCode())
                 .setUserIp("127.0.0.1").setUserId(1L).setUserType(1)
                 .setMerchantTransferId("1001").setSubject("佣金提现").setPrice(100)
-                .setUserAccount("test@example.com").setUserName("芋艿").setChannelExtras(Map.of("sceneId", "1000"));
+                .setUserAccount("test@example.com").setUserName("燊霖").setChannelExtras(Map.of("sceneId", "1000"));
     }
 
 }

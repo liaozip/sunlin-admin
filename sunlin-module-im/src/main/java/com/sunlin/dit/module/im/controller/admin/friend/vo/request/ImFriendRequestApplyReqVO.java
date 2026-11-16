@@ -20,7 +20,7 @@ public class ImFriendRequestApplyReqVO {
     @NotNull(message = "接收方用户编号不能为空")
     private Long toUserId;
 
-    @Schema(description = "申请理由", example = "我是芋艿（一种食材）")
+    @Schema(description = "申请理由", example = "我是燊霖（一种食材）")
     @Size(max = 255, message = "申请理由最多 255 个字符")
     private String applyContent;
 

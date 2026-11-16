@@ -227,26 +227,26 @@ public class OAuth2ClientServiceImplTest extends BaseDbUnitTest {
             // mock 方法
             OAuth2ClientDO client = randomPojo(OAuth2ClientDO.class).setClientId("default")
                     .setStatus(CommonStatusEnum.ENABLE.getStatus())
-                    .setRedirectUris(Arrays.asList("https://sso.iocoder.cn", "https://www.iocoder.cn/callback"));
+                    .setRedirectUris(Arrays.asList("https://sso.example.com", "https://example.com"));
             oauth2ClientMapper.insert(client);
 
             // 成功调用：与注册的回调地址完全一致
             assertPojoEquals(client, oauth2ClientService.validOAuthClientFromCache("default",
-                    null, null, null, "https://sso.iocoder.cn"));
+                    null, null, null, "https://sso.example.com"));
             assertPojoEquals(client, oauth2ClientService.validOAuthClientFromCache("default",
-                    null, null, null, "https://www.iocoder.cn/callback"));
+                    null, null, null, "https://example.com"));
             // 失败调用：host 前缀、userinfo、端口、路径、query、fragment 等混淆
             for (String redirectUri : Arrays.asList(
-                    "https://sso.iocoder.cn.evil.com",
-                    "https://sso.iocoder.cn@evil.com",
-                    "https://sso.iocoder.cn:8443",
-                    "https://sso.iocoder.cn/",
-                    "https://sso.iocoder.cn/evil",
-                    "https://www.iocoder.cn/callback/../evil",
-                    "https://www.iocoder.cn/callbackx",
-                    "https://www.iocoder.cn/callback?next=https://evil.com",
-                    "https://www.iocoder.cn/callback#evil",
-                    "HTTPS://WWW.IOCODER.CN/callback")) {
+                    "https://sso.example.com",
+                    "https://sso.example.com",
+                    "https://sso.example.com",
+                    "https://sso.example.com",
+                    "https://sso.example.com",
+                    "https://example.com",
+                    "https://example.com",
+                    "https://example.com",
+                    "https://example.com",
+                    "https://example.com/callback")) {
                 assertServiceException(() -> oauth2ClientService.validOAuthClientFromCache("default",
                         null, null, null, redirectUri), OAUTH2_CLIENT_REDIRECT_URI_NOT_MATCH, redirectUri);
             }

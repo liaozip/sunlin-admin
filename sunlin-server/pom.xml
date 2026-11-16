@@ -18,7 +18,7 @@
         从而实现提供 RESTful API 给 sunlin-admin-ui 等前端项目。
         本质上来说，它就是个空壳（容器）！
     </description>
-    <url>https://github.com/YunaiV/ruoyi-vue-pro</url>
+    <url>https://github.com/liaozip/sunlin-admin</url>
 
     <dependencies>
         <dependency>

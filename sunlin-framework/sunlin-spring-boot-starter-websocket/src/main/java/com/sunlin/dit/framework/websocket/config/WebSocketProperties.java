@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotNull;
 /**
  * WebSocket 配置项
  *
- * @author xingyu4j
+ * @author SunLin
  */
 @ConfigurationProperties("sunlin.websocket")
 @Data

@@ -21,7 +21,7 @@
 
 1. 本机 HTTPS 直连 `github.com` 不通（`Error in the HTTP2 framing layer` / `GnuTLS recv error -110`），但 `api.github.com`、`mirrors.tuna.tsinghua.edu.cn` 直连通。
 2. SSH 通道（`git@github.com`，密钥已认证 liaozip）可用但慢（~10KB/s），不适合大仓库 clone。
-3. **首选通道：Gitee 官方镜像直连**（`https://gitee.com/zhijiantianya/ruoyi-vue-pro.git`），全量 clone 数分钟。
+3. **首选通道：Gitee 官方镜像直连**（``），全量 clone 数分钟。
 4. 备用通道：Windows 代理 `http://10.126.126.1:7890`（需在代理软件开启 Allow LAN；实测对大文件长连接有断流风险 `unexpected disconnect while reading sideband packet`，仅作元数据类小流量使用）。
 5. 环境变量方式注入代理（不改任何 git 配置）：`HTTPS_PROXY=http://10.126.126.1:7890 git ...`
 
@@ -29,10 +29,10 @@
 
 ```bash
 # 1. 全量 clone（Gitee 直连，完整历史）
-git clone https://gitee.com/zhijiantianya/ruoyi-vue-pro.git /home/liaozip/development/SunLin-Admin
+git clone  /home/liaozip/development/SunLin-Admin
 
 # 2. 镜像一致性校验：Gitee 与 GitHub 的 tag 解引用 commit 必须一致
-git ls-remote --tags https://gitee.com/zhijiantianya/ruoyi-vue-pro.git | grep '2026.10(jdk25)'
+git ls-remote --tags  | grep '2026.10(jdk25)'
 # 实测：67be917c2f4ffbcebc0ceb3bffa336accc65cba1，与 GitHub 一致 → 镜像可信
 
 # 3. 建立 main 主线，锚定上游 tag commit（不是分支 HEAD）
@@ -44,7 +44,7 @@ git -c user.name='liaozip' -c user.email='liaozip@users.noreply.github.com' \
 
 # 5. 双 upstream remote（Gitee 为日常跟版通道，GitHub 为官方校验源）
 git remote rename origin upstream-gitee
-git remote add upstream-github https://github.com/YunaiV/ruoyi-vue-pro.git
+git remote add upstream-github 
 
 # 6. 删除本地无用 master 分支（JDK8 线，仅通过 upstream-gitee/master 引用即可）
 git branch -D master

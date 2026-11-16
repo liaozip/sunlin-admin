@@ -9,10 +9,10 @@ tenant-id: {{adminTenantId}}
 
 {
   "name": "燊霖数智",
-  "contactName": "芋艿",
+  "contactName": "燊霖",
   "contactMobile": "15601691300",
   "status": 0,
-  "domain": "https://www.iocoder.cn",
+  "domain": "https://example.com",
   "packageId": 110,
   "expireTime": 1699545600000,
   "accountCount": 20,

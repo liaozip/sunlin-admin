@@ -10,7 +10,7 @@ import com.sunlin.dit.framework.common.pojo.PageParam;
 /**
  * 学生 Service 接口
  *
- * @author 芋道源码
+ * @author 燊霖数智
  */
 public interface InfraStudentService {
 

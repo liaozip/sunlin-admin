@@ -10,7 +10,7 @@ spring:
       - org.springframework.ai.vectorstore.qdrant.autoconfigure.QdrantVectorStoreAutoConfiguration # 禁用 AI 模块的 Qdrant，手动创建
       - org.springframework.ai.vectorstore.redis.autoconfigure.RedisVectorStoreAutoConfiguration # 禁用 AI 模块的 Redis，手动创建
       - org.springframework.ai.vectorstore.milvus.autoconfigure.MilvusVectorStoreAutoConfiguration # 禁用 AI 模块的 Milvus，手动创建
-      # TODO 芋艿：spring-ai-alibaba 2.0.0-M1.1 的 DashScope 自动配置暂不兼容 Spring AI 2.0.0
+      # TODO: spring-ai-alibaba 2.0.0-M1.1 的 DashScope 自动配置暂不兼容 Spring AI 2.0.0
       - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeChatAutoConfiguration
       - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAgentAutoConfiguration
       - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeImageAutoConfiguration
@@ -60,7 +60,7 @@ spring:
       datasource:
         master:
           url: jdbc:postgresql://127.0.0.1:5432/sunlin_admin # PostgreSQL 主库（燊霖数智主推数据库）
-          #          url: jdbc:mysql://127.0.0.1:3306/ruoyi-vue-pro?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true # MySQL 连接的示例（参考用，非交付目标）
+          #          url: jdbc:mysql://127.0.0.1:3306/sunlin_admin?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true # MySQL 连接的示例（参考用，非交付目标）
           username: sunlin_admin
           password: SunLin@888
         slave: # 模拟从库，可根据自己需要修改
@@ -71,7 +71,7 @@ spring:
           password: SunLin@888
 #        tdengine: # IoT 数据库（需要 IoT 物联网，且 sunlin.iot.storage.type 为 tdengine 再开启噢！）
 #          lazy: true # 开启懒加载，保证启动速度
-#          url: jdbc:TAOS-WS://127.0.0.1:6041/ruoyi_vue_pro?varcharAsString=true&enableAutoReconnect=true # 参见：https://t.zsxq.com/qaX9c，开启 TDengine WebSocket 自动重连
+#          url: jdbc:TAOS-WS://127.0.0.1:6041/sunlin_admin?varcharAsString=true&enableAutoReconnect=true # 参见：https://example.com，开启 TDengine WebSocket 自动重连
 #          driver-class-name: com.taosdata.jdbc.ws.WebSocketDriver
 #          username: root
 #          password: taosdata
@@ -80,7 +80,7 @@ spring:
 #        iotdb: # IoT 数据库（需要 IoT 物联网，且 sunlin.iot.storage.type 为 iotdb 再开启噢！）
 #          lazy: true # 开启懒加载，保证启动速度
 #          type: com.zaxxer.hikari.HikariDataSource # IoTDB 不使用 Druid 连接池
-#          url: jdbc:iotdb://127.0.0.1:6667/ruoyi_vue_pro?sql_dialect=table # 表模型；数据库需要预先创建，且时间精度为 ms
+#          url: jdbc:iotdb://127.0.0.1:6667/sunlin_admin?sql_dialect=table # 表模型；数据库需要预先创建，且时间精度为 ms
 #          driver-class-name: org.apache.iotdb.jdbc.IoTDBDriver
 #          username: root
 #          password: root
@@ -206,7 +206,7 @@ logging:
     com.sunlin.dit.module.iot.service.rule: debug
     com.sunlin.dit.module.ai.dal.mysql: debug
     com.sunlin.dit.module.im.dal.mysql: debug
-    org.springframework.context.support.PostProcessorRegistrationDelegate: ERROR # TODO 芋艿：先禁用，Spring Boot 3.X 存在部分错误的 WARN 提示
+    org.springframework.context.support.PostProcessorRegistrationDelegate: ERROR # TODO: 先禁用，Spring Boot 3.X 存在部分错误的 WARN 提示
 
 debug: false
 

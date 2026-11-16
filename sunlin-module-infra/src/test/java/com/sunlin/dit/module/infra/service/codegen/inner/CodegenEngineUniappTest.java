@@ -49,7 +49,7 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
 
         // 调用并断言数字、布尔字典
         Map<String, String> result = codegenEngine.execute(DbType.MYSQL, table, columns, null, null);
-        String searchForm = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/components/search-form.vue");
+        String searchForm = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/components/search-form.vue");
         assertFalse(searchForm.contains("<wd-radio"));
         assertTrue(searchForm.contains("all-option"));
         assertTrue(searchForm.contains(":columns=\"getIntDictOptions(DICT_TYPE.SYSTEM_USER_SEX)\""));
@@ -59,7 +59,7 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
         columns.stream().filter(column -> "sex".equals(column.getJavaField())).findFirst().orElseThrow()
                 .setJavaType("String");
         result = codegenEngine.execute(DbType.MYSQL, table, columns, null, null);
-        searchForm = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/components/search-form.vue");
+        searchForm = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/components/search-form.vue");
         assertTrue(searchForm.contains(":columns=\"getStrDictOptions(DICT_TYPE.SYSTEM_USER_SEX)\""));
         assertTrue(searchForm.contains("sex: undefined as string | undefined,"));
     }
@@ -91,15 +91,15 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
         // 调用
         Map<String, String> result = codegenEngine.execute(DbType.MYSQL, table, columns, null, null);
         // 断言
-        String api = result.get("yudao-ui-admin-uniapp/src/api/infra/demo/index.ts");
+        String api = result.get("sunlin-ui-admin-uniapp/src/api/infra/demo/index.ts");
         assertTrue(api.contains("birthday: number"));
         assertTrue(api.contains("createTime?: number"));
         assertTrue(api.contains("memo: number"));
         assertFalse(api.contains("createTime?: Date"));
-        String form = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/form/index.vue");
+        String form = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/form/index.vue");
         assertTrue(form.contains("v-model=\"formData.memo\""));
         assertTrue(form.contains(":precision=\"2\""));
-        String detail = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/detail/index.vue");
+        String detail = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/detail/index.vue");
         assertTrue(detail.contains("type=\"danger\""));
         assertFalse(detail.contains("type=\"error\""));
     }
@@ -126,14 +126,14 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
         Map<String, String> result = codegenEngine.execute(DbType.MYSQL, table, columns,
                 List.of(contactTable), List.of(contactColumns));
         // 断言
-        String api = result.get("yudao-ui-admin-uniapp/src/api/infra/demo/index.ts");
+        String api = result.get("sunlin-ui-admin-uniapp/src/api/infra/demo/index.ts");
         assertTrue(api.contains("return http.post<string>('/infra/student/create', data)"));
         assertTrue(api.contains("studentId: string"));
         assertTrue(api.contains("getStudentContact(id: string)"));
         assertTrue(api.contains("deleteStudentContact(id: string)"));
-        String detail = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/detail/index.vue");
+        String detail = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/detail/index.vue");
         assertFalse(detail.contains("Number(props.id)"));
-        String subForm = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/student-contact/form/index.vue");
+        String subForm = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/student-contact/form/index.vue");
         assertTrue(subForm.contains("id?: string"));
         assertTrue(subForm.contains("studentId: string"));
     }
@@ -149,10 +149,10 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
         // 调用
         Map<String, String> result = codegenEngine.execute(DbType.MYSQL, table, columns, null, null);
         // 断言
-        String index = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/index.vue");
+        String index = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/index.vue");
         assertTrue(index.contains("currentParentId.value === 0\n  ? list.value"));
         assertFalse(index.contains("list.value.filter"));
-        String breadcrumb = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/components/breadcrumb.vue");
+        String breadcrumb = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/components/breadcrumb.vue");
         assertTrue(breadcrumb.contains("modelValue: number"));
         assertFalse(breadcrumb.contains("TreeValue"));
     }
@@ -244,8 +244,8 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
                 Arrays.asList(crmItemTable, erpItemsTable),
                 Arrays.asList(getColumnList("contact"), getColumnList("contact")));
         // 断言
-        assertTrue(result.containsKey("yudao-ui-admin-uniapp/src/pages-infra/demo/item/form/index.vue"));
-        assertTrue(result.containsKey("yudao-ui-admin-uniapp/src/pages-infra/demo/items/form/index.vue"));
+        assertTrue(result.containsKey("sunlin-ui-admin-uniapp/src/pages-infra/demo/item/form/index.vue"));
+        assertTrue(result.containsKey("sunlin-ui-admin-uniapp/src/pages-infra/demo/items/form/index.vue"));
     }
 
     @Test
@@ -346,9 +346,9 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
         // 断言
         assertResult(result, path);
         if (templateType != CodegenTemplateTypeEnum.MASTER_ERP) {
-            String api = result.get("yudao-ui-admin-uniapp/src/api/infra/demo/index.ts");
+            String api = result.get("sunlin-ui-admin-uniapp/src/api/infra/demo/index.ts");
             assertTrue(api.contains("studentTeacher?: StudentTeacher | null"));
-            String form = result.get("yudao-ui-admin-uniapp/src/pages-infra/demo/form/index.vue");
+            String form = result.get("sunlin-ui-admin-uniapp/src/pages-infra/demo/form/index.vue");
             assertTrue(form.contains("ref<Partial<StudentTeacher> | null>(null)"));
             assertTrue(form.contains("studentTeacher.value = studentTeacherData || null"));
             assertTrue(form.contains(":model-value=\"item.birthday || Date.now()\""));
@@ -362,7 +362,7 @@ public class CodegenEngineUniappTest extends CodegenEngineAbstractTest {
             assertTrue(form.contains("function validateSubTables()"));
         } else {
             String contactForm = result.get(
-                    "yudao-ui-admin-uniapp/src/pages-infra/demo/student-contact/form/index.vue");
+                    "sunlin-ui-admin-uniapp/src/pages-infra/demo/student-contact/form/index.vue");
             assertTrue(contactForm.contains(":model-value=\"formData.birthday || Date.now()\""));
             assertTrue(contactForm.contains("v-model=\"formData.sex\""));
             assertTrue(contactForm.contains("<yd-upload-img v-model=\"formData.avatar\""));

@@ -909,7 +909,7 @@ public class Ai1SessionStreamTool implements SmartLifecycle {
         }
 
         // 2. 历史消息：按编号倒序取最近 N 条，再升序还原为会话顺序
-        // TODO @芋艿：【优化点】截取历史的 limit 会导致 prompt cache 频繁失效。后续需要改成 prompt 压缩
+        // TODO: 【优化点】截取历史的 limit 会导致 prompt cache 频繁失效。后续需要改成 prompt 压缩
         List<Ai1SessionMessageDO> recentMessages = new ArrayList<>(sessionMessageService.getSessionMessageListBySessionIdAndIdLessThan(
                 sessionId, messageId, ai1Properties.getSession().getHistory().getLimit()));
         recentMessages.sort(Comparator.comparing(Ai1SessionMessageDO::getId));

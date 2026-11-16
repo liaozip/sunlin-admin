@@ -64,7 +64,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
 /**
- * 芋道 AI 自动配置
+ * 燊霖数智 AI 自动配置
  *
  * @author fansili
  */
@@ -85,7 +85,7 @@ public class AiAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public ObservationRegistry observationRegistry() {
-        // 特殊：兜底有 ObservationRegistry Bean，避免相关的 ChatModel 创建报错。相关 issue：https://t.zsxq.com/CuPu4
+        // 特殊：兜底有 ObservationRegistry Bean，避免相关的 ChatModel 创建报错。相关 issue：https://example.com
         return ObservationRegistry.NOOP;
     }
 
@@ -160,8 +160,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.doubao.enable", havingValue = "true")
-    public DouBaoChatModel douBaoChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.DouBao properties = yudaoAiProperties.getDoubao();
+    public DouBaoChatModel douBaoChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.DouBao properties = sunlinAiProperties.getDoubao();
         return buildDouBaoChatClient(properties);
     }
 
@@ -187,8 +187,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.siliconflow.enable", havingValue = "true")
-    public SiliconFlowChatModel siliconFlowChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.SiliconFlow properties = yudaoAiProperties.getSiliconflow();
+    public SiliconFlowChatModel siliconFlowChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.SiliconFlow properties = sunlinAiProperties.getSiliconflow();
         return buildSiliconFlowChatClient(properties);
     }
 
@@ -213,8 +213,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.hunyuan.enable", havingValue = "true")
-    public HunYuanChatModel hunYuanChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.HunYuan properties = yudaoAiProperties.getHunyuan();
+    public HunYuanChatModel hunYuanChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.HunYuan properties = sunlinAiProperties.getHunyuan();
         return buildHunYuanChatClient(properties);
     }
 
@@ -244,8 +244,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.xinghuo.enable", havingValue = "true")
-    public XingHuoChatModel xingHuoChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.XingHuo properties = yudaoAiProperties.getXinghuo();
+    public XingHuoChatModel xingHuoChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.XingHuo properties = sunlinAiProperties.getXinghuo();
         return buildXingHuoChatClient(properties);
     }
 
@@ -266,8 +266,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.baichuan.enable", havingValue = "true")
-    public BaiChuanChatModel baiChuanChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.BaiChuan properties = yudaoAiProperties.getBaichuan();
+    public BaiChuanChatModel baiChuanChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.BaiChuan properties = sunlinAiProperties.getBaichuan();
         return buildBaiChuanChatClient(properties);
     }
 
@@ -293,8 +293,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.yiyan.enable", havingValue = "true")
-    public YiYanChatModel yiYanChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.YiYan properties = yudaoAiProperties.getYiyan();
+    public YiYanChatModel yiYanChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.YiYan properties = sunlinAiProperties.getYiyan();
         return buildYiYanChatClient(properties);
     }
 
@@ -310,8 +310,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.zhipu.enable", havingValue = "true")
-    public ZhiPuChatModel zhiPuChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.ZhiPu properties = yudaoAiProperties.getZhipu();
+    public ZhiPuChatModel zhiPuChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.ZhiPu properties = sunlinAiProperties.getZhipu();
         return buildZhiPuChatClient(properties);
     }
 
@@ -336,8 +336,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.minimax.enable", havingValue = "true")
-    public MiniMaxChatModel miniMaxChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.MiniMax properties = yudaoAiProperties.getMinimax();
+    public MiniMaxChatModel miniMaxChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.MiniMax properties = sunlinAiProperties.getMinimax();
         return buildMiniMaxChatClient(properties);
     }
 
@@ -353,8 +353,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.moonshot.enable", havingValue = "true")
-    public MoonshotChatModel moonshotChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.Moonshot properties = yudaoAiProperties.getMoonshot();
+    public MoonshotChatModel moonshotChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.Moonshot properties = sunlinAiProperties.getMoonshot();
         return buildMoonshotChatClient(properties);
     }
 
@@ -370,8 +370,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.stepfun.enable", havingValue = "true")
-    public StepFunChatModel stepFunChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.StepFun properties = yudaoAiProperties.getStepfun();
+    public StepFunChatModel stepFunChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.StepFun properties = sunlinAiProperties.getStepfun();
         return buildStepFunChatClient(properties);
     }
 
@@ -408,21 +408,21 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.midjourney.enable", havingValue = "true")
-    public MidjourneyApi midjourneyApi(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.Midjourney config = yudaoAiProperties.getMidjourney();
+    public MidjourneyApi midjourneyApi(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.Midjourney config = sunlinAiProperties.getMidjourney();
         return new MidjourneyApi(config.getBaseUrl(), config.getApiKey(), config.getNotifyUrl());
     }
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.suno.enable", havingValue = "true")
-    public SunoApi sunoApi(SunlinAiProperties yudaoAiProperties) {
-        return new SunoApi(yudaoAiProperties.getSuno().getBaseUrl());
+    public SunoApi sunoApi(SunlinAiProperties sunlinAiProperties) {
+        return new SunoApi(sunlinAiProperties.getSuno().getBaseUrl());
     }
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.grok.enable", havingValue = "true")
-    public GrokChatModel grokChatClient(SunlinAiProperties yudaoAiProperties) {
-        SunlinAiProperties.Grok properties = yudaoAiProperties.getGrok();
+    public GrokChatModel grokChatClient(SunlinAiProperties sunlinAiProperties) {
+        SunlinAiProperties.Grok properties = sunlinAiProperties.getGrok();
         return buildGrokChatClient(properties);
     }
 
@@ -467,8 +467,8 @@ public class AiAutoConfiguration {
 
     @Bean
     @ConditionalOnProperty(value = "sunlin.ai.web-search.enable", havingValue = "true")
-    public AiWebSearchClient webSearchClient(SunlinAiProperties yudaoAiProperties) {
-        return new AiBoChaWebSearchClient(yudaoAiProperties.getWebSearch().getApiKey());
+    public AiWebSearchClient webSearchClient(SunlinAiProperties sunlinAiProperties) {
+        return new AiBoChaWebSearchClient(sunlinAiProperties.getWebSearch().getApiKey());
     }
 
     // ========== MCP & 工具相关 ==========

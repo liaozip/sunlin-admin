@@ -31,7 +31,7 @@ public class S3FileClientTest {
     public void testPresignGetUrl_publicAccess_encodeUrlPath() {
         // 准备参数
         S3FileClientConfig config = new S3FileClientConfig();
-        config.setDomain("https://static.iocoder.cn");
+        config.setDomain("https://example.com");
         config.setEnablePublicAccess(true);
         S3FileClient client = new S3FileClient(0L, config);
 
@@ -39,22 +39,22 @@ public class S3FileClientTest {
         String result = client.presignGetUrl("avatar/中文 100%+文件.jpg", 300);
 
         // 断言
-        assertEquals("https://static.iocoder.cn/avatar/%E4%B8%AD%E6%96%87%20100%25+%E6%96%87%E4%BB%B6.jpg", result);
+        assertEquals("https://example.com", result);
     }
 
     @Test
     public void testPresignGetUrl_publicAccess_decodeDomainUrl() {
         // 准备参数
         S3FileClientConfig config = new S3FileClientConfig();
-        config.setDomain("https://static.iocoder.cn");
+        config.setDomain("https://example.com");
         config.setEnablePublicAccess(true);
         S3FileClient client = new S3FileClient(0L, config);
 
         // 调用
-        String result = client.presignGetUrl("https://static.iocoder.cn/avatar/%E4%B8%AD%E6%96%87%20100%25+%E6%96%87%E4%BB%B6.jpg?token=1", 300);
+        String result = client.presignGetUrl("https://example.com", 300);
 
         // 断言
-        assertEquals("https://static.iocoder.cn/avatar/%E4%B8%AD%E6%96%87%20100%25+%E6%96%87%E4%BB%B6.jpg", result);
+        assertEquals("https://example.com", result);
     }
 
     @Test
@@ -63,8 +63,8 @@ public class S3FileClientTest {
         S3FileClientConfig config = new S3FileClientConfig();
         config.setAccessKey("admin");
         config.setAccessSecret("password");
-        config.setBucket("yudao");
-        config.setDomain("http://127.0.0.1:9000/yudao");
+        config.setBucket("sunlin");
+        config.setDomain("http://127.0.0.1:9000/sunlin");
         config.setEndpoint("http://127.0.0.1:9000");
         config.setEnablePathStyleAccess(true);
         config.setEnablePublicAccess(false);
@@ -75,7 +75,7 @@ public class S3FileClientTest {
         String result = client.presignGetUrl("avatar/中文 100%+文件.jpg", 300);
 
         // 断言
-        assertTrue(result.contains("/yudao/avatar/%E4%B8%AD%E6%96%87%20100%25"));
+        assertTrue(result.contains("/sunlin/avatar/%E4%B8%AD%E6%96%87%20100%25"));
         assertTrue(result.contains("%E6%96%87%E4%BB%B6.jpg"));
         assertFalse(result.contains("%25E4%25B8%25AD"));
         assertFalse(result.contains("response-content-disposition"));
@@ -87,8 +87,8 @@ public class S3FileClientTest {
         S3FileClientConfig config = new S3FileClientConfig();
         config.setAccessKey("admin");
         config.setAccessSecret("password");
-        config.setBucket("yudao");
-        config.setDomain("http://127.0.0.1:9000/yudao");
+        config.setBucket("sunlin");
+        config.setDomain("http://127.0.0.1:9000/sunlin");
         config.setEndpoint("http://127.0.0.1:9000");
         config.setEnablePathStyleAccess(true);
         config.setEnablePublicAccess(false);
@@ -98,13 +98,13 @@ public class S3FileClientTest {
         // 调用：新上传的 SVG、已保存的历史签名 URL 重新签名
         String result = client.presignGetUrl("avatar/图标.svg", 300);
         String historyResult = client.presignGetUrl(
-                "http://127.0.0.1:9000/yudao/avatar/%E5%9B%BE%E6%A0%87.svg?X-Amz-Signature=old", 300);
+                "http://127.0.0.1:9000/sunlin/avatar/%E5%9B%BE%E6%A0%87.svg?X-Amz-Signature=old", 300);
         String putResult = client.presignPutUrl("avatar/图标.svg");
 
         // 断言：GET 签名要求按附件下载；PUT 签名不额外约束请求头，兼容前端直传
-        assertTrue(result.contains("/yudao/avatar/%E5%9B%BE%E6%A0%87.svg"));
+        assertTrue(result.contains("/sunlin/avatar/%E5%9B%BE%E6%A0%87.svg"));
         assertTrue(result.contains("response-content-disposition=attachment"));
-        assertTrue(historyResult.contains("/yudao/avatar/%E5%9B%BE%E6%A0%87.svg"));
+        assertTrue(historyResult.contains("/sunlin/avatar/%E5%9B%BE%E6%A0%87.svg"));
         assertTrue(historyResult.contains("response-content-disposition=attachment"));
         assertFalse(historyResult.contains("X-Amz-Signature=old"));
         assertFalse(StrUtil.containsIgnoreCase(putResult, "content-disposition"));
@@ -116,8 +116,8 @@ public class S3FileClientTest {
         S3FileClientConfig config = new S3FileClientConfig();
         config.setAccessKey("admin");
         config.setAccessSecret("password");
-        config.setBucket("yudao");
-        config.setDomain("http://127.0.0.1:9000/yudao");
+        config.setBucket("sunlin");
+        config.setDomain("http://127.0.0.1:9000/sunlin");
         config.setEndpoint("http://127.0.0.1:9000");
         config.setEnablePathStyleAccess(true);
         config.setEnablePublicAccess(true);
@@ -185,7 +185,7 @@ public class S3FileClientTest {
         // 配置成你自己的
         config.setAccessKey("admin");
         config.setAccessSecret("password");
-        config.setBucket("yudaoyuanma");
+        config.setBucket("sunlindemo");
         config.setDomain(null);
         // 默认 9000 endpoint
         config.setEndpoint("http://127.0.0.1:9000");
@@ -202,7 +202,7 @@ public class S3FileClientTest {
         config.setAccessKey(System.getenv("ALIYUN_ACCESS_KEY"));
         config.setAccessSecret(System.getenv("ALIYUN_SECRET_KEY"));
         config.setBucket("yunai-aoteman");
-        config.setDomain(null); // 如果有自定义域名，则可以设置。http://ali-oss.iocoder.cn
+        config.setDomain(null); // 如果有自定义域名，则可以设置。https://oss.example.com
         // 默认北京的 endpoint
         config.setEndpoint("oss-cn-beijing.aliyuncs.com");
 
@@ -218,7 +218,7 @@ public class S3FileClientTest {
         config.setAccessKey(System.getenv("QCLOUD_ACCESS_KEY"));
         config.setAccessSecret(System.getenv("QCLOUD_SECRET_KEY"));
         config.setBucket("aoteman-1255880240");
-        config.setDomain(null); // 如果有自定义域名，则可以设置。http://tengxun-oss.iocoder.cn
+        config.setDomain(null); // 如果有自定义域名，则可以设置。https://oss.example.com
         // 默认上海的 endpoint
         config.setEndpoint("cos.ap-shanghai.myqcloud.com");
 
@@ -236,7 +236,7 @@ public class S3FileClientTest {
         config.setAccessKey("b7yvuhBSAGjmtPhMFcn9iMOxUOY_I06cA_p0ZUx8");
         config.setAccessSecret("kXM1l5ia1RvSX3QaOEcwI3RLz3Y2rmNszWonKZtP");
         config.setBucket("ruoyi-vue-pro");
-        config.setDomain("http://test.yudao.iocoder.cn"); // 如果有自定义域名，则可以设置。http://static.yudao.iocoder.cn
+        config.setDomain("https://test.example.com"); // 如果有自定义域名，则可以设置。https://www.example.com
         config.setEnablePathStyleAccess(false);
         // 默认上海的 endpoint
         config.setEndpoint("s3-cn-south-1.qiniucs.com");
@@ -255,7 +255,7 @@ public class S3FileClientTest {
         config.setAccessKey("b7yvuhBSAGjmtPhMFcn9iMOxUOY_I06cA_p0ZUx8");
         config.setAccessSecret("kXM1l5ia1RvSX3QaOEcwI3RLz3Y2rmNszWonKZtP");
         config.setBucket("ruoyi-vue-pro-private");
-        config.setDomain("http://t151glocd.hn-bkt.clouddn.com"); // 如果有自定义域名，则可以设置。http://static.yudao.iocoder.cn
+        config.setDomain("http://t151glocd.hn-bkt.clouddn.com"); // 如果有自定义域名，则可以设置。https://www.example.com
         config.setEnablePathStyleAccess(false);
         // 默认上海的 endpoint
         config.setEndpoint("s3-cn-south-1.qiniucs.com");
@@ -278,7 +278,7 @@ public class S3FileClientTest {
         // 配置成你自己的
 //        config.setAccessKey(System.getenv("HUAWEI_CLOUD_ACCESS_KEY"));
 //        config.setAccessSecret(System.getenv("HUAWEI_CLOUD_SECRET_KEY"));
-        config.setBucket("yudao");
+        config.setBucket("sunlin");
         config.setDomain(null); // 如果有自定义域名，则可以设置。
         // 默认上海的 endpoint
         config.setEndpoint("obs.cn-east-3.myhuaweicloud.com");

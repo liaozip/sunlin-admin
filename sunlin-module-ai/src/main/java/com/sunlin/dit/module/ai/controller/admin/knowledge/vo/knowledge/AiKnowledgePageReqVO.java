@@ -15,7 +15,7 @@ import static com.sunlin.dit.framework.common.util.date.DateUtils.FORMAT_YEAR_MO
 @Data
 public class AiKnowledgePageReqVO extends PageParam {
 
-    @Schema(description = "知识库名称", example = "芋艿")
+    @Schema(description = "知识库名称", example = "燊霖")
     private String name;
 
     @Schema(description = "是否启用", example = "1")

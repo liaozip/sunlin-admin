@@ -49,7 +49,7 @@ mvn clean package -pl sunlin-server -am -Dmaven.test.skip=true
 
 - 浏览器访问地址使用 Nginx 的同源地址，例如 `http://localhost:8080`，不要写 `sunlin-server`、`127.0.0.1:48080` 等容器名或后端端口
 - API 路径为 `/admin-api`：`sunlin-ui-admin-vue3` 为 `.env.prod` 的 `VITE_BASE_URL` + `VITE_API_URL`；`sunlin-ui-admin-vben` 为 `apps/web-*/.env.production` 的 `VITE_BASE_URL`、`VITE_GLOB_API_URL`
-- 前端 `VITE_APP_CAPTCHA_ENABLE` 与 `.env` 中的 `YUDAO_CAPTCHA_ENABLE` 一致
+- 前端 `VITE_APP_CAPTCHA_ENABLE` 与 `.env` 中的 `SUNLIN_CAPTCHA_ENABLE` 一致
 
 将打包产物目录中的内容（包含 `index.html`）复制到 `script/docker-compose/web/dist/`，在**源码根目录**执行：
 
@@ -79,7 +79,7 @@ cp .env.example .env
 | `REDIS_PASSWORD` | 示例值 | Redis 密码 |
 | `SPRING_PROFILES_ACTIVE` | `dev` | 后端 profile |
 | `JAVA_OPTS` | `-Xms512m -Xmx512m ...` | JVM 参数 |
-| `YUDAO_CAPTCHA_ENABLE` | `true` | 是否开启登录验证码 |
+| `SUNLIN_CAPTCHA_ENABLE` | `true` | 是否开启登录验证码 |
 
 后端的数据库（主库 `master`、从库 `slave`）、Redis 连接，由 `docker-compose.yml` 通过环境变量覆盖 `application-dev.yaml` 中的 `127.0.0.1` 等地址；其余配置仍使用 `application.yaml`、`application-dev.yaml`。
 

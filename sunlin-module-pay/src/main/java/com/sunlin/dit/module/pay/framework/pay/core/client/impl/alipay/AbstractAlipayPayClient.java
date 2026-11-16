@@ -246,7 +246,7 @@ public abstract class AbstractAlipayPayClient extends AbstractPayClient<AlipayPa
             // 查询失败，不代表退款失败，返回结果未知，继续等待。例如说：
             // ① “ACQ.SYSTEM_ERROR”系统错误
             // ② “ACQ.TRADE_NOT_EXIST”交易不存在：官方建议确认外部订单号、交易号是否正确，是交易维度的错误，不是退款单明确失败的状态
-            // 关联 https://github.com/YunaiV/ruoyi-vue-pro/issues/1290
+            // 关联 
             return PayRefundRespDTO.waitingOf(null, outRefundNo, response);
         }
         // 2.2 创建返回结果
@@ -356,7 +356,7 @@ public abstract class AbstractAlipayPayClient extends AbstractPayClient<AlipayPa
                 response.getOutBizNo(), response);
     }
 
-    // TODO @芋艿：由于支付宝一直没触发回调，这个方法暂时没办法测试
+    // TODO: 由于支付宝一直没触发回调，这个方法暂时没办法测试
     @Override
     protected PayTransferRespDTO doParseTransferNotify(Map<String, String> params, String body, Map<String, String> headers)
             throws Throwable {

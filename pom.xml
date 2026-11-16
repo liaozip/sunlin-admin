@@ -26,7 +26,7 @@
 
     <name>${project.artifactId}</name>
     <description>燊霖数智后端项目（SunLin-Admin，基座源自 ruoyi-vue-pro）</description>
-    <url>https://github.com/YunaiV/ruoyi-vue-pro</url>
+    <url>https://github.com/liaozip/sunlin-admin</url>
 
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>

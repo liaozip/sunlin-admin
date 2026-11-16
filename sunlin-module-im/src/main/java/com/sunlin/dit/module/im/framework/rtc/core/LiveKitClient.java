@@ -167,7 +167,7 @@ public class LiveKitClient {
     }
 
     /**
-     * 校验 LiveKit Webhook 签名；流程参见
+     * 校验 LiveKit Webhook 签名；流程参见 LiveKit 官方文档
      * <a href="https://docs.livekit.io/home/server/webhook/#receiving-webhooks">webhook 文档</a>
      * <p>
      * 校验两步：

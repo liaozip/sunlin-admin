@@ -188,7 +188,7 @@ public class FileServiceImplTest extends BaseDbUnitTest {
             byte[] content;
             try (Workbook workbook = "xls".equals(extension) ? new HSSFWorkbook() : new XSSFWorkbook();
                  ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
-                workbook.createSheet("用户").createRow(0).createCell(0).setCellValue("芋道源码");
+                workbook.createSheet("用户").createRow(0).createCell(0).setCellValue("燊霖数智");
                 workbook.write(outputStream);
                 content = outputStream.toByteArray();
             }
@@ -530,7 +530,7 @@ public class FileServiceImplTest extends BaseDbUnitTest {
         FileCreateReqVO reqVO = randomPojo(FileCreateReqVO.class, o -> {
             o.setPath("avatar/test.jpg");
             o.setName("test.jpg");
-            o.setUrl("https://www.iocoder.cn/test.jpg?token=123");
+            o.setUrl("https://example.com");
         });
 
         // 调用
@@ -540,7 +540,7 @@ public class FileServiceImplTest extends BaseDbUnitTest {
         FileDO file = fileMapper.selectById(fileId);
         assertEquals("avatar/test.jpg", file.getPath());
         assertEquals("test.jpg", file.getName());
-        assertEquals("https://www.iocoder.cn/test.jpg", file.getUrl());
+        assertEquals("https://example.com", file.getUrl());
         assertEquals("image/jpeg", file.getType());
     }
 
@@ -570,7 +570,7 @@ public class FileServiceImplTest extends BaseDbUnitTest {
         FileCreateReqVO reqVO = randomPojo(FileCreateReqVO.class, o -> {
             o.setPath("iot/ota/firmware.bin");
             o.setName("FIRMWARE.BIN");
-            o.setUrl("https://www.iocoder.cn/iot/ota/firmware.bin");
+            o.setUrl("https://example.com");
             o.setType("text/html"); // 不信任客户端传入的 type
         });
 

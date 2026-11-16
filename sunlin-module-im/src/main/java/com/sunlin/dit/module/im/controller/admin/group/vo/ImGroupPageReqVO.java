@@ -14,7 +14,7 @@ import static com.sunlin.dit.framework.common.util.date.DateUtils.FORMAT_YEAR_MO
 @ToString(callSuper = true)
 public class ImGroupPageReqVO extends PageParam {
 
-    @Schema(description = "群名称", example = "芋艿")
+    @Schema(description = "群名称", example = "燊霖")
     private String name;
 
     @Schema(description = "群主用户编号", example = "31460")

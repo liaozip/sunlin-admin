@@ -26,7 +26,7 @@ public class ImFriendRequestRespVO {
     @Schema(description = "处理结果", requiredMode = Schema.RequiredMode.REQUIRED, example = "0")
     private Integer handleResult; // 参见 ImFriendRequestHandleResultEnum 枚举
 
-    @Schema(description = "申请理由", example = "我是芋艿（一种食材）")
+    @Schema(description = "申请理由", example = "我是燊霖（一种食材）")
     private String applyContent;
 
     @Schema(description = "处理理由（接收方拒绝时可选填）", example = "暂不通过")
@@ -46,7 +46,7 @@ public class ImFriendRequestRespVO {
 
     // ========== 下面是聚合字段，方便前端显示 ==========
 
-    @Schema(description = "发起方昵称（实时聚合自 AdminUser）", example = "芋道")
+    @Schema(description = "发起方昵称（实时聚合自 AdminUser）", example = "燊霖数智")
     private String fromNickname;
 
     @Schema(description = "发起方头像（实时聚合自 AdminUser）")

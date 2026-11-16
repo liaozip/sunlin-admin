@@ -177,7 +177,7 @@ public class PayTransferServiceImpl implements PayTransferService {
     /**
      * 获取重新发起转账使用的转账单号
      *
-     * 参考 <a href="https://gitee.com/yudaocode/yudao-mall-uniapp/issues/ID0PFR">佣金提现超时后重新转账</a>
+     * 参考 <a href="">佣金提现超时后重新转账</a>
      *
      * @param channel 支付渠道
      * @param client 支付客户端
@@ -396,7 +396,7 @@ public class PayTransferServiceImpl implements PayTransferService {
     /**
      * 补充渠道 package 信息：处理同步任务先更新为转账中，发起转账接口后返回 channelPackageInfo 的场景
      *
-     * @see <a href="https://github.com/YunaiV/ruoyi-vue-pro/issues/1144">Issue #1144</a>
+     * @see <a href="">Issue #1144</a>
      */
     private void updateChannelPackageInfoIfAbsent(PayTransferDO transfer, PayTransferRespDTO notify) {
         if (StrUtil.isBlank(notify.getChannelPackageInfo())

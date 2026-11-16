@@ -81,8 +81,8 @@ services:
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
       # 需与前端打包时的 VITE_APP_CAPTCHA_ENABLE 一致
-      YUDAO_CAPTCHA_ENABLE: ${YUDAO_CAPTCHA_ENABLE:-true}
-      YUDAO_DEMO: "false"
+      SUNLIN_CAPTCHA_ENABLE: ${SUNLIN_CAPTCHA_ENABLE:-true}
+      SUNLIN_DEMO: "false"
     depends_on:
       mysql:
         condition: service_healthy

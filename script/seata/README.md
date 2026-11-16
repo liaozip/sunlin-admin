@@ -6,8 +6,8 @@
 
 Seata Server 的启动、配置、验证及使用限制，请阅读项目文档《分布式事务》，本文只列出材料及分支适用范围：
 
-- 单体项目 ruoyi-vue-pro：<https://doc.iocoder.cn/distributed-transaction/>
-- 微服务项目 sunlin-cloud：<https://cloud.iocoder.cn/distributed-transaction/>
+- 单体项目 ruoyi-vue-pro：<https://example.com/docs
+- 微服务项目 sunlin-cloud：<https://example.com/cloud
 
 ## 1. 材料清单
 
