@@ -27,10 +27,11 @@
 |---|---|---|---|---|---|
 | baseline/1.0.0 | `v2026.10(jdk25)` | `67be917c2f4ffbcebc0ceb3bffa336accc65cba1` | 2026-11-16（基线冻结） | v0 | 初始化基线，main 与上游一致，无任何自有改动 |
 
-## 3. 配对前端仓库映射（sunlin-admin-ui）
+## 3. 配对前端仓库映射（sunlin-admin-ui / sunlin-admin-uniapp）
 
 前端基线锚点记录在后端版本表中**同步登记**，保证前后端跟版版本可追溯：
 
 | 前端版本 | 前端上游 tag | 前端上游 commit | 冻结日期 | 配对后端版本 | 前端映射表 |
 |---|---|---|---|---|---|
-| baseline/ui-1.0.0 | sunlin-ui-admin-vue3 `v2026.10` | `283486d` | 2026-11-16 | baseline/1.0.0 | 见前端仓 docs/governance/version-map.md |
+| baseline/ui-1.0.0（PC） | yudao-ui-admin-vue3 `v2026.10` | `283486d` | 2026-11-16 | baseline/1.0.0 | 见 PC 前端仓 docs/governance/version-map.md |
+| baseline/uiapp-1.0.0（移动端） | yudao-ui-admin-uniapp `v2026.10` | `0b5230e` | 2026-11-17 | baseline/1.0.0 | 见移动端仓 docs/governance/version-map.md |

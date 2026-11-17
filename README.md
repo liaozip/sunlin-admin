@@ -155,6 +155,7 @@ sunlin-admin/
 |---|---|---|---|
 | 后端 | `sunlin-v1.0.0` | ruoyi-vue-pro `v2026.10(jdk25)` @ `67be917c` | `baseline/1.0.0` |
 | 前端 | `sunlin-ui-v1.0.0` | yudao-ui-admin-vue3 `v2026.10` @ `283486d` | `baseline/ui-1.0.0` |
+| 移动端 | `sunlin-uiapp-v1.0.0` | yudao-ui-admin-uniapp `v2026.10` @ `0b5230e` | `baseline/uiapp-1.0.0` |
 
 版本规则：`X` = 换线 / 不兼容重构，`Y` = 一次上游跟版，`Z` = 自有修复；前后端**同期跟版**，避免接口契约漂移。详见 `docs/governance/version-map.md`。
 

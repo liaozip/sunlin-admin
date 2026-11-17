@@ -9,7 +9,7 @@
 - 主库 PostgreSQL 16+（MySQL 脚本仅基线参考）；Redis 6+；对象存储 RustFS（禁 MinIO）。
 - 编译 `mvn -DskipTests compile`；出包必须先删旧 jar 再 `mvn -o -DskipTests install -pl sunlin-server -am`（增量构建会跳过 repackage，导致配置/模块改动不进 jar）。
 - 唯一启动入口 `sunlin-server`（jar = `sunlin-server.jar`），默认 profile `local`，端口 48080。
-- 配套前端：`sunlin-admin-ui` 独立仓，API 契约与配置键前后端硬联动。
+- 配套前端：`sunlin-admin-ui`（PC）与 `sunlin-admin-uniapp`（移动端）独立仓，API 契约与配置键三端硬联动；三端上游月度 tag 同号（`v2026.10`），跟版必须三端同期合入。
 
 ## 目录约定
 
@@ -29,6 +29,7 @@
 | 配置前缀 `yudao.*` / `yudao:` | `sunlin.*` / `sunlin:` |
 | 应用名 `yudao-server` | `sunlin-server` |
 | 前端 `yudao-ui-admin-vue3` | `sunlin-admin-ui` |
+| 移动端 `yudao-ui-admin-uniapp` | `sunlin-admin-uniapp` |
 | 界面标题/版权 | 燊霖数智 · SunLin-DIT |
 | 镜像 | `sunlin-admin` |
 
