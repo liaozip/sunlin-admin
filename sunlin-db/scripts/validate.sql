@@ -37,3 +37,7 @@ SELECT count(*) AS demo_tables FROM information_schema.tables
 
 \echo '=== 8) 演示账号密码可通过 BCrypt 校验（应 1 = hash 存在） ==='
 SELECT count(*) AS pwd_hash_ok FROM system_users WHERE password LIKE '$2b$10$T1watNDcRBPeQwb5IXMiKeUP03g.sAMO3VDvDCBhu1QBBWCaa0WWq';
+
+\echo '=== 9) 无悬空演示菜单（component 指向已删前端页，应 0） ==='
+SELECT count(*) AS dangling_demo_menu FROM system_menu
+  WHERE component LIKE 'infra/demo%' OR component LIKE 'infra/testDemo%';

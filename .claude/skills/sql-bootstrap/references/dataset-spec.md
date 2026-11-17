@@ -19,7 +19,7 @@
 
 ## 菜单与字典
 
-- 菜单仅保留 system/infra/pay/report/bpm/ai/im/mp 八大模块完整树（447 条）。
+- 菜单仅保留 system/infra/pay/report/bpm/ai/im/mp 八大模块完整树（437 条）。
 - 字典仅保留上述模块 71 类型/349 项；禁止 mes/oa/hrm/iot/pms/fms/crm/mall/trade/member/brokerage/cms/erp/wms 等已删模块。
 - 禁止孤儿菜单（父不存在）与 1052 个已删模块残留按钮。
 

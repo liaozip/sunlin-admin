@@ -25,7 +25,7 @@ owner: liaozip
 - 上游 `sql/` 已废弃，**禁止**用它初始化；本仓唯一入口是 `sunlin-db/scripts/init.sh`。
 - init 仅用于空库；非空库先 `clean-demo.sh`，禁止在有余库上重放 schema。
 - clean 前脚本自动 `pg_dump -Fc` 备份且必须交互输入 `yes`；禁止跳过备份。
-- 保留模块 = system/infra/bpm/report/pay/ai/mp/im；菜单 447 条、字典 71 类型全量保留。
+- 保留模块 = system/infra/bpm/report/pay/ai/mp/im；菜单 437 条（已剔除代码生成演示案例 10 条）、字典 71 类型全量保留。
 - 超管 `SunLin / SunLin@888` 不可改；其余演示账号密码统一 `SunLin@888`。
 - 演示数据必须规范：部门无重号电话/邮箱、用户中文姓名+`@sunlin-dit.com`、角色最小权限、无已删模块字典/菜单、无上游外链。
 - 跟版时上游若带回 `sql/`，保持删除，禁止重新引入。

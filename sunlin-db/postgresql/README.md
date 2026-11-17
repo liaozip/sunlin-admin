@@ -12,7 +12,7 @@
 | --- | --- |
 | `01_schema.sql` | 89 张表 DDL（含 Flowable 8 / Flowable-Fluent），剔除 5 张 `sunlin_demo*` 演示业务表 |
 | `02_dictionary.sql` | 71 字典类型 / 349 字典项，仅保留模块 system/infra/bpm/pay/mp/ai/im/report/common |
-| `03_menu.sql` | 447 条菜单（21 目录 + 114 菜单 + 312 按钮），八大保留模块完整树 |
+| `03_menu.sql` | 437 条菜单，八大保留模块完整树（已剔除代码生成演示案例菜单，前端无对应页面会 404） |
 | `04_organization.sql` | 租户/5 部门/6 岗位/5 角色/8 用户；超管 `SunLin / SunLin@888`，其余账号统一 `SunLin@888` |
 | `05_configuration.sql` | OAuth 默认客户端、本地文件 + RustFS(S3) 存储、系统参数、消息模板、定时任务（全禁用） |
 | `06_notice.sql` | 业务相关规范通知/公告，清空运行期日志与临时态 |

@@ -28,7 +28,7 @@ sunlin-db/
 
 ## 保留边界（为何是这些）
 
-代码裁剪后保留 8 个业务模块：system/infra/bpm/report/pay/ai/mp/im。菜单从原 1859 条中按顶层递归保留 447 条（含 312 按钮权限），剔除 CMS/OA 顶层及 1052 个父节点已删的孤儿按钮；字典从 344 类型中保留 71（system/infra/bpm/pay/mp/ai/im/report/common），剔除 mes/oa/hrm/iot/pms/fms/crm/mall 等已删模块 326 个。
+代码裁剪后保留 8 个业务模块：system/infra/bpm/report/pay/ai/mp/im。菜单从原 1859 条中按顶层递归保留 447 条（含 312 按钮权限），剔除 CMS/OA 顶层及 1052 个父节点已删的孤儿按钮；另删除 10 条代码生成演示案例菜单（上游演示页与前端均已删除，保留会 404）；字典从 344 类型中保留 71（system/infra/bpm/pay/mp/ai/im/report/common），剔除 mes/oa/hrm/iot/pms/fms/crm/mall 等已删模块 326 个。
 
 ## 规范演示数据设计
 
