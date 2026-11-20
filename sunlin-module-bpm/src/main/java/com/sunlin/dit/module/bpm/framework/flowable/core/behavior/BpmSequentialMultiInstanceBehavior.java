@@ -88,7 +88,7 @@ public class BpmSequentialMultiInstanceBehavior extends SequentialMultiInstanceB
 
     @Override
     protected void executeOriginalBehavior(DelegateExecution execution, ExecutionEntity multiInstanceRootExecution, int loopCounter) {
-        // 参见 https://example.com 情况
+        // 参见上游 issue 情况
         if (execution.getCurrentFlowElement() instanceof CallActivity
             || execution.getCurrentFlowElement() instanceof SubProcess) {
             super.executeOriginalBehavior(execution, multiInstanceRootExecution, loopCounter);

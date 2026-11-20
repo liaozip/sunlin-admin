@@ -37,7 +37,7 @@ public class ImChannelMaterialSaveReqVO {
     @Schema(description = "正文；富文本 HTML")
     private String content;
 
-    @Schema(description = "跳转链接；为空表示走客户端内置详情页", example = "https://example.com/activity/123")
+    @Schema(description = "跳转链接；为空表示走客户端内置详情页", example = "上游 issue")
     @Size(max = 512, message = "跳转链接长度不能超过 512")
     private String url;
 

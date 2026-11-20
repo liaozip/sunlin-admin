@@ -13,7 +13,7 @@ import lombok.Getter;
 public enum DocumentEnum {
 
     REDIS_INSTALL("", "Redis 安装文档"),
-    TENANT("https://example.com/docs", "SaaS 多租户文档");
+    TENANT("docs/guide/database.md", "SaaS 多租户文档");
 
     private final String url;
     private final String memo;

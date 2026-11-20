@@ -29,7 +29,7 @@ public class AiMidjourneyImagineReqVO {
     @NotEmpty(message = "版本号不能为空")
     private String version;
 
-    @Schema(description = "参考图", example = "https://example.com")
+    @Schema(description = "参考图", example = "上游 issue")
     private String referImageUrl;
 
 }

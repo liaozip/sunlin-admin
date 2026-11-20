@@ -20,7 +20,7 @@ public class SunlinQuartzAutoConfiguration {
     @Bean
     public SchedulerManager schedulerManager(Optional<Scheduler> scheduler) {
         if (!scheduler.isPresent()) {
-            log.info("[定时任务 - 已禁用][参考 https://example.com/docs 开启]");
+            log.info("[定时任务 - 已禁用][参考 docs/guide/database.md 开启]");
             return new SchedulerManager(null);
         }
         return new SchedulerManager(scheduler.get());

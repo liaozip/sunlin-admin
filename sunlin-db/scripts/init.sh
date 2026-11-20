@@ -19,7 +19,7 @@ if [ "$TABLES" -gt 0 ]; then
   exit 3
 fi
 
-for f in 01_schema 02_dictionary 03_menu 04_organization 05_configuration 06_notice; do
+for f in 01_schema 02_dictionary 03_menu 04_organization 05_configuration 06_notice 07_module_tables; do
   echo "== 加载 $f.sql =="
   $PSQL -q -f "$ROOT/sunlin-db/postgresql/$f.sql"
 done

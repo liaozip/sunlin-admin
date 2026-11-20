@@ -22,7 +22,7 @@ sunlin-db/
 
 ## 信创库适配（为何保留、如何生成）
 
-上游的**演示数据**已废弃，但**信创适配能力**是资产，必须保留：各信创库的方言脚本现以我方 PG 标准库 `postgresql/01_schema.sql` 为唯一基准，由 `sunlin-db/scripts/gen_dialects.py` 静态转换生成，**不含任何演示数据**（89 表 / 139 约束 / 162 索引 / 45 序列，与标准库一致）。每个信创库独立子目录，`schema.sql` 为准，`README.md` 记录部署要点与校验口径。
+上游的**演示数据**已废弃，但**信创适配能力**是资产，必须保留：各信创库的方言脚本现以我方 PG 标准库 `postgresql/01_schema.sql + 07_module_tables.sql` 为唯一基准，由 `sunlin-db/scripts/gen_dialects.py` 静态转换生成，**不含任何演示数据**（01+07 合并口径：151 表 / 121 主键 / 47 外键 / 297 索引 / 74 序列，与标准库一致；07 补篇来源见下）。每个信创库独立子目录，`schema.sql` 为准，`README.md` 记录部署要点与校验口径。
 
 达梦的 `flowable-patch-6.8.0/`、`flowable-patch-8.0.0/` 是 Flowable Liquibase 的 DM8 方言 SPI 适配源码（当前 bpm 模块用 Flowable 8.0.0，对应 8.0.0 补丁），`flowable-patch-tests/` 是独立测试工程——它们只作参考资产，不编入主构建；需要时在 bpm 模块按目标库引入。方言脚本为静态转换产物，首次部署必须在目标库实测 DDL 与 Spring 启动后回填 README。
 

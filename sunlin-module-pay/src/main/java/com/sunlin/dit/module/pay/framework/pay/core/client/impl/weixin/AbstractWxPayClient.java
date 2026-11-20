@@ -67,14 +67,14 @@ public abstract class AbstractWxPayClient extends AbstractPayClient<WxPayClientC
             payConfig.setKeyContent(Base64.decode(config.getKeyContent()));
         } else if (Objects.equals(config.getApiVersion(), API_VERSION_V3)) {
             payConfig.setPrivateKeyContent(StrUtil.utf8Bytes(config.getPrivateKeyContent()));
-            // 参考  和 https://example.com
+            // 参考  和 上游 issue
             if (StrUtil.isNotBlank(config.getPublicKeyContent())) {
                 payConfig.setPublicKeyContent(StrUtil.utf8Bytes(config.getPublicKeyContent()));
             }
             // 特殊：强制使用微信公钥模式，避免灰度期间的问题！！！
             payConfig.setStrictlyNeedWechatPaySerial(true);
             // 特殊：weixin-java-pay 只有配置 publicKeyContent 后，再开启 fullPublicKeyModel，才会使用 PublicCertificateVerifier
-            // 对应 https://example.com 帖子
+            // 对应 上游 issue 帖子
             payConfig.setFullPublicKeyModel(true);
         }
 

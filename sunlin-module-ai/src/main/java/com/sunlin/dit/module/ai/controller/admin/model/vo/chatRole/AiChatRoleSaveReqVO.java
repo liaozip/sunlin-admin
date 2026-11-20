@@ -23,7 +23,7 @@ public class AiChatRoleSaveReqVO {
     @NotEmpty(message = "角色名称不能为空")
     private String name;
 
-    @Schema(description = "角色头像", requiredMode = Schema.RequiredMode.REQUIRED, example = "https://example.com")
+    @Schema(description = "角色头像", requiredMode = Schema.RequiredMode.REQUIRED, example = "上游 issue")
     @NotEmpty(message = "角色头像不能为空")
     @URL(message = "角色头像必须是 URL 格式")
     private String avatar;

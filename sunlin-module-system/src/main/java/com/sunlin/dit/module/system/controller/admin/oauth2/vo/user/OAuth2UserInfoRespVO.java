@@ -30,7 +30,7 @@ public class OAuth2UserInfoRespVO {
     @Schema(description = "用户性别，参见 SexEnum 枚举类", example = "1")
     private Integer sex;
 
-    @Schema(description = "用户头像", example = "https://example.com")
+    @Schema(description = "用户头像", example = "上游 issue")
     private String avatar;
 
     /**

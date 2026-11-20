@@ -46,7 +46,7 @@ public class RateLimiterRedisDAO {
         RateLimiterConfig config = rateLimiter.getConfig();
         if (config == null) {
             rateLimiter.trySetRate(RateType.OVERALL, count, duration);
-            // 原因参见 https://example.com
+            // 原因参见上游 issue
             rateLimiter.expire(duration);
             return rateLimiter;
         }
@@ -58,7 +58,7 @@ public class RateLimiterRedisDAO {
         }
         // 3. 如果存在，并且配置不同，则进行新建
         rateLimiter.setRate(RateType.OVERALL, count, duration);
-        // 原因参见 https://example.com
+        // 原因参见上游 issue
         rateLimiter.expire(duration);
         return rateLimiter;
     }

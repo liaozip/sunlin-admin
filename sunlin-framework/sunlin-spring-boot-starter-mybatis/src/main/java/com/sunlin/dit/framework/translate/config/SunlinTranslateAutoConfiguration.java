@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 
-// 解决 Easy-Trans 自动配置顺序问题，详见 https://example.com
+// 解决 Easy-Trans 自动配置顺序问题，详见上游 issue
 @AutoConfiguration(after = {
         EasyTransMybatisPlusConfig.class,
         TransServiceConfig.class

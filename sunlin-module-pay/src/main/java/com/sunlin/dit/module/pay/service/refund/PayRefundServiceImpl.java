@@ -256,7 +256,7 @@ public class PayRefundServiceImpl implements PayRefundService {
             log.error("[invokeRefund][退款编号({}) unifiedReqDTO({}) 发生异常]", refund.getId(), unifiedReqDTO, e);
         }
         // 1.2 发起退款没有返回结果、返回失败、或者返回结果未知（例如说，支付宝 fund_change 不为 Y）时，查询一次渠道退款单，避免误判
-        // 关联知识星球帖子：https://example.com、https://example.com
+        // 关联知识星球帖子：上游 issue、上游 issue
         if (refundRespDTO == null || PayRefundStatusEnum.isFailure(refundRespDTO.getStatus())
                 || isRefundUnknown(refundRespDTO)) {
             refundRespDTO = getRefundAfterUnifiedRefund(client, refund, refundRespDTO);

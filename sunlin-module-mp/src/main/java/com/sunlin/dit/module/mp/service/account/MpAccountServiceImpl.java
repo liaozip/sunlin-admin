@@ -77,7 +77,7 @@ public class MpAccountServiceImpl implements MpAccountService {
                 if (!JdbcExceptionUtils.isTableNotExists(ex)) {
                     throw ex;
                 }
-                log.error("[微信公众号 sunlin-module-mp - 表结构未导入][参考 https://example.com/docs 开启]");
+                log.error("[微信公众号 sunlin-module-mp - 表结构未导入][参考 docs/guide/database.md 开启]");
             }
             log.info("[initLocalCacheIfUpdate][缓存公众号账号，数量为:{}]", accounts.size());
 

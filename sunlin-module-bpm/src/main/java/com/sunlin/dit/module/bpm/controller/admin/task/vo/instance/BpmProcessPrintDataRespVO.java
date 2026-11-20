@@ -31,7 +31,7 @@ public class BpmProcessPrintDataRespVO {
         @Schema(description = "任务名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "燊霖数智")
         private String name;
 
-        @Schema(description = "签名 URL", example = "https://example.com")
+        @Schema(description = "签名 URL", example = "上游 issue")
         private String signPicUrl;
 
         @Schema(description = "任务描述", requiredMode = Schema.RequiredMode.REQUIRED)

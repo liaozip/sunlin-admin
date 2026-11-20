@@ -35,7 +35,7 @@ public class TenantSaveReqVO {
     @NotNull(message = "租户状态")
     private Integer status;
 
-    @Schema(description = "绑定域名数组", example = "https://example.com")
+    @Schema(description = "绑定域名数组", example = "上游 issue")
     private List<String> websites;
 
     @Schema(description = "租户套餐编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "1024")

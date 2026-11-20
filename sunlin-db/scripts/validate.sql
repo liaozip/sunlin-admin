@@ -41,3 +41,10 @@ SELECT count(*) AS pwd_hash_ok FROM system_users WHERE password LIKE '$2b$10$T1w
 \echo '=== 9) 无悬空演示菜单（component 指向已删前端页，应 0） ==='
 SELECT count(*) AS dangling_demo_menu FROM system_menu
   WHERE component LIKE 'infra/demo%' OR component LIKE 'infra/testDemo%';
+
+\echo '=== 10) 保留模块业务表齐全（bpm/pay/mp/im/ai/report 各>=1，应 6） ==='
+SELECT count(*) AS module_table_groups FROM (
+  SELECT DISTINCT split_part(table_name,'_',1) AS grp FROM information_schema.tables
+  WHERE table_schema='public' AND table_type='BASE TABLE'
+    AND split_part(table_name,'_',1) IN ('bpm','pay','mp','im','ai','report')
+) t;

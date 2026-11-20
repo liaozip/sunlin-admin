@@ -42,7 +42,7 @@ public class SubscribeHandler implements WxMpMessageHandler {
             wxMpUser = weixinService.getUserService().userInfo(wxMessage.getFromUser());
         } catch (WxErrorException e) {
             log.error("[handle][粉丝({})] 获取粉丝信息失败！", wxMessage.getFromUser(), e);
-            // 特殊情况（个人账号，无接口权限）：https://example.com
+            // 特殊情况（个人账号，无接口权限）：上游 issue
             if (ObjUtil.equal(e.getError().getErrorCode(), WxMpErrorMsgEnum.CODE_48001.getCode())) {
                 wxMpUser = new WxMpUser();
                 wxMpUser.setOpenId(wxMessage.getFromUser());

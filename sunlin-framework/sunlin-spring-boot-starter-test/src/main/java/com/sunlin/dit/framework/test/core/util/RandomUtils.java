@@ -113,7 +113,7 @@ public class RandomUtils {
     }
 
     public static String randomURL() {
-        return "https://example.com" + randomString();
+        return "上游 issue" + randomString();
     }
 
     @SafeVarargs

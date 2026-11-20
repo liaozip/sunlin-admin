@@ -25,7 +25,7 @@ public class AiChatMessageSendReqVO {
     @Schema(description = "是否联网搜索", example = "true")
     private Boolean useSearch;
 
-    @Schema(description = "附件 URL 数组", example = "https://example.com")
+    @Schema(description = "附件 URL 数组", example = "上游 issue")
     private List<String> attachmentUrls;
 
 }

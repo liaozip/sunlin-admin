@@ -115,7 +115,7 @@ public class StrUtils {
             if (item == null) {
                 return "";
             }
-            // 讨论可见：https://example.com、https://example.com
+            // 讨论可见：上游 issue、上游 issue
             String clazzName = item.getClass().getName();
             if (StrUtil.startWithAny(clazzName, "javax.servlet", "jakarta.servlet", "org.springframework.web")) {
                 return "";

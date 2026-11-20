@@ -206,7 +206,7 @@ public class PayWalletServiceImpl implements PayWalletService {
             PayWalletDO currentWallet = getWallet(walletId);
 
             // 3. 生成钱包流水
-            // 充值退款时，余额已在冻结时扣除，本次只扣冻结金额。https://example.com
+            // 充值退款时，余额已在冻结时扣除，本次只扣冻结金额。上游 issue
             WalletTransactionCreateReqBO bo = new WalletTransactionCreateReqBO().setWalletId(payWallet.getId())
                     .setPrice(-price).setBalance(currentWallet.getBalance()).setBizId(String.valueOf(bizId))
                     .setBizType(bizType.getType()).setTitle(bizType.getDescription());

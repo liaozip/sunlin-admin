@@ -170,7 +170,7 @@ public class AiChatMessageServiceImpl implements AiChatMessageService {
 
         // 4.2 创建 chat 需要的 Prompt
         Prompt prompt = buildPrompt(conversation, historyMessages, knowledgeSegments, webSearchResponse, model, sendReqVO);
-        // 通过 ChatClient 调用：Spring AI 2.x 的工具调用循环已移至 ChatClient，直接 ChatModel.call 不会执行工具。https://example.com
+        // 通过 ChatClient 调用：Spring AI 2.x 的工具调用循环已移至 ChatClient，直接 ChatModel.call 不会执行工具。上游 issue
         ChatResponse chatResponse = ChatClient.create(chatModel).prompt(prompt).call().chatResponse();
 
         // 4.3 更新响应内容
@@ -228,7 +228,7 @@ public class AiChatMessageServiceImpl implements AiChatMessageService {
 
         // 4.2 构建 Prompt，并进行调用
         Prompt prompt = buildPrompt(conversation, historyMessages, knowledgeSegments, webSearchResponse, model, sendReqVO);
-        // 通过 ChatClient 调用：Spring AI 2.x 的工具调用循环已移至 ChatClient，直接 ChatModel.stream 不会执行工具。https://example.com
+        // 通过 ChatClient 调用：Spring AI 2.x 的工具调用循环已移至 ChatClient，直接 ChatModel.stream 不会执行工具。上游 issue
         Flux<ChatResponse> streamResponse = ChatClient.create(chatModel).prompt(prompt).stream().chatResponse();
 
         // 4.3 流式返回

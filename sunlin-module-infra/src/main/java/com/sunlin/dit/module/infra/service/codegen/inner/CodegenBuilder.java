@@ -205,7 +205,7 @@ public class CodegenBuilder {
         }
         // url
         if (StrUtil.endWithIgnoreCase(column.getColumnName(), "url")) {
-            column.setExample("https://example.com");
+            column.setExample("上游 issue");
             return;
         }
         // reason

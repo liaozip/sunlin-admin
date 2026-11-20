@@ -21,7 +21,7 @@ public class FileCreateReqVO {
     private String name;
 
     @NotNull(message = "文件 URL不能为空")
-    @Schema(description = "文件 URL", requiredMode = Schema.RequiredMode.REQUIRED, example = "https://example.com")
+    @Schema(description = "文件 URL", requiredMode = Schema.RequiredMode.REQUIRED, example = "上游 issue")
     private String url;
 
     @Schema(description = "文件 MIME 类型", example = "application/octet-stream")

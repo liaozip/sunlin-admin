@@ -28,7 +28,7 @@ import java.util.List;
 @Data
 public class BpmModelMetaInfoVO {
 
-    @Schema(description = "流程图标", example = "https://example.com")
+    @Schema(description = "流程图标", example = "上游 issue")
     @URL(message = "流程图标格式不正确")
     private String icon;
 

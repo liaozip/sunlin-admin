@@ -32,3 +32,4 @@
 | 编号 | 涉及文件 | 改动原因 | 是否阻塞上游合并 | 替代方案 | 撤销条件 | 责任人 | 最后复核日期 | patch 文件 |
 |---|---|---|---|---|---|---|---|---|
 | P-001 | sunlin-module-system/.../dict/DictDataController.java; sunlin-module-system/.../dict/DictTypeController.java | 上游 v2026.10 两处 simple-list 接口注释声明"无需添加权限认证，前端全局都需要"但缺失 @PermitAll，前端启动拉字典被 401 拦截触发无限刷新（整页转圈）。补加 @PermitAll | 否（上游同文件几乎必改时才可能冲突，行数极少） | 可改用 permit-all_urls 配置列表（yaml 添加两 URL），无需动 Java——若上游后续自行修复注解则撤销本补丁 | 上游为两方法补上 @PermitAll 或等效白名单 | liaozip | 2026-11-16 | 内联（+2 行注解 +2 行 import） |
+| P-002 | sunlin-module-report/.../goview/GoViewProjectMapper.java | 上游 getMyProjectPage 用 `eq(DO::getCreator, userId)`（Long 参数）按 creator(varchar) 查询——MySQL 隐式类型转换可用，PG 严格类型报 `operator does not exist: character varying = bigint`，大屏设计器"我的项目"页面 500。改为 `String.valueOf(userId)` | 否（上游改动该 Mapper 时手工合并，单行） | 表 user_id 列改 bigint + DO 加字段（偏离上游 creator 设计，不采用） | 上游自行修正参数类型后撤销 | liaozip | 2026-11-20 | 内联（1 行） |

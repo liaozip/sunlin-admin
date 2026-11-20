@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path("/home/liaozip/development/SunLin-Admin")
 SRC = ROOT / "sunlin-db/postgresql/01_schema.sql"
-text = SRC.read_text(encoding="utf-8")
+SRC7 = ROOT / "sunlin-db/postgresql/07_module_tables.sql"
+text = SRC.read_text(encoding="utf-8") + "\n" + SRC7.read_text(encoding="utf-8").replace("\r\n","\n")
 lines = text.splitlines()
 
 DIALECTS = {
@@ -29,7 +30,7 @@ tables, sequences, indexes, constraints, comments = [], [], [], [], []
 i = 0
 while i < len(lines):
     ln = lines[i]
-    m = re.match(r"CREATE TABLE public\.(\w+) \(", ln)
+    m = re.match(r"CREATE TABLE (?:IF NOT EXISTS )?(?:public\.)?[`\"]?(\w+)[`\"]? \(", ln)
     if m:
         name, cols = m.group(1), []
         i += 1
@@ -39,7 +40,7 @@ while i < len(lines):
                 cols.append(s)
             i += 1
         tables.append((name, cols)); i += 1; continue
-    m = re.match(r"CREATE SEQUENCE public\.(\w+)", ln)
+    m = re.match(r"CREATE (?:SEQUENCE IF NOT EXISTS|SEQUENCE) (?:public\.)?[`\"]?(\w+)", ln)
     if m:
         name, body = m.group(1), []
         i += 1
@@ -47,10 +48,10 @@ while i < len(lines):
             body.append(lines[i].strip()); i += 1
         body.append(lines[i].strip())
         sequences.append((name, body)); i += 1; continue
-    m = re.match(r"CREATE (UNIQUE )?INDEX (\S+) ON public\.(\w+) USING \w+ \((.*)\);", ln)
+    m = re.match(r"CREATE (UNIQUE )?INDEX (\S+) ON (?:public\.)?(\w+)(?: USING \w+)? \((.*)\);", ln)
     if m:
         indexes.append((bool(m.group(1)), m.group(2), m.group(3), m.group(4))); i += 1; continue
-    m = re.match(r"ALTER TABLE ONLY public\.(\w+)\s*$", ln)
+    m = re.match(r"ALTER TABLE (?:ONLY )?(?:public\.)?(\w+)\s*$", ln)
     if m and i + 1 < len(lines) and "ADD CONSTRAINT" in lines[i+1]:
         tbl = m.group(1)
         c = lines[i+1].strip().rstrip(';')
@@ -87,7 +88,7 @@ for key, d in DIALECTS.items():
     out = [
         "-- ========================================================================",
         f"-- SunLin-DIT 标准库 · {d['name']} 方言 Schema",
-        "-- 基线：我方 PG 标准库 sunlin-db/postgresql/01_schema.sql（89 表）",
+        "-- 基线：我方 PG 标准库 sunlin-db/postgresql/01_schema.sql + 07_module_tables.sql（151 表）",
         "-- 不含任何上游演示数据；结构 100% 对齐标准库",
         f"-- 生成：2026-11-17 | 责任人：liaozip | 目标：{d['name']}",
         "-- 注意：信创库方言为静态转换产物，首次部署须在目标库实测校验（见 README.md）",

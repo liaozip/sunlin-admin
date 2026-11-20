@@ -104,7 +104,7 @@ public class BpmApprovalDetailRespVO {
         @Schema(description = "审批意见", example = "同意")
         private String reason;
 
-        @Schema(description = "签名", example = "https://example.com")
+        @Schema(description = "签名", example = "上游 issue")
         private String signPicUrl;
 
         @Schema(description = "附件", example = "[https://test.example.com]")

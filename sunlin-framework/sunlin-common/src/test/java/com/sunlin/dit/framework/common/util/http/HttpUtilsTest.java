@@ -42,41 +42,41 @@ public class HttpUtilsTest {
     @Test
     public void testReplaceUrlQuery_replace() {
         // 准备参数
-        String url = "https://example.com";
+        String url = "上游 issue";
         // 调用
         String result = HttpUtils.replaceUrlQuery(url, "a", "3");
         // 断言：被替换的 key 会移到末尾，原顺序的其它参数保留
-        assertEquals("https://example.com", result);
+        assertEquals("上游 issue", result);
     }
 
     @Test
     public void testReplaceUrlQuery_add() {
         // 准备参数
-        String url = "https://example.com";
+        String url = "上游 issue";
         // 调用
         String result = HttpUtils.replaceUrlQuery(url, "b", "2");
         // 断言
-        assertEquals("https://example.com", result);
+        assertEquals("上游 issue", result);
     }
 
     @Test
     public void testReplaceUrlQuery_noQuery() {
         // 准备参数：原 URL 没有 query
-        String url = "https://example.com";
+        String url = "上游 issue";
         // 调用
         String result = HttpUtils.replaceUrlQuery(url, "a", "1");
         // 断言
-        assertEquals("https://example.com", result);
+        assertEquals("上游 issue", result);
     }
 
     @Test
     public void testReplaceUrlQuery_emptyValue() {
         // 准备参数：value 为空字符串
-        String url = "https://example.com";
+        String url = "上游 issue";
         // 调用
         String result = HttpUtils.replaceUrlQuery(url, "a", "");
         // 断言：保留 key，value 为空
-        assertEquals("https://example.com", result);
+        assertEquals("上游 issue", result);
     }
 
 }

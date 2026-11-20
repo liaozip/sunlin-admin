@@ -85,7 +85,7 @@ public class AiAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public ObservationRegistry observationRegistry() {
-        // 特殊：兜底有 ObservationRegistry Bean，避免相关的 ChatModel 创建报错。相关 issue：https://example.com
+        // 特殊：兜底有 ObservationRegistry Bean，避免相关的 ChatModel 创建报错。相关 issue：上游 issue
         return ObservationRegistry.NOOP;
     }
 

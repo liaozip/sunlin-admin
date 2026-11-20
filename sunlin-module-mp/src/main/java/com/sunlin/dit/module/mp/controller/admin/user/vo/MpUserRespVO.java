@@ -28,7 +28,7 @@ public class MpUserRespVO  {
 
     @Schema(description = "昵称", example = "燊霖数智")
     private String nickname;
-    @Schema(description = "头像地址", example = "https://example.com")
+    @Schema(description = "头像地址", example = "上游 issue")
     private String headImageUrl;
     @Schema(description = "语言", example = "zh_CN")
     private String language;

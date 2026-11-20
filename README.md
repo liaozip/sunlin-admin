@@ -163,7 +163,7 @@ sunlin-admin/
 
 | 类别 | 支持与说明 |
 |---|---|
-| 主库 | PostgreSQL 16+；`sunlin-db/postgresql/` 89 表 + 规范数据 |
+| 主库 | PostgreSQL 16+；`sunlin-db/postgresql/` 151 张表 + 规范数据 |
 | 信创库 | 达梦 DM8 / 金仓 / 瀚高 / openGauss / OceanBase，`sunlin-db/{dm8,kingbase,...}/schema.sql` |
 | 达梦补丁 | Flowable 6.8 / 8.0 Liquibase SPI，`sunlin-db/dm8/flowable-patch-*` |
 | 存储 | RustFS（S3 兼容）/ 本地 / 数据库，只依赖 `FileClient` 抽象 |

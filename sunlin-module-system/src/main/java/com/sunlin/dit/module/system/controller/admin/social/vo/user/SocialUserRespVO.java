@@ -27,7 +27,7 @@ public class SocialUserRespVO {
     @Schema(description = "用户昵称", requiredMode = Schema.RequiredMode.REQUIRED, example = "燊霖")
     private String nickname;
 
-    @Schema(description = "用户头像", example = "https://example.com")
+    @Schema(description = "用户头像", example = "上游 issue")
     private String avatar;
 
     @Schema(description = "原始用户数据，一般是 JSON 格式", requiredMode = Schema.RequiredMode.REQUIRED, example = "{}")

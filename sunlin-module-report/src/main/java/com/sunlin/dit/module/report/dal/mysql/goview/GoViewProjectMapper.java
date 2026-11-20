@@ -12,7 +12,7 @@ public interface GoViewProjectMapper extends BaseMapperX<GoViewProjectDO> {
 
     default PageResult<GoViewProjectDO> selectPage(PageParam reqVO, Long userId) {
         return selectPage(reqVO, new LambdaQueryWrapperX<GoViewProjectDO>()
-                .eq(GoViewProjectDO::getCreator, userId)
+                .eq(GoViewProjectDO::getCreator, String.valueOf(userId)) // PG 严格类型：creator 列为 varchar，MySQL 隐式转换在 PG 下会报 varchar=bigint
                 .orderByDesc(GoViewProjectDO::getId));
     }
 

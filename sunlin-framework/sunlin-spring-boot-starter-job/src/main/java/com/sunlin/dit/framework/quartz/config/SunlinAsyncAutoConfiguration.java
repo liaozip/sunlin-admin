@@ -30,7 +30,7 @@ public class SunlinAsyncAutoConfiguration {
                     return executor;
                 }
                 // 处理 SimpleAsyncTaskExecutor
-                // 参考 https://example.com 增加
+                // 参考上游 issue 增加
                 if (bean instanceof SimpleAsyncTaskExecutor) {
                     SimpleAsyncTaskExecutor executor = (SimpleAsyncTaskExecutor) bean;
                     executor.setTaskDecorator(TtlRunnable::get);

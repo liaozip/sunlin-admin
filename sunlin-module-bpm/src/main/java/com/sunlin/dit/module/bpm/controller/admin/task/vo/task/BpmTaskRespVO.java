@@ -35,7 +35,7 @@ public class BpmTaskRespVO {
     @Schema(description = "审批理由", requiredMode = Schema.RequiredMode.REQUIRED, example = "2")
     private String reason;
 
-    @Schema(description = "签名", example = "https://example.com")
+    @Schema(description = "签名", example = "上游 issue")
     private String signPicUrl;
 
     @Schema(description = "附件", example = "[https://test.example.com]")

@@ -60,7 +60,7 @@ public class UserSaveReqVO {
     @DiffLogField(name = "用户性别", function = SexParseFunction.NAME)
     private Integer sex;
 
-    @Schema(description = "用户头像", example = "https://example.com")
+    @Schema(description = "用户头像", example = "上游 issue")
     @DiffLogField(name = "用户头像")
     private String avatar;
 

@@ -35,7 +35,7 @@ public class SmsChannelRespVO {
     @Schema(description = "短信 API 的密钥", example = "demo")
     private String apiSecret;
 
-    @Schema(description = "短信发送回调 URL", example = "https://example.com")
+    @Schema(description = "短信发送回调 URL", example = "上游 issue")
     @URL(message = "回调 URL 格式不正确")
     private String callbackUrl;
 
