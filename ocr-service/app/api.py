@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import asyncio
-import time
 import uuid
 
 from fastapi import APIRouter, Depends, File, Form, Header, Request, UploadFile
 
 from .auth import verify_internal_token
 from .errors import OcrError
+from .limits import check_deadline
 from .normalizer import normalize
 from .preview import build_preview
 from .schemas import OcrRecognizeResponse
@@ -37,20 +37,14 @@ def _request_id(header_value: str | None) -> str:
 
 
 def _process(content: bytes, settings, engine, langs: list[str], with_box: bool,
-             with_preview: bool, budget_ms: int):
+             with_preview: bool, deadline: float):
     """CPU-bound pipeline in a worker thread, with cooperative deadline checks."""
-    deadline = time.monotonic() + budget_ms / 1000.0
-
-    def check_deadline() -> None:
-        if time.monotonic() > deadline:
-            raise OcrError("REQUEST_TIMEOUT")
-
     document = normalize(content, settings)
-    check_deadline()
-    results = engine.recognize(document.pages, langs, with_box)
-    check_deadline()
+    check_deadline(deadline)
+    results = engine.recognize(document.pages, langs, with_box, deadline=deadline)
+    check_deadline(deadline)
     preview = build_preview(document, settings) if with_preview else None
-    check_deadline()
+    check_deadline(deadline)
     return document, results, preview
 
 
@@ -81,12 +75,14 @@ async def recognize(
     if len(content) > settings.max_file_bytes:
         raise OcrError("FILE_TOO_LARGE")
 
-    # 同步 CPU/IO 工作放到线程，保持事件循环可响应 /health 与请求调度；
-    # 总预算由 ConcurrencyLimiter 的 asyncio.timeout 兜底。
+    # 同步 CPU/IO 工作放到线程，保持事件循环可响应 /health 与请求调度。
+    # 总预算是协作式 deadline：工作线程逐页检查，超时后真正退出才离开
+    # acquire()，执行槽绝不在阻塞线程仍在运行时提前释放（AC-B2-3）。
+    deadline = limiter.new_deadline()
     async with limiter.acquire():
         document, results, preview = await asyncio.to_thread(
             _process, content, settings, engine, langs, with_box, with_preview,
-            settings.request_budget_ms,
+            deadline,
         )
 
     return OcrRecognizeResponse(

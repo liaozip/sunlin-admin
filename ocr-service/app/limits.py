@@ -1,20 +1,40 @@
-"""Bounded concurrency + bounded queue + total request budget (F-4)."""
+"""Bounded concurrency + bounded queue + cooperative total request budget (F-4)."""
 
 from __future__ import annotations
 
 import asyncio
+import time
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from .errors import OcrError
 
 
+def new_deadline(budget_seconds: float) -> float:
+    """Absolute monotonic deadline; readable from a blocking worker thread."""
+    return time.monotonic() + budget_seconds
+
+
+def check_deadline(deadline: float | None) -> None:
+    """Cooperative cancellation point.
+
+    ``asyncio.timeout`` only cancels the *waiting* coroutine; an ONNX call in a
+    worker thread keeps running. Workers therefore poll this deadline between
+    normalization/pages/preview and fail explicitly instead of overrunning the
+    budget unnoticed.
+    """
+    if deadline is not None and time.monotonic() >= deadline:
+        raise OcrError("REQUEST_TIMEOUT")
+
+
 class ConcurrencyLimiter:
     """At most ``concurrency`` running requests; at most ``queue_size`` waiters.
 
     Waiting longer than ``queue_wait_timeout_ms`` fails with QUEUE_TIMEOUT.
-    Once a slot is acquired, the whole unit of work is bounded by
-    ``request_budget_ms`` (normalization + OCR + preview).
+    The slot is released **only when the caller leaves the ``acquire`` block**,
+    i.e. after the worker thread has really exited. There is deliberately no
+    ``asyncio.timeout`` around ``yield``: cancelling the wait must never free
+    the slot while OCR is still running.
     """
 
     def __init__(self, concurrency: int, queue_size: int,
@@ -28,6 +48,10 @@ class ConcurrencyLimiter:
     @property
     def waiting(self) -> int:
         return self._waiting
+
+    def new_deadline(self) -> float:
+        """Start the per-request budget at the point the request is admitted."""
+        return new_deadline(self._budget_seconds)
 
     @asynccontextmanager
     async def acquire(self) -> AsyncIterator[None]:
@@ -45,11 +69,7 @@ class ConcurrencyLimiter:
             self._waiting -= 1
 
         try:
-            try:
-                async with asyncio.timeout(self._budget_seconds):
-                    yield
-            except (asyncio.TimeoutError, TimeoutError) as exc:
-                raise OcrError("REQUEST_TIMEOUT") from exc
+            yield
         finally:
             if acquired:
                 self._semaphore.release()

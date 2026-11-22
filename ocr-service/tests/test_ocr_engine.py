@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import time
 import types
 
 import pytest
@@ -54,6 +55,24 @@ def test_traditional_request_fails_when_no_model(fake_rapidocr):
     assert raised.value.code == "CHT_MODEL_MISSING"
     assert raised.value.http_status == 503
     assert "rec_model_path" not in raised.value.message
+
+
+def test_recognize_stops_between_pages_on_deadline(fake_rapidocr, monkeypatch):
+    """AC-B2-2: a multi-page job must not continue after its budget is gone."""
+    engine = OcrEngine(Settings(internal_token="t", model_version="v1"))
+    calls: list[int] = []
+
+    def slow_run(_engine, _image_bytes):
+        calls.append(1)
+        time.sleep(0.03)
+        return []
+
+    monkeypatch.setattr(OcrEngine, "_run", staticmethod(slow_run))
+    pages = [PageImage(index, png_bytes(), 40, 20) for index in range(1, 5)]
+    with pytest.raises(OcrError) as raised:
+        engine.recognize(pages, ["en"], True, deadline=time.monotonic() + 0.01)
+    assert raised.value.code == "REQUEST_TIMEOUT"
+    assert len(calls) == 1  # stopped before the second page
 
 
 def test_with_box_false_nulls_boxes(fake_rapidocr):

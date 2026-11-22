@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from PIL import Image
 
 from .errors import OcrError
+from .limits import check_deadline
 from .normalizer import PageImage
 from .schemas import OcrLine, OcrPageResult
 from .settings import Settings
@@ -113,7 +114,8 @@ class OcrEngine:
         merged.sort(key=lambda line: (min(p[1] for p in line.box), min(p[0] for p in line.box)))
         return merged
 
-    def recognize(self, pages: list[PageImage], langs: list[str], with_box: bool) -> list[OcrPageResult]:
+    def recognize(self, pages: list[PageImage], langs: list[str], with_box: bool,
+                  deadline: float | None = None) -> list[OcrPageResult]:
         use_cht = CHT_LANG in langs
         use_default = (not langs) or bool(set(langs) & DEFAULT_LANGS) or not use_cht
         if use_cht and self.cht_engine is None:
@@ -123,8 +125,13 @@ class OcrEngine:
 
         results: list[OcrPageResult] = []
         for page in pages:
+            # AC-B2-2: a multi-page request must stop at the budget instead of
+            # running every page after the client has already timed out.
+            check_deadline(deadline)
             default_lines = self._run(self.default_engine, page.png_bytes) if use_default else []
+            check_deadline(deadline)
             cht_lines = self._run(self.cht_engine, page.png_bytes) if use_cht and self.cht_engine else []
+            check_deadline(deadline)
             if use_cht and use_default:
                 lines = self._merge(default_lines, cht_lines)
             else:
