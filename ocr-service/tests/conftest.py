@@ -31,6 +31,11 @@ class FakeEngine:
         self.warmup_calls = 0
         self.cht_enabled = cht_enabled
 
+    @property
+    def effective_model_version(self) -> str:
+        """Mirror OcrEngine's cache-key suffix for API/health contract tests."""
+        return "test-v1+cht" if self.cht_enabled else "test-v1+nocht"
+
     def warmup(self) -> None:
         self.warmup_calls += 1
 
