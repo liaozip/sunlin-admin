@@ -90,6 +90,9 @@ public class OcrServiceImpl implements OcrService {
                 cacheHit = true;
             }
 
+            // M2：缓存值里的 requestId 属于上一次请求；本次响应/识别记录必须
+            // 使用当前 bo.requestId，避免缓存命中时前后不一致。
+            result.setRequestId(bo.getRequestId());
             saveRecord(bo, result, cacheKey, SUCCESS.getValue(), null, cacheHit, start);
             return toRespVO(result, bo, cacheHit);
         } catch (ServiceException ex) {
@@ -246,7 +249,7 @@ public class OcrServiceImpl implements OcrService {
                 .detailType(preview.getDetailType())
                 .build();
         return OcrRecognizeRespVO.builder()
-                .requestId(result.getRequestId())
+                .requestId(bo.getRequestId())
                 .lang(bo.getLang())
                 .detectedFormat(result.getDetectedFormat())
                 .pages(result.getPages())

@@ -52,6 +52,10 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
     }
 
     private OcrRecognizeBO bo(boolean withPreview) {
+        return bo(withPreview, "req-1");
+    }
+
+    private OcrRecognizeBO bo(boolean withPreview, String requestId) {
         return OcrRecognizeBO.builder()
                 .content("png-bytes".getBytes(StandardCharsets.UTF_8))
                 .fileName("sample.png")
@@ -59,7 +63,7 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
                 .withBox(true)
                 .withPreview(withPreview)
                 .userId(1L)
-                .requestId("req-1")
+                .requestId(requestId)
                 .bizId(42L)
                 .build();
     }
@@ -79,7 +83,7 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
                         .contentBase64(Base64.getEncoder().encodeToString("pdf".getBytes())).build() : null)
                 .build();
         return OcrPythonRecognizeResponse.builder()
-                .requestId("req-1").status("ok").detectedFormat("pdf")
+                .requestId("python-req").status("ok").detectedFormat("pdf")
                 .lang(List.of("en", "zh-Hans", "zh-Hant")).pages(1)
                 .results(List.of(page)).preview(preview).build();
     }
@@ -94,6 +98,7 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
         OcrRecognizeRespVO response = ocrService.recognize(bo(false));
 
         assertFalse(response.getCacheHit());
+        assertEquals("req-1", response.getRequestId());  // not python-req
         assertEquals(1, response.getResults().size());
         assertEquals(4, response.getResults().get(0).getLines().get(0).getBox().size());
         assertNull(response.getPreviewUrl());
@@ -149,16 +154,19 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
         when(ocrResultCache.buildKey(any(), anyString(), anyString(), anyBoolean(), anyBoolean()))
                 .thenReturn("key-1");
         OcrRecognizeResultBO cached = OcrRecognizeResultBO.builder()
-                .requestId("req-1").lang("en").detectedFormat("png").pages(1)
+                .requestId("cached-req").lang("en").detectedFormat("png").pages(1)
                 .results(List.of()).build();
         when(ocrResultCache.get("key-1")).thenReturn(cached);
 
-        OcrRecognizeRespVO response = ocrService.recognize(bo(false));
+        OcrRecognizeRespVO response = ocrService.recognize(bo(false, "current-req"));
 
         assertTrue(response.getCacheHit());
+        assertEquals("current-req", response.getRequestId());
         verifyNoInteractions(ocrPythonClient);
         verify(ocrResultCache, never()).put(anyString(), any());
-        verify(ocrRecognitionRecordMapper).insert(any());
+        ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
+        verify(ocrRecognitionRecordMapper).insert(captor.capture());
+        assertEquals("current-req", captor.getValue().getRequestId());
     }
 
     @Test
