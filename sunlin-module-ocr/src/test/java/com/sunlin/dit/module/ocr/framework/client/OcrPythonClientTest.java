@@ -57,7 +57,8 @@ class OcrPythonClientTest {
 
     @Test
     void sendsFourPartsAndInternalHeaders() throws Exception {
-        server.enqueue(new MockResponse().setResponseCode(200).setBody("""
+        server.enqueue(new MockResponse().setResponseCode(200)
+                .addHeader("Content-Type", "application/json").setBody("""
                 {"requestId":"req-1","status":"ok","detectedFormat":"png",
                  "lang":["en"],"pages":1,"results":[],"preview":null}
                 """));
