@@ -22,6 +22,7 @@
         <module>sunlin-module-im</module>
         <module>sunlin-module-ai</module>
         <module>sunlin-module-ai1-springai</module>
+        <module>sunlin-module-ocr</module>
     </modules>
 
     <name>${project.artifactId}</name>

@@ -74,6 +74,12 @@
             <artifactId>sunlin-module-im</artifactId>
             <version>${revision}</version>
         </dependency>
+        <!-- OCR 模块（Python 旁路服务的 Java 侧） -->
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-module-ocr</artifactId>
+            <version>${revision}</version>
+        </dependency>
 
         <!-- spring boot 配置所需依赖 -->
         <dependency>

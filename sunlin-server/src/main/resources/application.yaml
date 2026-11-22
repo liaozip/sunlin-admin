@@ -266,6 +266,21 @@ sunlin:
   info:
     version: 1.0.0
     base-package: com.sunlin.dit
+  ocr: # OCR 旁路服务（仅内网可达；内部凭证由环境变量注入）
+    base-url: ${OCR_SERVICE_URL:http://ocr-service:8000}
+    internal-token: ${OCR_SERVICE_TOKEN:} # 必填；为空启动失败
+    model-version: ${OCR_MODEL_VERSION:unknown}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 90000 # 须大于 normalization + maxPages*perPage + queueWait + timeoutMargin = 85000
+    max-pages: 20
+    max-file-bytes: 16777216
+    per-page-budget-ms: 3000
+    normalization-budget-ms: 10000
+    queue-wait-timeout-ms: 5000
+    timeout-margin-ms: 10000
+    cache-ttl: 24h
+    preview-directory: ocr/preview
+    detail-directory: ocr/detail
   web:
     admin-ui:
       url: http://localhost:5173 # Admin 管理后台 UI 的地址（本地开发默认；部署时改为实际前端地址）

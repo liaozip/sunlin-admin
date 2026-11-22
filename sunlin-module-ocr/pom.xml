@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.sunlin.dit</groupId>
+        <artifactId>sunlin</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>sunlin-module-ocr</artifactId>
+    <packaging>jar</packaging>
+    <name>${project.artifactId}</name>
+    <description>OCR 模块：管理后台鉴权、缓存、预览存储、识别记录；推理由内网 Python 旁路服务承担</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-module-system</artifactId>
+            <version>${revision}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-module-infra</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-spring-boot-starter-biz-tenant</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-spring-boot-starter-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sunlin.dit</groupId>
+            <artifactId>sunlin-spring-boot-starter-test</artifactId>
+        </dependency>
+
+        <!-- HTTP 客户端契约测试：BOM 已管理版本 -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>mockwebserver</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
