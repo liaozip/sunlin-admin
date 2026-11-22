@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.springframework.dao.RedisConnectionFailureException;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.nio.charset.StandardCharsets;
@@ -123,6 +124,24 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
         ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
         verify(ocrRecognitionRecordMapper).insert(captor.capture());
         assertEquals(withoutBizId.getBizId(), captor.getValue().getBizId());
+    }
+
+    @Test
+    void cacheDataAccessExceptionsDoNotFailSuccessfulRecognition() {
+        when(ocrResultCache.buildKey(any(), anyString(), anyString(), anyBoolean(), anyBoolean()))
+                .thenReturn("key-1");
+        when(ocrResultCache.get("key-1")).thenThrow(new RedisConnectionFailureException("down"));
+        when(ocrPythonClient.recognize(any())).thenReturn(pythonResponse(false));
+        doThrow(new RedisConnectionFailureException("down")).when(ocrResultCache).put(eq("key-1"), any());
+
+        OcrRecognizeRespVO response = ocrService.recognize(bo(false));
+
+        assertFalse(response.getCacheHit());
+        assertEquals(1, response.getResults().size());
+        verify(ocrPythonClient).recognize(any());
+        ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
+        verify(ocrRecognitionRecordMapper).insert(captor.capture());
+        assertEquals("SUCCESS", captor.getValue().getStatus());
     }
 
     @Test

@@ -22,6 +22,7 @@ import com.sunlin.dit.module.ocr.service.bo.OcrRecognizeResultBO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import org.springframework.dao.DataAccessException;
 
 import jakarta.annotation.Resource;
 import java.security.MessageDigest;
@@ -69,7 +70,7 @@ public class OcrServiceImpl implements OcrService {
                     bo.getContentSha256(), bo.getLang(), bo.isWithBox(), bo.isWithPreview());
 
             boolean cacheHit = false;
-            result = ocrResultCache.get(cacheKey);
+            result = readCache(cacheKey);
             if (result == null) {
                 OcrPythonRecognizeResponse python = ocrPythonClient.recognize(
                         OcrPythonRecognizeRequest.builder()
@@ -84,7 +85,7 @@ public class OcrServiceImpl implements OcrService {
                 if (bo.isWithPreview()) {
                     uploadPreviews(result, python, bo);
                 }
-                ocrResultCache.put(cacheKey, result);
+                writeCache(cacheKey, result);
             } else {
                 cacheHit = true;
             }
@@ -133,6 +134,24 @@ public class OcrServiceImpl implements OcrService {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(content));
         } catch (NoSuchAlgorithmException ex) {
             throw new IllegalStateException("SHA-256 不可用", ex);
+        }
+    }
+
+    /** M1：缓存设施故障只降级为未命中，不污染已经成功的识别结果。 */
+    private OcrRecognizeResultBO readCache(String cacheKey) {
+        try {
+            return ocrResultCache.get(cacheKey);
+        } catch (DataAccessException ex) {
+            log.warn("[readCache] OCR 缓存不可用，按未命中处理, key={}", cacheKey, ex);
+            return null;
+        }
+    }
+
+    private void writeCache(String cacheKey, OcrRecognizeResultBO result) {
+        try {
+            ocrResultCache.put(cacheKey, result);
+        } catch (DataAccessException ex) {
+            log.warn("[writeCache] OCR 缓存不可用，跳过写入, key={}", cacheKey, ex);
         }
     }
 
