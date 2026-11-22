@@ -59,6 +59,7 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
                 .withPreview(withPreview)
                 .userId(1L)
                 .requestId("req-1")
+                .bizId(42L)
                 .build();
     }
 
@@ -102,6 +103,26 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
         verify(ocrRecognitionRecordMapper).insert(captor.capture());
         assertEquals("SUCCESS", captor.getValue().getStatus());
         assertEquals("req-1", captor.getValue().getRequestId());
+        assertEquals(42L, captor.getValue().getBizId());
+    }
+
+    @Test
+    void missingBizIdIsFilledWithNumericValue() {
+        when(ocrResultCache.buildKey(any(), anyString(), anyString(), anyBoolean(), anyBoolean()))
+                .thenReturn("key-1");
+        when(ocrResultCache.get("key-1")).thenReturn(null);
+        when(ocrPythonClient.recognize(any())).thenReturn(pythonResponse(false));
+
+        OcrRecognizeBO withoutBizId = OcrRecognizeBO.builder()
+                .content("png-bytes".getBytes(StandardCharsets.UTF_8))
+                .fileName("sample.png").lang("en").withBox(true)
+                .requestId("req-fallback").build();
+        ocrService.recognize(withoutBizId);
+
+        assertNotNull(withoutBizId.getBizId());
+        ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
+        verify(ocrRecognitionRecordMapper).insert(captor.capture());
+        assertEquals(withoutBizId.getBizId(), captor.getValue().getBizId());
     }
 
     @Test

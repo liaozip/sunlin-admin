@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
+import cn.hutool.core.util.IdUtil;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
+import java.util.UUID;
 
 import static com.sunlin.dit.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.sunlin.dit.framework.common.pojo.CommonResult.success;
@@ -46,6 +48,8 @@ public class OcrController {
         } catch (IOException ex) {
             throw exception(OCR_PARAM_INVALID);
         }
+        // @LogRecord 在方法入口求值：requestId 与数字 bizId 必须在此就绪，
+        // 否则 bizNo 会是 UUID（框架 Long.parseLong 后静默丢弃日志）。
         OcrRecognizeBO bo = OcrRecognizeBO.builder()
                 .content(content)
                 .fileName(reqVO.getFile().getOriginalFilename())
@@ -53,6 +57,8 @@ public class OcrController {
                 .withBox(Boolean.TRUE.equals(reqVO.getWithBox()))
                 .withPreview(Boolean.TRUE.equals(reqVO.getWithPreview()))
                 .userId(getLoginUserId())
+                .requestId(UUID.randomUUID().toString())
+                .bizId(IdUtil.getSnowflakeNextId())
                 .build();
         return success(ocrService.recognize(bo));
     }

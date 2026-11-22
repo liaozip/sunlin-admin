@@ -1,6 +1,7 @@
 package com.sunlin.dit.module.ocr.service;
 
 import com.mzt.logapi.starter.annotation.LogRecord;
+import cn.hutool.core.util.IdUtil;
 import com.sunlin.dit.framework.common.exception.ServiceException;
 import com.sunlin.dit.framework.tenant.core.context.TenantContextHolder;
 import com.sunlin.dit.module.infra.api.file.FileApi;
@@ -56,8 +57,8 @@ public class OcrServiceImpl implements OcrService {
     private OcrProperties properties;
 
     @Override
-    @LogRecord(type = OCR_TYPE, subType = OCR_RECOGNIZE_SUB_TYPE, bizNo = "{{#bo.requestId}}",
-            success = OCR_RECOGNIZE_SUCCESS)
+    @LogRecord(type = OCR_TYPE, subType = OCR_RECOGNIZE_SUB_TYPE, bizNo = "{{#bo.bizId}}",
+            success = OCR_RECOGNIZE_SUCCESS, fail = OCR_RECOGNIZE_FAIL)
     public OcrRecognizeRespVO recognize(OcrRecognizeBO bo) {
         long start = System.currentTimeMillis();
         String cacheKey = "";
@@ -106,6 +107,11 @@ public class OcrServiceImpl implements OcrService {
     private void prepare(OcrRecognizeBO bo) {
         if (!StringUtils.hasText(bo.getRequestId())) {
             bo.setRequestId(UUID.randomUUID().toString());
+        }
+        // Defensive for non-controller callers: @LogRecord requires a numeric
+        // bizNo at method entry, never a UUID.
+        if (bo.getBizId() == null) {
+            bo.setBizId(IdUtil.getSnowflakeNextId());
         }
         byte[] content = bo.getContent();
         if (content == null || content.length == 0) {
@@ -237,6 +243,7 @@ public class OcrServiceImpl implements OcrService {
                             String status, String errorCode, boolean cacheHit, long start) {
         try {
             OcrRecognitionRecordDO record = new OcrRecognitionRecordDO();
+            record.setBizId(bo.getBizId());
             record.setRequestId(bo.getRequestId());
             record.setUserId(bo.getUserId());
             record.setFileName(bo.getFileName());

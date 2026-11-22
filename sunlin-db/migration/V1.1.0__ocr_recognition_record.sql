@@ -4,6 +4,7 @@ CREATE SEQUENCE IF NOT EXISTS ocr_recognition_record_seq START 1;
 CREATE TABLE IF NOT EXISTS ocr_recognition_record (
   id              bigint PRIMARY KEY DEFAULT nextval('ocr_recognition_record_seq'),
   tenant_id       bigint,
+  biz_id          bigint        NOT NULL,
   request_id      varchar(64)   NOT NULL,
   user_id         bigint,
   file_name       varchar(256),
@@ -36,6 +37,8 @@ CREATE INDEX IF NOT EXISTS idx_ocr_record_creator_time
   ON ocr_recognition_record (creator, create_time DESC);
 CREATE INDEX IF NOT EXISTS idx_ocr_record_request_id
   ON ocr_recognition_record (request_id);
+CREATE INDEX IF NOT EXISTS idx_ocr_record_biz_id
+  ON ocr_recognition_record (biz_id);
 CREATE INDEX IF NOT EXISTS idx_ocr_record_cache_key
   ON ocr_recognition_record (content_sha256, lang, with_box, with_preview);
 

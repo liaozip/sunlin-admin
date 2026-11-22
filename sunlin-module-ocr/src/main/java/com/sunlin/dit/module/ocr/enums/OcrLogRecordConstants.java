@@ -8,5 +8,6 @@ public interface OcrLogRecordConstants {
     String OCR_TYPE = "OCR 识别";
     String OCR_RECOGNIZE_SUB_TYPE = "发起识别";
     String OCR_RECOGNIZE_SUCCESS = "完成 OCR 识别【{{#bo.requestId}}】";
+    String OCR_RECOGNIZE_FAIL = "OCR 识别失败【{{#bo.requestId}}】";
 
 }

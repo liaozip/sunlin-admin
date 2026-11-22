@@ -20,6 +20,7 @@ class OcrRecognitionRecordMapperTest extends BaseDbUnitTest {
     @Test
     void insertAndSelectByRequestId() {
         OcrRecognitionRecordDO record = new OcrRecognitionRecordDO();
+        record.setBizId(9001L);
         record.setRequestId("req-mapper-1");
         record.setUserId(1L);
         record.setContentSha256("abc");
@@ -36,6 +37,7 @@ class OcrRecognitionRecordMapperTest extends BaseDbUnitTest {
                         .eq(OcrRecognitionRecordDO::getRequestId, "req-mapper-1"));
         assertNotNull(loaded);
         assertEquals("SUCCESS", loaded.getStatus());
+        assertEquals(9001L, loaded.getBizId());
         assertEquals("abc", loaded.getContentSha256());
     }
 

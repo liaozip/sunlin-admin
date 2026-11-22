@@ -20,6 +20,8 @@ public class OcrRecognitionRecordDO extends TenantBaseDO {
 
     @TableId
     private Long id;
+    /** 与操作日志 operate_log.biz_id 一一对应的数字业务标识。 */
+    private Long bizId;
     private String requestId;
     private Long userId;
     private String fileName;

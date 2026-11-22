@@ -17,6 +17,8 @@ public class OcrRecognizeBO {
     private boolean withPreview;
     private Long userId;
     private String requestId;
+    /** 数字业务标识：操作日志 bizNo 与识别记录 biz_id 共用，禁止使用 UUID。 */
+    private Long bizId;
     private String contentSha256;
 
 }
