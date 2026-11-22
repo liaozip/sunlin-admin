@@ -26,6 +26,8 @@ import java.util.List;
 
 import static com.sunlin.dit.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static com.sunlin.dit.module.ocr.enums.ErrorCodeConstants.OCR_BUSY;
+import static com.sunlin.dit.module.ocr.enums.ErrorCodeConstants.OCR_FILE_EMPTY;
+import static com.sunlin.dit.module.ocr.enums.ErrorCodeConstants.OCR_FILE_TOO_LARGE;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -202,6 +204,50 @@ class OcrServiceImplTest extends BaseMockitoUnitTest {
         verify(ocrResultCache).buildKey(any(), anyString(), anyString(), eq(true), eq(false));
         verify(ocrResultCache).buildKey(any(), anyString(), anyString(), eq(false), eq(false));
         verify(ocrPythonClient, times(2)).recognize(any());
+    }
+
+    @Test
+    void emptyFileWritesFailRecordWithNotNullColumns() {
+        OcrRecognizeBO empty = OcrRecognizeBO.builder()
+                .content(new byte[0]).fileName("empty.png").lang("en")
+                .requestId("req-empty").bizId(42L).build();
+
+        ServiceException ex = assertThrows(ServiceException.class, () -> ocrService.recognize(empty));
+        assertEquals(OCR_FILE_EMPTY.getCode(), ex.getCode());
+
+        ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
+        verify(ocrRecognitionRecordMapper).insert(captor.capture());
+        OcrRecognitionRecordDO record = captor.getValue();
+        assertEquals("FAIL", record.getStatus());
+        assertEquals(String.valueOf(OCR_FILE_EMPTY.getCode()), record.getErrorCode());
+        assertNotNull(record.getContentSha256());
+        assertFalse(record.getContentSha256().isEmpty());
+        assertEquals("en", record.getLang());
+        assertEquals(0L, record.getFileSize());
+        assertNotNull(record.getDurationMs());
+        assertEquals(42L, record.getBizId());
+    }
+
+    @Test
+    void oversizedFileWritesFailRecord() {
+        OcrProperties small = new OcrProperties();
+        small.setMaxFileBytes(4L);
+        ReflectionTestUtils.setField(ocrService, "properties", small);
+        OcrRecognizeBO oversized = OcrRecognizeBO.builder()
+                .content("12345".getBytes(StandardCharsets.UTF_8)).fileName("big.png")
+                .lang("en").requestId("req-big").bizId(43L).build();
+
+        ServiceException ex = assertThrows(ServiceException.class, () -> ocrService.recognize(oversized));
+        assertEquals(OCR_FILE_TOO_LARGE.getCode(), ex.getCode());
+
+        ArgumentCaptor<OcrRecognitionRecordDO> captor = ArgumentCaptor.forClass(OcrRecognitionRecordDO.class);
+        verify(ocrRecognitionRecordMapper).insert(captor.capture());
+        assertEquals("FAIL", captor.getValue().getStatus());
+        assertEquals(String.valueOf(OCR_FILE_TOO_LARGE.getCode()), captor.getValue().getErrorCode());
+        assertNotNull(captor.getValue().getContentSha256());
+        assertNotNull(captor.getValue().getLang());
+        assertEquals(5L, captor.getValue().getFileSize());
+        assertNotNull(captor.getValue().getDurationMs());
     }
 
     @Test

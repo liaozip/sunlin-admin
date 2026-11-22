@@ -41,4 +41,28 @@ class OcrRecognitionRecordMapperTest extends BaseDbUnitTest {
         assertEquals("abc", loaded.getContentSha256());
     }
 
+    @Test
+    void failRecordSatisfiesNotNullColumns() {
+        OcrRecognitionRecordDO record = new OcrRecognitionRecordDO();
+        record.setBizId(9002L);
+        record.setRequestId("req-mapper-fail");
+        record.setContentSha256("def");
+        record.setLang("en");
+        record.setFileSize(0L);
+        record.setStatus("FAIL");
+        record.setErrorCode("10420002");
+        record.setDurationMs(3L);
+
+        mapper.insert(record);
+
+        OcrRecognitionRecordDO loaded = mapper.selectOne(
+                new com.sunlin.dit.framework.mybatis.core.query.LambdaQueryWrapperX<OcrRecognitionRecordDO>()
+                        .eq(OcrRecognitionRecordDO::getRequestId, "req-mapper-fail"));
+        assertNotNull(loaded);
+        assertEquals("FAIL", loaded.getStatus());
+        assertEquals("10420002", loaded.getErrorCode());
+        assertNotNull(loaded.getContentSha256());
+        assertNotNull(loaded.getLang());
+    }
+
 }

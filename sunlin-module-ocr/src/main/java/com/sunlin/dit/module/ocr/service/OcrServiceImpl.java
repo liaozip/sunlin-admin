@@ -118,18 +118,20 @@ public class OcrServiceImpl implements OcrService {
             bo.setBizId(IdUtil.getSnowflakeNextId());
         }
         byte[] content = bo.getContent();
+        // M3：先把所有 NOT NULL 列写齐，再做校验抛错；否则 catch 分支里的
+        // saveRecord 会因为 content_sha256/lang 为 null 插入失败并被吞掉。
+        bo.setContentSha256(sha256Hex(content == null ? new byte[0] : content));
+        String lang = StringUtils.hasText(bo.getLang()) ? bo.getLang().trim() : properties.getDefaultLang();
+        bo.setLang(StringUtils.hasText(lang) ? lang : "-");
         if (content == null || content.length == 0) {
             throw exception(OCR_FILE_EMPTY);
         }
         if (content.length > properties.getMaxFileBytes()) {
             throw exception(OCR_FILE_TOO_LARGE);
         }
-        bo.setContentSha256(sha256Hex(content));
-        String lang = StringUtils.hasText(bo.getLang()) ? bo.getLang().trim() : properties.getDefaultLang();
         if (!StringUtils.hasText(lang)) {
             throw exception(OCR_PARAM_INVALID);
         }
-        bo.setLang(lang);
     }
 
     private static String sha256Hex(byte[] content) {
@@ -291,7 +293,9 @@ public class OcrServiceImpl implements OcrService {
                     ? null : result.getPreview().getDetailUrl());
             ocrRecognitionRecordMapper.insert(record);
         } catch (Exception ex) {
-            log.error("[saveRecord] 识别记录写入失败, requestId={}", bo.getRequestId(), ex);
+            // 可观测：字段摘要足以定位失败记录，绝不静默吞掉写库异常。
+            log.error("[saveRecord] 识别记录写入失败, requestId={}, bizId={}, status={}, errorCode={}",
+                    bo.getRequestId(), bo.getBizId(), status, errorCode, ex);
         }
     }
 
