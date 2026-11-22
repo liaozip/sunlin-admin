@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from PIL import Image
 
+from .errors import OcrError
 from .normalizer import PageImage
 from .schemas import OcrLine, OcrPageResult
 from .settings import Settings
@@ -42,11 +43,22 @@ class OcrEngine:
         self.model_version = settings.model_version
         self.cht_enabled = self.cht_engine is not None
 
+    @property
+    def effective_model_version(self) -> str:
+        """Cache-key namespace: never mix results from a CHT and a no-CHT image."""
+        return self.model_version + ("+cht" if self.cht_enabled else "+nocht")
+
     def warmup(self) -> None:
-        """One throwaway inference at startup so /health ready means 'model usable'."""
+        """One throwaway inference per mounted engine at startup.
+
+        A mounted but broken CHT model fails here, so /health ready=true always
+        means every advertised engine is usable.
+        """
         blank = io.BytesIO()
         Image.new("RGB", (8, 8), "white").save(blank, format="PNG")
         self._run(self.default_engine, blank.getvalue())
+        if self.cht_enabled:
+            self._run(self.cht_engine, blank.getvalue())
 
     @staticmethod
     def _run(engine, image_bytes: bytes) -> list[_RawLine]:
@@ -105,8 +117,9 @@ class OcrEngine:
         use_cht = CHT_LANG in langs
         use_default = (not langs) or bool(set(langs) & DEFAULT_LANGS) or not use_cht
         if use_cht and self.cht_engine is None:
-            # No traditional model mounted: default engine is the only one available.
-            use_default = True
+            # 决策 3A: never answer a Traditional-Chinese request with the
+            # simplified/default engine and pretend it succeeded.
+            raise OcrError("CHT_MODEL_MISSING", "繁体识别模型未挂载")
 
         results: list[OcrPageResult] = []
         for page in pages:

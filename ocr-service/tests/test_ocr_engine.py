@@ -7,6 +7,7 @@ import types
 
 import pytest
 
+from app.errors import OcrError
 from app.normalizer import PageImage
 from app.ocr_engine import OcrEngine
 from app.settings import Settings
@@ -37,10 +38,22 @@ def test_model_is_built_once_and_reused(fake_rapidocr):
     engine = OcrEngine(Settings(internal_token="t", model_version="v1", cht_rec_model_path=""))
     page = PageImage(1, png_bytes(), 40, 20)
     for _ in range(4):
-        engine.recognize([page], ["en", "zh-Hans", "zh-Hant"], True)
+        engine.recognize([page], ["en", "zh-Hans"], True)
     engine.warmup()
     assert len(fake_rapidocr) == 1
     assert engine.cht_enabled is False
+    assert engine.effective_model_version == "v1+nocht"
+
+
+def test_traditional_request_fails_when_no_model(fake_rapidocr):
+    """AC-B1-3: zh-Hant must not be silently answered by the default engine."""
+    engine = OcrEngine(Settings(internal_token="t", model_version="v1", cht_rec_model_path=""))
+    page = PageImage(1, png_bytes(), 40, 20)
+    with pytest.raises(OcrError) as raised:
+        engine.recognize([page], ["zh-Hant"], True)
+    assert raised.value.code == "CHT_MODEL_MISSING"
+    assert raised.value.http_status == 503
+    assert "rec_model_path" not in raised.value.message
 
 
 def test_with_box_false_nulls_boxes(fake_rapidocr):
@@ -56,6 +69,7 @@ def test_traditional_model_route_and_merge(fake_rapidocr, tmp_path):
     cht_model.write_bytes(b"model")
     engine = OcrEngine(Settings(internal_token="t", cht_rec_model_path=str(cht_model)))
     assert engine.cht_enabled is True
+    assert engine.effective_model_version.endswith("+cht")
     assert len(fake_rapidocr) == 2
 
     both = engine.recognize([PageImage(1, png_bytes(), 40, 20)],

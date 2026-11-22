@@ -96,5 +96,5 @@ async def recognize(
         pages=len(document.pages),
         results=results,
         preview=preview,
-        modelVersion=settings.model_version,
+        modelVersion=engine.effective_model_version,
     )

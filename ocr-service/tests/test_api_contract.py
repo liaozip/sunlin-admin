@@ -10,7 +10,7 @@ from PIL import Image
 
 from app.main import create_app
 
-from conftest import png_bytes
+from conftest import FakeEngine, png_bytes
 
 
 def multipart(fmt: str = "png") -> tuple[dict, bytes]:
@@ -41,6 +41,7 @@ def test_contract_with_flags(settings, fake_engine, auth_headers):
     body = response.json()
     assert body["requestId"] == "req-123"
     assert body["status"] == "ok"
+    assert body["modelVersion"] == "test-v1+cht"
     assert body["detectedFormat"] == "png"
     assert body["pages"] == 1
     assert body["preview"] is None  # F-6
@@ -49,6 +50,20 @@ def test_contract_with_flags(settings, fake_engine, auth_headers):
     assert 0 <= body["results"][0]["confidence"] <= 1
     assert body["results"][0]["page"] == 1
     assert fake_engine.calls[0] == (1, ["en", "zh-Hans", "zh-Hant"], True)
+
+
+def test_traditional_request_without_model_fails_closed(settings, fake_engine_no_cht, auth_headers):
+    """AC-B1-3: no fake 200 for a zh-Hant request when no CHT model is mounted."""
+    files, _ = multipart()
+    with client_for(settings, fake_engine_no_cht) as client:
+        response = client.post("/v1/ocr/recognize", files=files,
+                               data={"lang": "zh-Hant", "withBox": "true",
+                                     "withPreview": "false"}, headers=auth_headers)
+    assert response.status_code == 503, response.text
+    body = response.json()
+    assert body["error"]["code"] == "CHT_MODEL_MISSING"
+    assert "Traceback" not in response.text
+    assert fake_engine_no_cht.calls == []
 
 
 def test_with_preview_true_adds_thumbnails_and_pdf_document(settings, fake_engine, auth_headers):

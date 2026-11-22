@@ -74,9 +74,9 @@ def create_app(settings: Settings | None = None, engine: OcrEngine | None = None
         return JSONResponse(content={
             "status": "ready",
             "model": "loaded",
-            "modelVersion": settings_now.model_version,
-            "chtModel": engine_now.cht_enabled,
             **settings_now.public_summary(),
+            "modelVersion": engine_now.effective_model_version,
+            "chtModel": engine_now.cht_enabled,
         })
 
     @app.exception_handler(OcrError)

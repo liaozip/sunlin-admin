@@ -46,6 +46,7 @@ PUBLIC_MESSAGES: Final[dict[str, str]] = {
     "QUEUE_TIMEOUT": "OCR 服务繁忙，请稍后重试",
     "REQUEST_TIMEOUT": "OCR 处理超时",
     "MODEL_NOT_READY": "OCR 服务暂不可用",
+    "CHT_MODEL_MISSING": "繁体识别模型未挂载",
     "PREVIEW_UPLOAD_FAILED": "OCR 预览生成失败",
     "INTERNAL_ERROR": "OCR 处理失败",
 }
@@ -62,6 +63,7 @@ HTTP_STATUS_BY_CODE: Final[dict[str, int]] = {
     "QUEUE_TIMEOUT": 429,
     "REQUEST_TIMEOUT": 504,
     "MODEL_NOT_READY": 503,
+    "CHT_MODEL_MISSING": 503,
     "PREVIEW_UPLOAD_FAILED": 500,
     "INTERNAL_ERROR": 500,
 }

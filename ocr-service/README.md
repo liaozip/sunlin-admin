@@ -25,9 +25,9 @@ curl http://127.0.0.1:8000/health
 | `OCR_QUEUE_WAIT_TIMEOUT_MS` | 5000 | 等待执行位超时 → `QUEUE_TIMEOUT` |
 | `OCR_PER_PAGE_BUDGET_MS` / `OCR_NORMALIZATION_BUDGET_MS` | 3000 / 10000 | 总预算 = 归一化预算 + maxPages × 单页预算 |
 | `OCR_DPI` / `OCR_THUMBNAIL_MAX_EDGE` | 150 / 960 | PDF 渲染 DPI 与缩略图最长边 |
-| `OCR_MODEL_VERSION` | unknown | 进入 Java 缓存键 |
-| `OCR_CHT_REC_MODEL_PATH` | 空 | 繁体 recognizer 模型文件路径；未挂载时 `/health` 返回 `chtModel=false` |
-| `OCR_DEFAULT_LANG` | en,zh-Hans,zh-Hant | 默认语言 |
+| `OCR_MODEL_VERSION` | unknown | 进入 Java 缓存键；实际键值为 `<版本>+cht` / `<版本>+nocht`，隔离有无繁体模型的结果 |
+| `OCR_CHT_REC_MODEL_PATH` | 空 | 繁体 recognizer 模型文件路径；未挂载时 `/health` 返回 `chtModel=false`，且含 `zh-Hant` 的请求直接失败 |
+| `OCR_DEFAULT_LANG` | en,zh-Hans,zh-Hant | 默认语言；未部署繁体模型时须由编排系统改为不含 `zh-Hant` 的值 |
 
 ## 繁体模型
 
@@ -35,16 +35,25 @@ curl http://127.0.0.1:8000/health
 
 ```bash
 docker build -f ocr-service/Dockerfile ocr-service \
-  --build-arg CHT_REC_MODEL_URL='<模型包地址>' \
-  --build-arg CHT_REC_MODEL_SHA256='<模型包 SHA-256>' \
-  -t sunlin-ocr:dev
+  --build-arg CHT_REC_MODEL_URL='<模型包地址，由编排系统注入>' \
+  --build-arg CHT_REC_MODEL_SHA256='<模型包 SHA-256，由编排系统注入>' \
+  -t sunlin-ocr:prod
 ```
 
-构建参数任一为空则跳过内置繁体模型（单测使用 mock 引擎，不依赖真实模型）；两个都提供时校验和不匹配会直接让构建失败。
+生产镜像 **fail-closed**：URL 或 SHA-256 任一为空即构建失败；校验和不匹配、解压后没有非空 `.onnx` 同样失败。仅本地开发/单测镜像可显式加 `--build-arg ALLOW_NO_CHT=1` 跳过内置繁体模型（此时请求含 `zh-Hant` 会返回 `CHT_MODEL_MISSING`/503，不回退默认引擎冒充繁体结果）。
+
+真实繁体识别证据（非 FakeRapidOCR）需由具备模型的环境注入后运行，缺失即 skip 并标注“未运行”：
+
+```bash
+OCR_CHT_REAL_MODEL_PATH=/path/to/cht_rec.onnx \
+OCR_CHT_SAMPLE_PATH=/path/to/traditional_sample.png \
+OCR_CHT_EXPECTED_TEXT='繁體測試' \
+python -m pytest -q -m real_cht
+```
 
 ## 错误码
 
-`UNAUTHORIZED / INVALID_ARGUMENT / EMPTY_FILE / UNSUPPORTED_FORMAT / SVG_UNSAFE / FILE_TOO_LARGE / PAGE_LIMIT_EXCEEDED / QUEUE_FULL / QUEUE_TIMEOUT / REQUEST_TIMEOUT / MODEL_NOT_READY / PREVIEW_UPLOAD_FAILED / INTERNAL_ERROR`。响应只含公开提示，不含堆栈、路径或凭证。
+`UNAUTHORIZED / INVALID_ARGUMENT / EMPTY_FILE / UNSUPPORTED_FORMAT / SVG_UNSAFE / FILE_TOO_LARGE / PAGE_LIMIT_EXCEEDED / QUEUE_FULL / QUEUE_TIMEOUT / REQUEST_TIMEOUT / MODEL_NOT_READY / CHT_MODEL_MISSING / PREVIEW_UPLOAD_FAILED / INTERNAL_ERROR`。响应只含公开提示，不含堆栈、路径或凭证。
 
 ## 测试
 

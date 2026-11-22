@@ -14,6 +14,8 @@ def test_ready_health(settings, fake_engine):
     body = response.json()
     assert body["status"] == "ready"
     assert body["model"] == "loaded"
+    assert body["chtModel"] is True
+    assert body["modelVersion"] == "test-v1+cht"
     assert body["maxPages"] == 20
     assert "internal_token" not in body
 

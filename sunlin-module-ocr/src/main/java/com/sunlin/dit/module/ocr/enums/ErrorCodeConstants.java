@@ -23,5 +23,6 @@ public interface ErrorCodeConstants {
     ErrorCode OCR_SERVICE_UNAVAILABLE = new ErrorCode(1_042_000_009, "OCR 服务暂不可用");
     ErrorCode OCR_PREVIEW_FAILED = new ErrorCode(1_042_000_010, "OCR 预览生成失败");
     ErrorCode OCR_INTERNAL_ERROR = new ErrorCode(1_042_000_011, "OCR 处理失败");
+    ErrorCode OCR_CHT_MODEL_MISSING = new ErrorCode(1_042_000_012, "繁体识别模型未就绪");
 
 }

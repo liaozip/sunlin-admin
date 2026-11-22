@@ -7,6 +7,7 @@ import io
 import pytest
 from PIL import Image
 
+from app.errors import OcrError
 from app.schemas import OcrLine, OcrPageResult
 from app.settings import Settings
 
@@ -25,15 +26,17 @@ def settings() -> Settings:
 class FakeEngine:
     """Deterministic stand-in for the RapidOCR singleton."""
 
-    def __init__(self):
+    def __init__(self, cht_enabled: bool = True):
         self.calls: list[tuple[int, list[str], bool]] = []
         self.warmup_calls = 0
-        self.cht_enabled = True
+        self.cht_enabled = cht_enabled
 
     def warmup(self) -> None:
         self.warmup_calls += 1
 
-    def recognize(self, pages, langs: list[str], with_box: bool) -> list[OcrPageResult]:
+    def recognize(self, pages, langs: list[str], with_box: bool, deadline=None) -> list[OcrPageResult]:
+        if "zh-Hant" in langs and not self.cht_enabled:
+            raise OcrError("CHT_MODEL_MISSING", "繁体识别模型未挂载")
         self.calls.append((len(pages), list(langs), with_box))
         results = []
         for page in pages:
@@ -48,6 +51,12 @@ class FakeEngine:
 @pytest.fixture
 def fake_engine() -> FakeEngine:
     return FakeEngine()
+
+
+@pytest.fixture
+def fake_engine_no_cht() -> FakeEngine:
+    """Stand-in for a deployment where no Traditional model was injected."""
+    return FakeEngine(cht_enabled=False)
 
 
 @pytest.fixture

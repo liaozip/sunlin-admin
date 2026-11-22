@@ -145,6 +145,7 @@ public class OcrPythonClient {
             case "QUEUE_FULL", "QUEUE_TIMEOUT" -> exception(OCR_BUSY);
             case "REQUEST_TIMEOUT" -> exception(OCR_TIMEOUT);
             case "MODEL_NOT_READY" -> exception(OCR_SERVICE_UNAVAILABLE);
+            case "CHT_MODEL_MISSING" -> exception(OCR_CHT_MODEL_MISSING);
             case "PREVIEW_UPLOAD_FAILED" -> exception(OCR_PREVIEW_FAILED);
             default -> httpStatus == 504 ? exception(OCR_TIMEOUT) : exception(OCR_INTERNAL_ERROR);
         };
