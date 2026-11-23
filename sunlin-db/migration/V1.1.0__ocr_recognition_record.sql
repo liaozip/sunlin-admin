@@ -42,10 +42,25 @@ CREATE INDEX IF NOT EXISTS idx_ocr_record_biz_id
 CREATE INDEX IF NOT EXISTS idx_ocr_record_cache_key
   ON ocr_recognition_record (content_sha256, lang, with_box, with_preview);
 
--- 权限点：ocr:recognize:create；id 5000 实施前确认未占用（基线 03_menu.sql 最大 1475）
+-- 菜单三级结构：目录(5000) → 菜单(5001, 指向 ocr/recognize/index) → 按钮(5002)
+-- id 5000~5002 实施前确认未占用（基线 03_menu.sql 最大 1475）
 INSERT INTO system_menu (id, name, permission, type, sort, parent_id, path, icon, component,
                          component_name, status, visible, keep_alive, always_show,
                          creator, create_time, updater, update_time, deleted)
-VALUES (5000, 'OCR 识别', 'ocr:recognize:create', 2, 1, 0, '', '', '',
+VALUES (5000, 'OCR 管理', '', 1, 1, 0, 'ocr', 'ep:document', NULL,
+        NULL, 0, 'true', 'true', 'true', '1', now(), '1', now(), 0)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO system_menu (id, name, permission, type, sort, parent_id, path, icon, component,
+                         component_name, status, visible, keep_alive, always_show,
+                         creator, create_time, updater, update_time, deleted)
+VALUES (5001, 'OCR 识别', 'ocr:recognize', 2, 1, 5000, 'recognize', 'ep:search',
+        'ocr/recognize/index', 'OcrRecognize', 0, 'true', 'true', 'false', '1', now(), '1', now(), 0)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO system_menu (id, name, permission, type, sort, parent_id, path, icon, component,
+                         component_name, status, visible, keep_alive, always_show,
+                         creator, create_time, updater, update_time, deleted)
+VALUES (5002, 'OCR 识别请求', 'ocr:recognize:create', 3, 1, 5001, '', '', NULL,
         NULL, 0, 'true', 'true', 'true', '1', now(), '1', now(), 0)
 ON CONFLICT (id) DO NOTHING;
