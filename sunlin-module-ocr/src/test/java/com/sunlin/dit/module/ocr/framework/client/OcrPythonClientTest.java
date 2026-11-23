@@ -1,6 +1,5 @@
 package com.sunlin.dit.module.ocr.framework.client;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sunlin.dit.framework.common.exception.ServiceException;
 import com.sunlin.dit.module.ocr.framework.client.dto.OcrPythonRecognizeRequest;
 import com.sunlin.dit.module.ocr.framework.client.dto.OcrPythonRecognizeResponse;
@@ -41,7 +40,7 @@ class OcrPythonClientTest {
     }
 
     private OcrPythonClient client() {
-        return new OcrPythonClient(properties, new ObjectMapper(), RestClient.builder());
+        return new OcrPythonClient(properties);
     }
 
     private OcrPythonRecognizeRequest request() {

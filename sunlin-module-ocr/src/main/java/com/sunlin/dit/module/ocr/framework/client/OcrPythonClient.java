@@ -1,7 +1,7 @@
 package com.sunlin.dit.module.ocr.framework.client;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sunlin.dit.framework.common.exception.ServiceException;
+import com.sunlin.dit.framework.common.util.json.JsonUtils;
 import com.sunlin.dit.module.ocr.framework.client.dto.OcrPythonRecognizeRequest;
 import com.sunlin.dit.module.ocr.framework.client.dto.OcrPythonRecognizeResponse;
 import com.sunlin.dit.module.ocr.framework.config.OcrProperties;
@@ -34,19 +34,17 @@ import static com.sunlin.dit.module.ocr.enums.ErrorCodeConstants.*;
 public class OcrPythonClient {
 
     private final OcrProperties properties;
-    private final ObjectMapper objectMapper;
     private final RestClient restClient;
 
-    public OcrPythonClient(OcrProperties properties, ObjectMapper objectMapper,
-                           RestClient.Builder restClientBuilder) {
+    public OcrPythonClient(OcrProperties properties) {
         this.properties = properties;
-        this.objectMapper = objectMapper;
         validateConfiguration(properties);
 
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofMillis(properties.getConnectTimeoutMs()));
         factory.setReadTimeout(Duration.ofMillis(properties.getReadTimeoutMs()));
-        this.restClient = restClientBuilder.baseUrl(properties.getBaseUrl())
+        this.restClient = RestClient.builder()
+                .baseUrl(properties.getBaseUrl())
                 .requestFactory(factory)
                 .build();
         log.info("[OcrPythonClient] 超时配置 connect={}ms read={}ms required>{}ms，不启用重试",
@@ -123,9 +121,10 @@ public class OcrPythonClient {
     private String parseErrorCode(String body) {
         try {
             OcrPythonRecognizeResponse.ErrorResponse envelope =
-                    objectMapper.readValue(body, OcrPythonRecognizeResponse.ErrorResponse.class);
-            return envelope.getError() == null ? "" : envelope.getError().getCode();
-        } catch (Exception ignored) {
+                    JsonUtils.parseObject(body, OcrPythonRecognizeResponse.ErrorResponse.class);
+            return envelope == null || envelope.getError() == null ? "" : envelope.getError().getCode();
+        } catch (RuntimeException ignored) {
+            // 解析失败时仍按状态码兜底，不泄漏原始报文
             return "";
         }
     }

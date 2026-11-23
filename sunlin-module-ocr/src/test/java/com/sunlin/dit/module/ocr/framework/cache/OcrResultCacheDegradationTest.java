@@ -1,6 +1,5 @@
 package com.sunlin.dit.module.ocr.framework.cache;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sunlin.dit.framework.test.core.ut.BaseMockitoUnitTest;
 import com.sunlin.dit.module.ocr.framework.config.OcrProperties;
 import com.sunlin.dit.module.ocr.service.bo.OcrRecognizeResultBO;
@@ -30,7 +29,6 @@ class OcrResultCacheDegradationTest extends BaseMockitoUnitTest {
 
     @BeforeEach
     void setUp() {
-        ReflectionTestUtils.setField(cache, "objectMapper", new ObjectMapper());
         ReflectionTestUtils.setField(cache, "properties", new OcrProperties());
     }
 

@@ -1,7 +1,6 @@
 package com.sunlin.dit.module.ocr.framework.cache;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sunlin.dit.framework.common.util.json.JsonUtils;
 import com.sunlin.dit.module.ocr.framework.config.OcrProperties;
 import com.sunlin.dit.module.ocr.service.bo.OcrRecognizeResultBO;
 import lombok.extern.slf4j.Slf4j;
@@ -25,8 +24,6 @@ public class OcrResultCache {
 
     @Resource
     private StringRedisTemplate stringRedisTemplate;
-    @Resource
-    private ObjectMapper objectMapper;
     @Resource
     private OcrProperties properties;
 
@@ -55,8 +52,8 @@ public class OcrResultCache {
             return null;
         }
         try {
-            return objectMapper.readValue(json, OcrRecognizeResultBO.class);
-        } catch (JsonProcessingException ex) {
+            return JsonUtils.parseObject(json, OcrRecognizeResultBO.class);
+        } catch (RuntimeException ex) {
             // 损坏的缓存条目不能让识别失败：删除后重新识别。
             log.warn("[get] OCR 缓存反序列化失败，忽略该条目, key={}", key);
             try {
@@ -71,8 +68,8 @@ public class OcrResultCache {
     public void put(String key, OcrRecognizeResultBO value) {
         String json;
         try {
-            json = objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException ex) {
+            json = JsonUtils.toJsonString(value);
+        } catch (RuntimeException ex) {
             log.warn("[put] OCR 缓存序列化失败，跳过缓存写入, key={}", key);
             return;
         }
