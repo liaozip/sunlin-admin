@@ -93,6 +93,13 @@ def rename_yudao_dirs(direction: str):
     return n
 
 # ---------------------------------------------------------------- 文本替换
+# revision 的两端不对称：
+#   apply  必须匹配"任意上游版本"（v2026.11 是 2026.11-jdk25-SNAPSHOT，v2026.12 将是 2026.12-…），
+#          否则跟版后 revision 停在 2026.NN-jdk25-SNAPSHOT 而不回到 1.0.0-SNAPSHOT；
+#   revert 必须写出"确定值"，取当前基线锚点（baseline/1.0.0 = 上游 v2026.10）的 revision。
+#          跟版时 merge base 即该锚点，故 revert 写回该值与 base 一致，revision 行不产生冲突。
+BASELINE_UPSTREAM_REVISION = "2026.10-jdk25-SNAPSHOT"
+
 PKG_APPLY = [
     (r"cn\.iocoder\.yudao", "com.sunlin.dit"),
     (r"cn\.iocoder\.boot", "com.sunlin.dit"),
@@ -100,7 +107,7 @@ PKG_APPLY = [
     (r"<artifactId>yudao</artifactId>", "<artifactId>sunlin</artifactId>"),
     (r"<module>yudao-", "<module>sunlin-"),
     (r"<groupId>yudao</groupId>", "<groupId>sunlin</groupId>"),
-    (r"<revision>2026\.10-jdk25-SNAPSHOT</revision>", "<revision>1.0.0-SNAPSHOT</revision>"),
+    (r"<revision>\d{4}\.\d{2}-jdk25-SNAPSHOT</revision>", "<revision>1.0.0-SNAPSHOT</revision>"),
 ]
 PKG_REVERT = [
     (r"<groupId>com\.sunlin\.dit</groupId>", "<groupId>cn.iocoder.boot</groupId>"),
@@ -109,7 +116,7 @@ PKG_REVERT = [
     (r"<artifactId>sunlin</artifactId>", "<artifactId>yudao</artifactId>"),
     (r"<module>sunlin-", "<module>yudao-"),
     (r"<groupId>sunlin</groupId>", "<groupId>yudao</groupId>"),
-    (r"<revision>1\.0\.0-SNAPSHOT</revision>", "<revision>2026.10-jdk25-SNAPSHOT</revision>"),
+    (r"<revision>1\.0\.0-SNAPSHOT</revision>", f"<revision>{BASELINE_UPSTREAM_REVISION}</revision>"),
 ]
 CFG_APPLY = [
     (r"(?<![\w.])yudao\.(?=[a-zA-Z])", "sunlin."),
